@@ -63,8 +63,15 @@ export function LandingPage() {
       setScene('none');
       return;
     }
-    const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
     const start = () => setMountScene(true);
+    // Phones: building the scene costs seconds of main thread, so wait for the first scroll/touch; the poster covers until then.
+    if (window.innerWidth < 768) {
+      const evs = ['scroll', 'pointerdown', 'keydown'] as const;
+      const go = () => { evs.forEach((e) => window.removeEventListener(e, go)); start(); };
+      evs.forEach((e) => window.addEventListener(e, go, { passive: true, once: true }));
+      return () => evs.forEach((e) => window.removeEventListener(e, go));
+    }
+    const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
     if (w.requestIdleCallback) w.requestIdleCallback(start, { timeout: 1500 });
     else setTimeout(start, 300);
   }, []);

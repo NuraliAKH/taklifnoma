@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowRight, Loader2 } from 'lucide-react';
 import { useLanguage, useTheme, useIsMobile, PaginationBar, TemplatePreview, getMediaUrl, getTemplateName, type Template } from '../../../App';
 import { reachGoal } from '../../../utils/analytics';
-import { useReveal } from '../scroll';
+import { useNear, useReveal } from '../scroll';
 
 const ITEMS_PER_PAGE = 6;
 
@@ -12,6 +12,7 @@ function TemplateCard({ template, index }: { template: Template; index: number }
   const { t } = useLanguage();
   const ref = useRef<HTMLDivElement>(null);
   useReveal(ref, '0px 0px -8% 0px');
+  const near = useNear(ref);
 
   const tilt = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.pointerType !== 'mouse') return;
@@ -45,7 +46,7 @@ function TemplateCard({ template, index }: { template: Template; index: number }
         {template.type === 'website' ? (
           <div className="lx-card__preview">
             <div>
-              <TemplatePreview template={template} formData={{}} autoScrollOnHover catalogMode />
+              {near && <TemplatePreview template={template} formData={{}} autoScrollOnHover catalogMode />}
             </div>
           </div>
         ) : (

@@ -60,7 +60,7 @@ export function Dust({ count, petals, isDark }: { count: number; petals: number;
       blending: isDark ? THREE.AdditiveBlending : THREE.NormalBlending,
       uniforms: {
         uTime: { value: 0 },
-        uPixelRatio: { value: Math.min(window.devicePixelRatio, 2) },
+        uPixelRatio: { value: 1 },
         uColor: { value: new THREE.Color(isDark ? '#e2c27f' : '#c9a45c') },
         uOpacity: { value: isDark ? 1 : 0.55 },
       },
@@ -96,6 +96,8 @@ export function Dust({ count, petals, isDark }: { count: number; petals: number;
   useFrame((state) => {
     const t = state.clock.elapsedTime;
     dust.mat.uniforms.uTime.value = t;
+    // match the canvas DPR (capped, and lowered by PerformanceMonitor), not the device's
+    dust.mat.uniforms.uPixelRatio.value = state.gl.getPixelRatio();
     const inst = petalRef.current;
     if (!inst) return;
     petal.seeds.forEach((s, i) => {

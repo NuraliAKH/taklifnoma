@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLanguage, TemplatePreview, type Template } from '../../../App';
-import { useSceneProgress } from '../scroll';
+import { useNear, useSceneProgress } from '../scroll';
 
 const FEATURE_START = 0.1;
 const FEATURE_SPAN = 0.22;
@@ -122,6 +122,7 @@ export function LivePhone({ template }: { template?: Template }) {
     setActive((prev) => (prev === i ? prev : i));
   }, []);
   useSceneProgress(ref, 'live', { onUpdate });
+  const near = useNear(ref);
 
   const features = [
     { title: t('adv1Title'), desc: t('adv1Desc'), obj: <Rsvp /> },
@@ -138,7 +139,7 @@ export function LivePhone({ template }: { template?: Template }) {
         </div>
         <div className="lx-live__stage">
           <div ref={phoneRef} className="lx-phone" style={{ pointerEvents: 'none' }}>
-            {template ? (
+            {template && near ? (
               <TemplatePreview template={template} formData={{}} catalogMode isOpened />
             ) : (
               <div style={{ width: 340, height: 640, borderRadius: '2.5rem', background: 'var(--surface)' }} />

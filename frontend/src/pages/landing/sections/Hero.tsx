@@ -53,7 +53,7 @@ export function Hero() {
             <Words text={p1} />
             <Words text={t('heroTitleHighlight')} from={wordCount(p1)} className="lx-em" />
           </h1>
-          <p className="lx-lead lx-fade" style={{ ['--d' as string]: '350ms' }}>{t('heroSubtitle')}</p>
+          <p className="lx-lead">{t('heroSubtitle')}</p>
           <div className="lx-hero__actions lx-fade" style={{ ['--d' as string]: '500ms' }}>
             <a href="#catalog" className="lx-btn" onClick={() => reachGoal('LANDING_CHOOSE_DESIGN', { from: 'hero' })}>
               {t('heroChooseDesign')}

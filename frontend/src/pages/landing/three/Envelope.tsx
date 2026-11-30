@@ -146,7 +146,7 @@ export function Envelope({ isDark, quality }: { isDark: boolean; quality: 'high'
     if (!g || !body.current || !flap.current || !card.current || !seal.current || !shadow.current) return;
     const { hero, open, final, pointerX, pointerY } = scrollState;
     const t = state.clock.elapsedTime;
-    const desktop = size.width >= 1024;
+    const desktop = window.innerWidth >= 1024; // same test as the CSS media query (canvas width excludes the scrollbar)
 
     // Hero pose mirrors the SVG poster position so the crossfade is seamless.
     const posterW = desktop ? Math.min(size.width * 0.4, 600) : Math.min(size.width * 0.78, 420);
@@ -170,10 +170,20 @@ export function Envelope({ isDark, quality }: { isDark: boolean; quality: 'high'
       sealVis = ss(0.76, 0.82, final);
       rise = -1;
     } else {
-      const h = ss(0, 1, hero);
-      x = lerp(heroX, desktop ? vp.width * 0.12 : 0, h);
-      y = lerp(heroY, vp.height * (desktop ? -0.2 : 0.1), h);
-      s = lerp(heroScale, openScale, h);
+      const openY = vp.height * (desktop ? -0.2 : 0.1);
+      if (desktop) {
+        const h = ss(0, 1, hero);
+        x = lerp(heroX, vp.width * 0.12, h);
+        y = lerp(heroY, openY, h);
+        s = lerp(heroScale, openScale, h);
+      } else {
+        // Narrow screens: the envelope sits above the copy, so it scrolls away with the page (already off-screen
+        // by mid-hero), then rises from below the fold into the open pose while the copy exits at the top.
+        const h = ss(0.5, 1, hero);
+        x = 0;
+        y = hero < 0.5 ? heroY + (window.scrollY / size.height) * vp.height : lerp(-vp.height, openY, h);
+        s = lerp(heroScale, openScale, h);
+      }
       breakP = ss(0.04, 0.24, open);
       flapA = ss(0.16, 0.5, open);
       rise = ss(0.45, 0.72, open);

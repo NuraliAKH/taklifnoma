@@ -1,3 +1,8 @@
+/* Width-matched local fallbacks (measured with canvas.measureText) so the late web-font swap doesn't reflow the hero (CLS). */
+@font-face { font-family: 'Cormorant Fallback'; src: local('Times New Roman'); size-adjust: 96.6%; }
+@font-face { font-family: 'Cormorant Fallback'; font-style: italic; src: local('Times New Roman Italic'); size-adjust: 88%; }
+@font-face { font-family: 'Inter Fallback'; src: local('Arial'); size-adjust: 107.3%; }
+
 /* Landing tokens — see frontend/DESIGN.md. Scoped to .lx so other pages are untouched. */
 .lx {
   --bg: #0b1020;
@@ -18,8 +23,8 @@
   --shadow-lift: 0 30px 60px -20px rgba(0, 0, 0, 0.7);
   --ease-paper: cubic-bezier(0.2, 0.75, 0.15, 1);
   --ease-metal: cubic-bezier(0.7, 0, 0.2, 1);
-  --serif: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
-  --sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --serif: 'Cormorant Garamond', 'Cormorant Fallback', Georgia, serif;
+  --sans: 'Inter', 'Inter Fallback', system-ui, -apple-system, sans-serif;
   --gutter: clamp(20px, 4vw, 56px);
   --scene-gap: clamp(96px, 12vw, 192px);
 

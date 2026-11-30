@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Canvas, useThree } from '@react-three/fiber';
 import { PerformanceMonitor } from '@react-three/drei';
 import * as THREE from 'three';
@@ -60,11 +60,32 @@ function Lights({ isDark }: { isDark: boolean }) {
   );
 }
 
+/** Compiles every shader program off the main thread (KHR_parallel_shader_compile) before the first frame. */
+function Warmup({ onDone }: { onDone: () => void }) {
+  const { gl, scene, camera } = useThree();
+  const done = useRef(onDone);
+  done.current = onDone;
+  useEffect(() => {
+    let live = true;
+    const finish = () => live && done.current();
+    gl.compileAsync(scene, camera).then(finish, finish);
+    return () => {
+      live = false;
+    };
+  }, [gl, scene, camera]);
+  return null;
+}
+
 export default function Scene({ isDark, onReady }: { isDark: boolean; onReady: () => void }) {
   const wrap = useRef<HTMLDivElement>(null);
   const [quality] = useState<Quality>(detectQuality);
   const [dpr, setDpr] = useState(quality === 'high' ? 1.75 : 1);
   const [running, setRunning] = useState(true);
+  const [warm, setWarm] = useState(false);
+  const onWarm = useCallback(() => {
+    setWarm(true);
+    requestAnimationFrame(onReady);
+  }, [onReady]);
 
   // Fade the layer by scroll position and stop the render loop entirely while it is invisible.
   useEffect(() => {
@@ -90,19 +111,19 @@ export default function Scene({ isDark, onReady }: { isDark: boolean; onReady: (
     <div ref={wrap} className="lx-canvas" aria-hidden>
       <Canvas
         dpr={dpr}
-        frameloop={running ? 'always' : 'never'}
+        frameloop={running && warm ? 'always' : 'never'}
         gl={{ antialias: quality === 'high', alpha: true, powerPreference: 'high-performance' }}
         camera={{ fov: 35, position: [0, 0, 9], near: 0.1, far: 50 }}
         onCreated={({ gl }) => {
           gl.toneMapping = THREE.ACESFilmicToneMapping;
           gl.toneMappingExposure = isDark ? 1.05 : 1;
-          requestAnimationFrame(onReady);
         }}
       >
         <PerformanceMonitor onDecline={() => setDpr(1)} />
         <Lights isDark={isDark} />
         <Envelope isDark={isDark} quality={quality} />
         <Dust count={quality === 'high' ? 280 : 80} petals={quality === 'high' ? 18 : 6} isDark={isDark} />
+        <Warmup onDone={onWarm} />
       </Canvas>
     </div>
   );
