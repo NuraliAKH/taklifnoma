@@ -52,6 +52,7 @@ import { ClickPayButtons } from './components/ClickPayButtons';
 import { GoogleLoginButton } from './components/GoogleLoginButton';
 import { AuthCallbackPage } from './components/AuthCallbackPage';
 import { parseEventDateTime, calculateTimeLeft, useCountdownTimer } from './utils/timer';
+import { futureDemoDate, isDateField, isTimeField } from './utils/demoDate';
 import { ANALYTICS_CONSENT_KEY, initAnalytics, reachGoal, trackPageView } from './utils/analytics';
 import { PRESET_MUSIC_TRACKS, DEFAULT_MUSIC_TRACK, getMusicTrackTitle } from './constants/musicTracks';
 import { translations, type Language, type TranslationKey } from './i18n/translations';
@@ -87,20 +88,28 @@ function upsertMeta(selector: string, attributes: Record<string, string>) {
   Object.entries(attributes).forEach(([name, value]) => element!.setAttribute(name, value));
 }
 
-function SeoManager() {
+function SeoManager({ editorTemplate }: { editorTemplate?: Template | null }) {
   const location = useLocation();
 
   useEffect(() => {
     const isHome = location.pathname === '/';
+    const editorMatch = location.pathname.match(/^\/editor\/([^/]+)/);
+    const editorTitle = editorMatch
+      ? editorTemplate && String(editorTemplate.id) === editorMatch[1]
+        ? `${getTemplateName(editorTemplate)} — редактор | Web-Taklifnoma`
+        : 'Редактор | Web-Taklifnoma'
+      : null;
     const title = isHome
       ? 'Web-Taklifnoma — электронные приглашения в Узбекистане'
-      : location.pathname === '/login'
-        ? 'Вход — Web-Taklifnoma'
-        : location.pathname === '/register'
-          ? 'Регистрация — Web-Taklifnoma'
-          : location.pathname === '/privacy'
-            ? 'Политика конфиденциальности — Web-Taklifnoma'
-          : 'Web-Taklifnoma';
+      : editorTitle
+        ? editorTitle
+        : location.pathname === '/login'
+          ? 'Вход — Web-Taklifnoma'
+          : location.pathname === '/register'
+            ? 'Регистрация — Web-Taklifnoma'
+            : location.pathname === '/privacy'
+              ? 'Политика конфиденциальности — Web-Taklifnoma'
+              : 'Web-Taklifnoma';
     const description = isHome
       ? 'Создайте персональный сайт-приглашение на свадьбу или торжество с RSVP, картой, таймером и музыкой.'
       : 'Сервис электронных сайтов-приглашений Web-Taklifnoma.';
@@ -122,7 +131,7 @@ function SeoManager() {
       document.head.appendChild(canonicalLink);
     }
     canonicalLink.href = canonical;
-  }, [location.pathname]);
+  }, [location.pathname, editorTemplate]);
 
   return null;
 }
@@ -139,14 +148,17 @@ function CookieBanner() {
   };
 
   return (
-    <div className="fixed inset-x-3 bottom-3 z-[100] mx-auto max-w-3xl rounded-2xl border border-white/15 bg-slate-950/95 p-4 text-slate-100 shadow-2xl backdrop-blur-xl sm:p-5" role="dialog" aria-label="Настройки файлов cookie">
-      <p className="text-sm font-bold">Мы используем файлы cookie</p>
-      <p className="mt-1 text-xs leading-relaxed text-slate-300">
+    <div className="fixed inset-x-2.5 bottom-2.5 z-[100] mx-auto max-w-3xl rounded-xl border border-white/15 bg-slate-950/95 p-3 text-slate-100 shadow-2xl backdrop-blur-xl sm:inset-x-3 sm:bottom-3 sm:rounded-2xl sm:p-5" role="dialog" aria-label="Настройки файлов cookie">
+      <p className="text-xs leading-snug text-slate-300 line-clamp-2 sm:hidden">
+        Мы используем cookie и аналитику, чтобы улучшать работу сайта.
+      </p>
+      <p className="hidden text-sm font-bold sm:block">Мы используем файлы cookie</p>
+      <p className="hidden mt-1 text-xs leading-relaxed text-slate-300 sm:block">
         С вашего согласия Яндекс.Метрика и Google Analytics помогают нам анализировать посещаемость и улучшать сайт.
       </p>
-      <div className="mt-4 flex flex-wrap justify-end gap-2">
-        <button type="button" onClick={() => saveConsent('declined')} className="rounded-xl border border-white/15 px-4 py-2 text-xs font-semibold hover:bg-white/5">Отклонить</button>
-        <button type="button" onClick={() => saveConsent('accepted')} className="rounded-xl bg-amber-500 px-4 py-2 text-xs font-bold text-slate-950 hover:bg-amber-400">Принять</button>
+      <div className="mt-2.5 flex flex-nowrap items-center justify-end gap-2 sm:mt-4 sm:flex-wrap">
+        <button type="button" onClick={() => saveConsent('declined')} className="flex-1 whitespace-nowrap rounded-lg border border-white/15 px-3 py-1.5 text-xs font-semibold hover:bg-white/5 sm:flex-none sm:rounded-xl sm:px-4 sm:py-2">Отклонить</button>
+        <button type="button" onClick={() => saveConsent('accepted')} className="flex-1 whitespace-nowrap rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-bold text-slate-950 hover:bg-amber-400 sm:flex-none sm:rounded-xl sm:px-4 sm:py-2">Принять</button>
       </div>
     </div>
   );
@@ -611,9 +623,16 @@ const formatNextScheduleTime = (lastTimeStr?: string): string => {
   return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`;
 };
 
-const getEditorFieldsForTemplate = (template: any): any[] => {
+const EDITOR_MEDIA_LABELS: Record<Language, { photoUrl: string; photos: string }> = {
+  ru: { photoUrl: 'Главное фото молодоженов', photos: 'Галерея фотографий' },
+  uz: { photoUrl: 'Kelin-kuyovning asosiy surati', photos: 'Suratlar galereyasi' },
+  en: { photoUrl: 'Main couple photo', photos: 'Photo gallery' },
+};
+
+const getEditorFieldsForTemplate = (template: any, lang: Language = 'ru'): any[] => {
   if (!template) return [];
   const fields = [...(template.text_config?.fields || [])];
+  const demoDate = futureDemoDate();
 
   const family = getTemplateFamily(template.id);
 
@@ -632,6 +651,7 @@ const getEditorFieldsForTemplate = (template: any): any[] => {
     const result = fields.map((field: any) => ({
       ...field,
       label: oliveLabels[field.id] || field.label,
+      ...(isDateField(field) ? { placeholder: demoDate } : {}),
       ...(field.id === 'photos' ? { max: 8 } : {}),
     }));
 
@@ -659,7 +679,7 @@ const getEditorFieldsForTemplate = (template: any): any[] => {
       result.push({
         id: 'giftCardNumber',
         label: 'Номер карты для подарков (Click/Uzcard)',
-        placeholder: '8600 7710 4420 8911',
+        placeholder: '8600 •••• •••• ••••',
         maxLength: 30,
       });
     }
@@ -678,6 +698,7 @@ const getEditorFieldsForTemplate = (template: any): any[] => {
 
   if (template.type !== 'website') return fields;
 
+  const mediaLabels = EDITOR_MEDIA_LABELS[lang] || EDITOR_MEDIA_LABELS.ru;
   const standardFieldsMap: Record<string, any> = {
     groomName: { id: 'groomName', label: 'Имя жениха / Заголовок', placeholder: 'Даврон' },
     brideName: { id: 'brideName', label: 'Имя невесты', placeholder: 'Севинч' },
@@ -685,7 +706,7 @@ const getEditorFieldsForTemplate = (template: any): any[] => {
     brideFamily: { id: 'brideFamily', label: 'Фамилия семьи невесты', placeholder: 'Karimovlar' },
     groomParents: { id: 'groomParents', label: 'Родители жениха', placeholder: 'Rustam va Nodira' },
     groomFamily: { id: 'groomFamily', label: 'Фамилия семьи жениха', placeholder: 'Soliyevlar' },
-    date: { id: 'date', label: 'Дата события', placeholder: '2026-10-10' },
+    date: { id: 'date', label: 'Дата события', placeholder: demoDate },
     time: { id: 'time', label: 'Время торжества', placeholder: '18:00' },
     venue: { id: 'venue', label: 'Название ресторана / площадки', placeholder: 'Versal Saroyi' },
     address: { id: 'address', label: 'Адрес и локация', placeholder: 'г. Ташкент, ул. Бобура, 45' },
@@ -693,11 +714,11 @@ const getEditorFieldsForTemplate = (template: any): any[] => {
     loveStoryItems: { id: 'loveStoryItems', label: 'История любви — этапы', type: 'schedule' },
     wishText: { id: 'wishText', label: 'Текст пожелания гостям', type: 'textarea', placeholder: "Gulday ochilgan bu baxt kunida siz bilan birga bo'lishni istardik. Kelishingizni intizorlik bilan kutamiz." },
     dressColors: { id: 'dressColors', label: 'Цвета дресс-кода & палитра', type: 'color_palette' },
-    photoUrl: { id: 'photoUrl', label: 'Главное фото молодоженов (Surat)', type: 'image', placeholder: '' },
-    photos: { id: 'photos', label: 'Галерея фотографий (Suratlar)', type: 'gallery', max: family === 'malika' ? 6 : 10 },
+    photoUrl: { id: 'photoUrl', label: mediaLabels.photoUrl, type: 'image', placeholder: '' },
+    photos: { id: 'photos', label: mediaLabels.photos, type: 'gallery', max: family === 'malika' ? 6 : 10 },
     videoUrl: { id: 'videoUrl', label: 'Видео-ролик / Заставка', type: 'video', placeholder: '' },
     loveStory: { id: 'loveStory', label: 'Наша история / Описание', type: 'textarea', placeholder: 'История наших отношений...' },
-    giftCardNumber: { id: 'giftCardNumber', label: 'Номер карты для подарков (Click/Uzcard)', placeholder: '8600 7710 4420 8911', maxLength: 30 },
+    giftCardNumber: { id: 'giftCardNumber', label: 'Номер карты для подарков (Click/Uzcard)', placeholder: '8600 •••• •••• ••••', maxLength: 30 },
     giftCardOwner: { id: 'giftCardOwner', label: 'Имя получателя карты', placeholder: 'Сардор С.', maxLength: 30 },
     phone: { id: 'phone', label: 'Телефон организатора / Контакты', placeholder: '+998 90 123-45-67' },
   };
@@ -743,7 +764,11 @@ const getEditorFieldsForTemplate = (template: any): any[] => {
   familyFieldIds.forEach(id => {
     const existing = fieldsMap.get(id);
     if (existing) {
-      result.push({ ...standardFieldsMap[id], ...existing });
+      const merged = { ...standardFieldsMap[id], ...existing };
+      if (isDateField(merged)) {
+        merged.placeholder = demoDate;
+      }
+      result.push(merged);
     } else if (standardFieldsMap[id]) {
       result.push(standardFieldsMap[id]);
     }
@@ -751,7 +776,7 @@ const getEditorFieldsForTemplate = (template: any): any[] => {
 
   fields.forEach(f => {
     if (f && f.id && !familyFieldIds.includes(f.id) && !standardFieldsMap[f.id]) {
-      result.push(f);
+      result.push(isDateField(f) ? { ...f, placeholder: demoDate } : f);
     }
   });
 
@@ -767,6 +792,7 @@ export const getTemplateName = (t: Template) => {
   if (t.id === 6) return 'Anor Web (Сайт)';
   if (t.id === 7) return 'Hilal Web (Сайт)';
   if (t.id === 8) return 'Taklifet Pink Floral Web (Сайт)';
+  if (t.id === 9) return 'Malika Web (Сайт)';
   if (t.id === 11) return 'Sapphire Hilal Web (Сайт)';
   if (t.id === 12) return 'Rose Hilal Web (Сайт)';
   if (t.id === 13) return 'Rose Envelope Web (Сайт)';
@@ -791,10 +817,18 @@ export const getTemplateName = (t: Template) => {
   
   const categoryRu = t.category === 'wedding' ? 'Свадебное' : t.category === 'birthday' ? 'День Рождения' : t.category;
   const typeRu = t.type === 'physical' ? '(Печать)' : t.type === 'website' ? '(Сайт)' : '(Электронное)';
-  return `Макет #${t.id} - ${categoryRu} ${typeRu}`;
+  return `${categoryRu} ${typeRu}`;
 };
 
 // ----------------- ROOT LAYOUT -----------------
+const TELEGRAM_URL = 'https://t.me/web_taklifnoma';
+
+const FOOTER_EXTRA_TEXT: Record<Language, { privacy: string; contact: string }> = {
+  ru: { privacy: 'Политика конфиденциальности', contact: 'Связаться:' },
+  uz: { privacy: 'Maxfiylik siyosati', contact: 'Bogʻlanish:' },
+  en: { privacy: 'Privacy Policy', contact: 'Contact:' },
+};
+
 function Layout({ children }: { children: React.ReactNode }) {
   const { user, logout } = useAuth();
   const { theme, toggleTheme } = useTheme();
@@ -805,6 +839,51 @@ function Layout({ children }: { children: React.ReactNode }) {
 
   const isDark = theme === 'dark';
   const isLanding = location.pathname === '/';
+  const footerExtra = FOOTER_EXTRA_TEXT[lang] || FOOTER_EXTRA_TEXT.ru;
+
+  useEffect(() => {
+    if (location.pathname !== '/' || location.hash !== '#catalog') return;
+    let cancelled = false;
+    let timer: number | undefined;
+    let observer: MutationObserver | undefined;
+
+    const tryScroll = () => {
+      const el = document.getElementById('catalog');
+      if (!el) return false;
+      requestAnimationFrame(() => {
+        if (!cancelled) {
+          el.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+      return true;
+    };
+
+    if (!tryScroll()) {
+      observer = new MutationObserver(() => {
+        if (tryScroll()) {
+          observer?.disconnect();
+          if (timer) window.clearTimeout(timer);
+        }
+      });
+      observer.observe(document.body, { childList: true, subtree: true });
+      timer = window.setTimeout(() => observer?.disconnect(), 5000);
+    }
+
+    return () => {
+      cancelled = true;
+      observer?.disconnect();
+      if (timer) window.clearTimeout(timer);
+    };
+  }, [location.pathname, location.hash]);
+
+  const handleCatalogClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    reachGoal('HEADER_CATALOG_CLICK');
+    setMobileMenuOpen(false);
+    if (location.pathname === '/') {
+      e.preventDefault();
+      document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
   const logoContent = (
     <>
       <img
@@ -843,7 +922,7 @@ function Layout({ children }: { children: React.ReactNode }) {
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-2 lg:gap-3" aria-label="Основная навигация">
-            <Link to="/" onClick={() => reachGoal('HEADER_CATALOG_CLICK')} className={`px-3 py-2 text-sm font-semibold rounded-xl transition-colors ${
+            <Link to="/#catalog" onClick={handleCatalogClick} className={`px-3 py-2 text-sm font-semibold rounded-xl transition-colors ${
               isDark ? 'text-slate-300 hover:text-white hover:bg-white/5' : 'text-slate-700 hover:text-slate-950 hover:bg-slate-100'
             }`}>
               {t('navCatalog')}
@@ -981,7 +1060,7 @@ function Layout({ children }: { children: React.ReactNode }) {
               aria-label="Мобильная навигация"
             >
               <div className="px-4 sm:px-6 py-3 flex flex-col gap-1">
-                <Link onClick={() => { reachGoal('HEADER_CATALOG_CLICK'); setMobileMenuOpen(false); }} to="/" className="px-4 py-3 rounded-xl text-sm font-semibold hover:bg-amber-500/10">
+                <Link onClick={handleCatalogClick} to="/#catalog" className="px-4 py-3 rounded-xl text-sm font-semibold hover:bg-amber-500/10">
                   {t('navCatalog')}
                 </Link>
                 {user ? (
@@ -1037,7 +1116,7 @@ function Layout({ children }: { children: React.ReactNode }) {
           {/* Social Links: Telegram & Instagram */}
           <div className="flex items-center gap-4 py-1">
             <a
-              href="https://t.me/web_taklifnoma"
+              href={TELEGRAM_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 px-4 py-2 rounded-xl bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/30 text-sky-400 font-semibold text-xs transition-all hover:scale-105"
@@ -1059,6 +1138,28 @@ function Layout({ children }: { children: React.ReactNode }) {
               </svg>
               <span>Instagram</span>
             </a>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs">
+            <span>
+              {footerExtra.contact}{' '}
+              <a
+                href={TELEGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-sky-400 hover:text-sky-300 hover:underline transition-colors"
+              >
+                Telegram @web_taklifnoma
+              </a>
+            </span>
+            <Link
+              to="/privacy"
+              className={`font-semibold hover:underline transition-colors ${
+                isDark ? 'text-slate-300 hover:text-white' : 'text-slate-700 hover:text-slate-950'
+              }`}
+            >
+              {footerExtra.privacy}
+            </Link>
           </div>
 
           <div className="border-t border-white/5 pt-4 w-full text-[11px] text-slate-500 flex flex-col sm:flex-row justify-between items-center gap-2">
@@ -1106,14 +1207,16 @@ function PrivacyPage() {
 }
 
 export function AppContent() {
+  const [editorTemplate, setEditorTemplate] = useState<Template | null>(null);
+
   return (
     <>
     <MetrikaTracker />
-    <SeoManager />
+    <SeoManager editorTemplate={editorTemplate} />
     <CookieBanner />
     <Routes>
       <Route path="/" element={<Layout><Suspense fallback={<div className="min-h-screen bg-slate-950 flex items-center justify-center"><Loader2 className="w-8 h-8 text-amber-500 animate-spin" /></div>}><LandingPage /></Suspense></Layout>} />
-      <Route path="/editor/:id" element={<Layout><EditorPage /></Layout>} />
+      <Route path="/editor/:id" element={<Layout><EditorPage onTemplateLoad={setEditorTemplate} /></Layout>} />
       <Route path="/login" element={<Layout><LoginPage /></Layout>} />
       <Route path="/register" element={<Layout><RegisterPage /></Layout>} />
       <Route path="/privacy" element={<PrivacyPage />} />
@@ -1264,10 +1367,11 @@ export function PaginationBar({
 }
 
 // ----------------- EDITOR PAGE -----------------
-function EditorPage() {
+function EditorPage({ onTemplateLoad }: { onTemplateLoad?: (tpl: Template | null) => void }) {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { token, logout } = useAuth();
+  const { lang } = useLanguage();
   
   const [template, setTemplate] = useState<Template | null>(null);
   const [formData, setFormData] = useState<Record<string, any>>({});
@@ -1421,14 +1525,17 @@ function EditorPage() {
 
   // Load template data
   useEffect(() => {
+    let cancelled = false;
     fetch(`${API_URL}/templates/${id}`)
       .then(res => {
         if (!res.ok) throw new Error();
         return res.json();
       })
       .then(data => {
+        if (cancelled) return;
         setTemplate(data);
-        const fields = getEditorFieldsForTemplate(data);
+        onTemplateLoad?.(data);
+        const fields = getEditorFieldsForTemplate(data, lang);
         setCustomFields(fields);
         
         // Restore formData from sessionStorage if user was redirected from auth flow
@@ -1443,6 +1550,7 @@ function EditorPage() {
           setFormData(parsed);
           sessionStorage.removeItem(`draft_order_${id}`);
         } else {
+          const demoDate = futureDemoDate();
           const initialForm: Record<string, any> = {};
           fields.forEach((f: any) => {
             if (f.id === 'schedule') {
@@ -1458,6 +1566,8 @@ function EditorPage() {
                 { year: '2023', title: 'Sevgi izhori', desc: "Bir yil do'stlikdan so'ng yuraklarimiz birga bog'lendi." },
                 { year: '2024', title: 'Unashtiruv', desc: 'Oilalarimiz duosi bilan unashtirildik, kelajakni rejalashtirdik.' },
               ];
+            } else if (isDateField(f) && data.type === 'website') {
+              initialForm[f.id] = demoDate;
             } else {
               initialForm[f.id] = f.placeholder || '';
             }
@@ -1465,8 +1575,15 @@ function EditorPage() {
           setFormData(initialForm);
         }
       })
-      .catch(() => navigate('/'));
-  }, [id, navigate]);
+      .catch(() => {
+        if (!cancelled) navigate('/');
+      });
+
+    return () => {
+      cancelled = true;
+      onTemplateLoad?.(null);
+    };
+  }, [id, navigate, onTemplateLoad]);
 
   const handleInputChange = (fieldId: string, val: string) => {
     let finalVal = val;
@@ -1855,11 +1972,15 @@ function EditorPage() {
                 }
 
                 if (isImageField) {
+                  const mediaLabels = EDITOR_MEDIA_LABELS[lang] || EDITOR_MEDIA_LABELS.ru;
+                  const imageLabel = !isOliveEditorialTemplate(template.id) && field.id === 'photoUrl'
+                    ? mediaLabels.photoUrl
+                    : (field.label || mediaLabels.photoUrl);
                   return (
                     <div key={field.id} className="flex flex-col gap-2 relative">
                       {groupHeading}
                       <label className="text-xs font-semibold text-slate-300 flex justify-between items-center">
-                        <span>{field.label || 'Главное фото'}</span>
+                        <span>{imageLabel}</span>
                         {formData.photoUrl && (
                           <button
                             type="button"
@@ -1892,11 +2013,15 @@ function EditorPage() {
 
                 if (isGalleryField) {
                   const maxCount = field.max || (Number(template?.id) === 9 ? 6 : 10);
+                  const mediaLabels = EDITOR_MEDIA_LABELS[lang] || EDITOR_MEDIA_LABELS.ru;
+                  const galleryLabel = !isOliveEditorialTemplate(template.id) && field.id === 'photos'
+                    ? mediaLabels.photos
+                    : (field.label || mediaLabels.photos);
                   return (
                     <div key={field.id} className="flex flex-col gap-2 relative">
                       {groupHeading}
                       <label className="text-xs font-semibold text-slate-300 flex justify-between items-center">
-                        <span>{field.label || 'Галерея фотографий'}</span>
+                        <span>{galleryLabel}</span>
                         <span className="text-[10px] text-amber-400 font-mono">
                           {Array.isArray(formData.photos) ? formData.photos.length : 0} / {maxCount}
                         </span>
@@ -2073,7 +2198,13 @@ function EditorPage() {
                       </div>
 
                       <div className="flex flex-col gap-2.5">
-                        {scheduleItems.map((item: any, idx: number) => (
+                        {(() => {
+                          const stagePlaceholders = ({
+                            ru: { title: 'Название этапа', desc: 'Описание этапа' },
+                            uz: { title: 'Bosqich nomi', desc: 'Bosqich tavsifi' },
+                            en: { title: 'Stage title', desc: 'Stage description' },
+                          } as const)[lang];
+                          return scheduleItems.map((item: any, idx: number) => (
                           <div key={idx} className="p-3 bg-slate-900/90 border border-white/10 rounded-xl flex flex-col gap-2 relative group hover:border-amber-400/40 transition-all shadow-lg">
                             <div className="grid grid-cols-[1rem_minmax(0,1fr)_auto] sm:grid-cols-[1rem_6rem_minmax(0,1fr)_auto] items-center gap-2 min-w-0">
                               <span className="text-[10px] font-bold text-slate-500 w-4 row-start-1">{idx + 1}.</span>
@@ -2087,7 +2218,7 @@ function EditorPage() {
                               <input
                                 type="text"
                                 value={item.title || ''}
-                                placeholder="Название этапа (Title)"
+                                placeholder={stagePlaceholders.title}
                                 onChange={(e) => handleUpdateScheduleItem(idx, 'title', e.target.value)}
                                 className="col-start-2 col-span-2 row-start-2 sm:col-start-3 sm:col-span-1 sm:row-start-1 w-full min-w-0 px-3 py-1.5 bg-black/50 border border-white/15 focus:border-amber-400 rounded-lg text-xs font-semibold text-slate-100 outline-none"
                               />
@@ -2105,12 +2236,13 @@ function EditorPage() {
                             <input
                               type="text"
                               value={item.desc || ''}
-                              placeholder="Описание этапа (Description)"
+                              placeholder={stagePlaceholders.desc}
                               onChange={(e) => handleUpdateScheduleItem(idx, 'desc', e.target.value)}
                               className="w-full px-3 py-1.5 bg-black/30 border border-white/5 focus:border-amber-400/50 rounded-lg text-[11px] text-slate-300 outline-none"
                             />
                           </div>
-                        ))}
+                        ));
+                        })()}
 
                         <button
                           type="button"
@@ -2126,6 +2258,8 @@ function EditorPage() {
 
                 const rawVal = formData[field.id];
                 const safeVal = typeof rawVal === 'string' ? rawVal : (Array.isArray(rawVal) ? '' : (rawVal ? String(rawVal) : ''));
+                const isDate = template.type === 'website' && isDateField(field) && (!safeVal || /^\d{4}-\d{2}-\d{2}$/.test(safeVal));
+                const isTime = template.type === 'website' && isTimeField(field) && (!safeVal || /^\d{2}:\d{2}$/.test(safeVal));
 
                 return (
                   <div key={field.id} className="flex flex-col gap-2 relative">
@@ -2133,7 +2267,7 @@ function EditorPage() {
                     <label className="text-xs font-semibold text-slate-300 tracking-wide flex justify-between items-center">
                       <span>{field.label}</span>
                       <div className="flex items-center gap-2">
-                        {field.maxLength && (
+                        {field.maxLength && !isDate && !isTime && (
                           <span className="text-[10px] text-slate-500">
                             {safeVal.length}/{field.maxLength}
                           </span>
@@ -2162,13 +2296,13 @@ function EditorPage() {
                       />
                     ) : (
                       <input 
-                        type={field.id === 'phone' ? 'tel' : field.id === 'email' ? 'email' : 'text'}
+                        type={isDate ? 'date' : isTime ? 'time' : field.id === 'phone' ? 'tel' : field.id === 'email' ? 'email' : 'text'}
                         inputMode={field.id === 'phone' ? 'tel' : undefined}
                         autoComplete={field.id === 'phone' ? 'tel' : field.id === 'email' ? 'email' : undefined}
                         className="w-full px-4 py-3 bg-white/5 border border-white/10 hover:border-white/20 focus:border-amber-500 focus:bg-white/10 rounded-xl outline-none text-sm transition-all placeholder:text-slate-600"
                         placeholder={field.placeholder}
                         value={safeVal}
-                        maxLength={field.maxLength}
+                        maxLength={isDate || isTime ? undefined : field.maxLength}
                         onChange={(e) => handleInputChange(field.id, e.target.value)}
                       />
                     )}
@@ -2759,11 +2893,16 @@ export function TemplatePreview({
   const isVideo = template.media_url.endsWith('.mp4') || (template as any).isVideoBlob;
   const [scale, setScale] = useState(1);
 
+  const demoDate = futureDemoDate();
   const previewData: Record<string, string> = { ...formData };
   if (template.text_config?.fields) {
     template.text_config.fields.forEach((field: any) => {
-      if (!previewData[field.id] && field.placeholder) {
-        previewData[field.id] = field.placeholder;
+      if (!previewData[field.id]) {
+        if (template.type === 'website' && isDateField(field)) {
+          previewData[field.id] = demoDate;
+        } else if (field.placeholder) {
+          previewData[field.id] = field.placeholder;
+        }
       }
     });
   }
