@@ -82,10 +82,27 @@ export default function Scene({ isDark, onReady }: { isDark: boolean; onReady: (
   const [dpr, setDpr] = useState(quality === 'high' ? 1.75 : 1);
   const [running, setRunning] = useState(true);
   const [warm, setWarm] = useState(false);
+  const [ready, setReady] = useState(false);
   const onWarm = useCallback(() => {
     setWarm(true);
-    requestAnimationFrame(onReady);
-  }, [onReady]);
+  }, []);
+
+  // Wait two frames after warmup so Envelope's useFrame renders in-place before swapping out the SVG poster.
+  useEffect(() => {
+    if (!warm || ready) return;
+    let raf1 = 0;
+    let raf2 = 0;
+    raf1 = requestAnimationFrame(() => {
+      raf2 = requestAnimationFrame(() => {
+        setReady(true);
+        onReady();
+      });
+    });
+    return () => {
+      cancelAnimationFrame(raf1);
+      cancelAnimationFrame(raf2);
+    };
+  }, [warm, ready, onReady]);
 
   // Fade the layer by scroll position and stop the render loop entirely while it is invisible.
   useEffect(() => {
@@ -93,7 +110,7 @@ export default function Scene({ isDark, onReady }: { isDark: boolean; onReady: (
     const update = () => {
       raf = 0;
       const o = layerOpacity();
-      if (wrap.current) wrap.current.style.opacity = String(o);
+      if (wrap.current) wrap.current.style.opacity = ready ? String(o) : '0';
       setRunning(o > 0.001);
     };
     const onScroll = () => {
@@ -105,7 +122,7 @@ export default function Scene({ isDark, onReady }: { isDark: boolean; onReady: (
       window.removeEventListener('scroll', onScroll);
       cancelAnimationFrame(raf);
     };
-  }, []);
+  }, [ready]);
 
   return (
     <div ref={wrap} className="lx-canvas" aria-hidden>

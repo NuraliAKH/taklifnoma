@@ -106,10 +106,10 @@ html.light .lx {
 .lx-stats dt { font-family: var(--serif); font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1; color: var(--text); letter-spacing: -0.02em; }
 .lx-stats dd { margin: 8px 0 0; font-size: 0.8rem; line-height: 1.35; color: var(--text-3); }
 .lx-poster {
-  position: absolute; z-index: 1; pointer-events: none; transition: opacity 1.2s var(--ease-paper);
+  position: absolute; z-index: 1; pointer-events: none;
   top: 84px; left: 50%; width: min(78vw, 420px); transform: translateX(-50%);
 }
-.lx[data-scene='ready'] .lx-poster { opacity: 0; }
+.lx[data-scene='ready'] .lx-poster { opacity: 0; visibility: hidden; }
 @media (min-width: 1024px) {
   .lx-hero { align-items: center; padding: 140px 0 96px; }
   .lx-hero__grid { grid-template-columns: repeat(12, 1fr); }
@@ -121,7 +121,8 @@ html.light .lx {
 }
 
 /* ---------- 3D canvas layer ---------- */
-.lx-canvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; transition: opacity 0.4s linear; }
+.lx-canvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+.lx:not([data-scene='ready']) .lx-canvas { opacity: 0; visibility: hidden; }
 .lx-content { position: relative; z-index: 1; }
 
 /* ---------- Opening (sticky) ---------- */
@@ -321,4 +322,21 @@ html.light .lx {
   .lx-phone { transform: none; opacity: 1; --phone-scale: 1; }
   .lx-feat { position: static; opacity: 1; transform: none; margin: 0; }
   .lx-final__inner { padding-top: 96px; }
+  .lx-float-cta { transition: opacity 0.15s linear; transform: none; }
+}
+
+/* ---------- Mobile floating CTA ---------- */
+.lx-float-cta {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+  padding: 12px var(--gutter) calc(12px + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(to top, var(--bg) 65%, transparent);
+  display: flex; justify-content: center;
+  opacity: 0; transform: translateY(16px); pointer-events: none;
+  transition: opacity 0.35s var(--ease-paper), transform 0.35s var(--ease-paper);
+}
+.lx-float-cta[data-visible='true'] { opacity: 1; transform: none; }
+.lx-float-cta .lx-btn { width: 100%; max-width: 420px; box-shadow: var(--shadow-lift); pointer-events: none; }
+.lx-float-cta[data-visible='true'] .lx-btn { pointer-events: auto; }
+@media (min-width: 768px) {
+  .lx-float-cta { display: none; }
 }

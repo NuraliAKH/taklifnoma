@@ -1,5 +1,6 @@
-import { Component, Suspense, lazy, useEffect, useState, type ReactNode } from 'react';
-import { API_URL, useTheme, getTemplateName, type Template } from '../../App';
+import { Component, Suspense, lazy, useEffect, useRef, useState, type ReactNode } from 'react';
+import { API_URL, useLanguage, useTheme, getTemplateName, type Template } from '../../App';
+import { reachGoal } from '../../utils/analytics';
 import { prefersReducedMotion, useSmoothScroll } from './scroll';
 import { Hero } from './sections/Hero';
 import { Opening } from './sections/Opening';
@@ -44,10 +45,13 @@ function pickShowcase(list: Template[]) {
 
 export function LandingPage() {
   const { theme } = useTheme();
+  const { t } = useLanguage();
   const isDark = theme === 'dark';
+  const rootRef = useRef<HTMLDivElement>(null);
   const [templates, setTemplates] = useState<Template[]>([]);
   const [scene, setScene] = useState<'poster' | 'ready' | 'none'>('poster');
   const [mountScene, setMountScene] = useState(false);
+  const [showFloatCta, setShowFloatCta] = useState(false);
   useSmoothScroll();
 
   useEffect(() => {
@@ -76,8 +80,55 @@ export function LandingPage() {
     else setTimeout(start, 300);
   }, []);
 
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    let catalogVisible = false;
+    let finalVisible = false;
+    let raf = 0;
+
+    const update = () => {
+      raf = 0;
+      const pastTop = window.scrollY >= window.innerHeight;
+      setShowFloatCta(pastTop && !catalogVisible && !finalVisible);
+    };
+    const schedule = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+
+    const catalogEl = root.querySelector('#catalog');
+    const finalEl = root.querySelector('.lx-final');
+    const io = 'IntersectionObserver' in window
+      ? new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.target === catalogEl) catalogVisible = entry.isIntersecting;
+              if (entry.target === finalEl) finalVisible = entry.isIntersecting;
+            }
+            update();
+          },
+          { threshold: 0 },
+        )
+      : null;
+
+    if (io) {
+      if (catalogEl) io.observe(catalogEl);
+      if (finalEl) io.observe(finalEl);
+    }
+
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    return () => {
+      io?.disconnect();
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+
   return (
-    <div className="lx" data-scene={scene}>
+    <div ref={rootRef} className="lx" data-scene={scene}>
       {mountScene && (
         <SceneBoundary onFail={() => setScene('none')}>
           <Suspense fallback={null}>
@@ -93,6 +144,16 @@ export function LandingPage() {
         <Steps />
         <Faq />
         <FinalCta />
+      </div>
+      <div className="lx-float-cta" data-visible={showFloatCta} aria-hidden={!showFloatCta}>
+        <a
+          href="#catalog"
+          className="lx-btn"
+          tabIndex={showFloatCta ? 0 : -1}
+          onClick={() => reachGoal('LANDING_CHOOSE_DESIGN', { from: 'mobile_sticky' })}
+        >
+          {t('heroChooseDesign')}
+        </a>
       </div>
     </div>
   );

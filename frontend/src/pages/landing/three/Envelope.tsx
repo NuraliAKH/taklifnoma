@@ -82,6 +82,7 @@ export function Envelope({ isDark, quality }: { isDark: boolean; quality: 'high'
   const card = useRef<THREE.Mesh>(null);
   const seal = useRef<THREE.Group>(null);
   const shadow = useRef<THREE.Mesh>(null);
+  const settled = useRef(false);
   const { size, viewport, camera } = useThree();
 
   const res = useMemo(() => {
@@ -177,12 +178,12 @@ export function Envelope({ isDark, quality }: { isDark: boolean; quality: 'high'
         y = lerp(heroY, openY, h);
         s = lerp(heroScale, openScale, h);
       } else {
-        // Narrow screens: the envelope sits above the copy, so it scrolls away with the page (already off-screen
-        // by mid-hero), then rises from below the fold into the open pose while the copy exits at the top.
-        const h = ss(0.5, 1, hero);
+        // Narrow screens: the envelope sits above the copy and scrolls off-screen with the page for the entire
+        // hero section, then rises from below the fold only after Hero has exited (open > 0).
+        const h = ss(0, 0.14, open);
         x = 0;
-        y = hero < 0.5 ? heroY + (window.scrollY / size.height) * vp.height : lerp(-vp.height, openY, h);
-        s = lerp(heroScale, openScale, h);
+        y = open <= 0 ? heroY + (window.scrollY / size.height) * vp.height : lerp(-vp.height, openY, h);
+        s = open <= 0 ? heroScale : lerp(heroScale, openScale, h);
       }
       breakP = ss(0.04, 0.24, open);
       flapA = ss(0.16, 0.5, open);
@@ -194,8 +195,16 @@ export function Envelope({ isDark, quality }: { isDark: boolean; quality: 'high'
     const k = 1 - Math.exp(-delta * 3);
     // three-quarter turn in the hero so it reads as an object, flattening out as it opens
     const turn = final > 0.05 ? 0 : (1 - ss(0, 1, hero)) * (desktop ? -0.22 : -0.12);
-    g.rotation.y = lerp(g.rotation.y, turn + pointerX * 0.07 + Math.sin(t * 0.5) * 0.04, k);
-    g.rotation.x = lerp(g.rotation.x, pointerY * 0.05 - 0.06, k);
+    const targetY = turn + pointerX * 0.07 + Math.sin(t * 0.5) * 0.04;
+    const targetX = pointerY * 0.05 - 0.06;
+    if (!settled.current) {
+      settled.current = true;
+      g.rotation.y = targetY;
+      g.rotation.x = targetX;
+    } else {
+      g.rotation.y = lerp(g.rotation.y, targetY, k);
+      g.rotation.x = lerp(g.rotation.x, targetX, k);
+    }
     g.position.set(x, y + Math.sin(t * 0.8) * 0.04 * s, 0);
     g.scale.setScalar(s);
 
