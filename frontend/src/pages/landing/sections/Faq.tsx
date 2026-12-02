@@ -1,16 +1,24 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useLanguage } from '../../../App';
+import type { TranslationKey } from '../../../i18n/translations';
+
+const FAQ_ITEMS: ReadonlyArray<{ q: TranslationKey; a: TranslationKey }> = [
+  { q: 'faqQ1', a: 'faqA1' },
+  { q: 'faqQ2', a: 'faqA2' },
+  { q: 'faqQ3', a: 'faqA3' },
+  { q: 'faqQ4', a: 'faqA4' },
+  { q: 'faqQ5', a: 'faqA5' },
+  { q: 'faqQ6', a: 'faqA6' },
+  { q: 'faqQ7', a: 'faqA7' },
+  { q: 'faqQ8', a: 'faqA8' },
+  { q: 'faqQ9', a: 'faqA9' },
+];
 
 export function Faq() {
   const { t } = useLanguage();
   const [open, setOpen] = useState<number | null>(null);
-  const items = [
-    { q: t('faqQ1'), a: t('faqA1') },
-    { q: t('faqQ2'), a: t('faqA2') },
-    { q: t('faqQ3'), a: t('faqA3') },
-    { q: t('faqQ4'), a: t('faqA4') },
-  ];
+  const items = FAQ_ITEMS.map(({ q, a }) => ({ q: t(q), a: t(a) }));
 
   return (
     <section className="lx-faq" aria-labelledby="lx-faq-title">

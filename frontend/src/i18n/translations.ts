@@ -30,8 +30,8 @@ export const translations = {
     heroStat1Label: "до готового сайта",
     heroStat2Value: '100%',
     heroStat2Label: "на любом телефоне",
-    heroStat3Value: '4.9',
-    heroStat3Label: "средняя оценка пар",
+    heroStat3Value: '29 000',
+    heroStat3Label: "сум — стартовая цена сайта",
     
     // Catalog Filters
     catalogTitle: "Дизайны приглашений",
@@ -91,6 +91,16 @@ export const translations = {
     faqA3: 'Да! В редакторе сайтов-пригласительных вы можете загрузить собственные фотографии, выбрать фоновую песню и изменить текст приглашения.',
     faqQ4: 'Сколько времени доступен готовый сайт?',
     faqA4: 'Ваше веб-приглашение будет активно до и после проведения вашего торжества.',
+    faqQ5: 'Сколько стоит сайт-приглашение?',
+    faqA5: 'Сайт-приглашение стоит от 29 000 сум, премиум-дизайны — 49 000 сум. Оплата разовая, без подписок; при оформлении можно применить промокод.',
+    faqQ6: 'Как оплатить заказ?',
+    faqA6: 'Оплата проходит онлайн через Click картой Uzcard или Humo сразу после оформления заказа.',
+    faqQ7: 'Можно ли изменить данные после оплаты?',
+    faqA7: 'Если после оплаты нужно исправить текст, дату или фотографии, напишите нам в Telegram — мы всё поправим.',
+    faqQ8: 'На каком языке будет приглашение?',
+    faqA8: 'На сайте приглашения есть переключатель языков: гость сам может выбрать узбекский, русский или английский.',
+    faqQ9: 'Для каких торжеств подходит?',
+    faqA9: 'Подходит для свадьбы, никоха, дня рождения и других торжеств. В редакторе можно скрыть ненужные разделы.',
 
     // Footer
     footerDesc: 'Персональные интерактивные сайты-приглашения и карточки на свадьбу и мероприятия в Узбекистане',
@@ -153,8 +163,8 @@ export const translations = {
     heroStat1Label: "tayyor saytgacha",
     heroStat2Value: '100%',
     heroStat2Label: "har qanday telefonda",
-    heroStat3Value: '4.9',
-    heroStat3Label: "juftliklar bahosi",
+    heroStat3Value: '29 000',
+    heroStat3Label: "so'mdan — sayt narxi",
     
     // Catalog Filters
     catalogTitle: "Taklifnoma dizaynlari",
@@ -214,6 +224,16 @@ export const translations = {
     faqA3: "Ha! Taklifnoma saytlari tahrirlovchisida siz o'z rasmlaringizni yuklashingiz, fon qo'shig'ini tanlashingiz va taklifnoma matnini o'zgartirishingiz mumkin.",
     faqQ4: 'Tayyor sayt qancha vaqt davomida ishlaydi?',
     faqA4: "Sizning veb-taklifnomangiz tantanangiz o'tgunga qadar va undan keyin ham faol bo'ladi.",
+    faqQ5: 'Taklifnoma sayti qancha turadi?',
+    faqA5: "Taklifnoma sayti 29 000 so'mdan boshlanadi, premium dizaynlar — 49 000 so'm. To'lov bir martalik, obunasiz; promokodlardan foydalanish mumkin.",
+    faqQ6: "Buyurtmani qanday to'lash mumkin?",
+    faqA6: "To'lov buyurtma rasmiylashtirilgandan so'ng darhol Click orqali Uzcard yoki Humo kartasi bilan onlayn amalga oshiriladi.",
+    faqQ7: "To'lovdan keyin ma'lumotlarni o'zgartirish mumkinmi?",
+    faqA7: "Agar to'lovdan keyin ma'lumotlarni o'zgartirish kerak bo'lsa, bizga Telegram orqali yozing — hammasini tuzatib beramiz.",
+    faqQ8: "Taklifnoma qaysi tilda bo'ladi?",
+    faqA8: "Taklifnoma saytining o'zida tilni almashtirish tugmasi bor: mehmon o'zbek, rus yoki ingliz tilini o'zi tanlay oladi.",
+    faqQ9: 'Qanday tadbirlar uchun mos keladi?',
+    faqA9: "To'y, nikoh, tug'ilgan kun va boshqa tadbirlar uchun mos keladi. Keraksiz bo'limlarni yashirib qo'yish mumkin.",
 
     // Footer
     footerDesc: "O'zbekistonda nikoh to'yi va tadbirlar uchun shaxsiy interaktiv taklifnoma saytlari va kartichkalari",
@@ -276,8 +296,8 @@ export const translations = {
     heroStat1Label: "to a finished site",
     heroStat2Value: '100%',
     heroStat2Label: "on any phone",
-    heroStat3Value: '4.9',
-    heroStat3Label: "average rating from couples",
+    heroStat3Value: '29,000',
+    heroStat3Label: "UZS — starting price per site",
     
     // Catalog Filters
     catalogTitle: "Invitation designs",
@@ -337,6 +357,16 @@ export const translations = {
     faqA3: 'Yes! In the website invitation editor, you can upload your own photos, choose a background song, and customize invitation details.',
     faqQ4: 'How long will the completed website stay active?',
     faqA4: 'Your web invitation will remain active before, during, and after your event.',
+    faqQ5: 'How much does it cost?',
+    faqA5: 'An invitation website starts from 29,000 UZS, and premium designs are 49,000 UZS. It is a one-time payment with no subscription, and promo codes are available.',
+    faqQ6: 'How can I pay?',
+    faqA6: 'You can pay online via Click using an Uzcard or Humo card right after placing your order.',
+    faqQ7: 'Can I edit the details after payment?',
+    faqA7: 'If you need to change any details after payment, message us on Telegram and we will update them for you.',
+    faqQ8: 'What language will the invitation be in?',
+    faqA8: 'The invitation website includes a language switcher, so each guest can choose Uzbek, Russian, or English.',
+    faqQ9: 'What events is it suitable for?',
+    faqA9: 'It is suitable for weddings, nikoh, birthdays, and other celebrations. You can hide any sections you do not need.',
 
     // Footer
     footerDesc: 'Personal interactive invitation websites and cards for weddings and events in Uzbekistan',
