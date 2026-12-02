@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, Loader2 } from 'lucide-react';
 import { useLanguage, useTheme, useIsMobile, PaginationBar, TemplatePreview, getMediaUrl, getTemplateName, type Template } from '../../../App';
 import { reachGoal } from '../../../utils/analytics';
@@ -25,6 +25,7 @@ function TemplateCard({ template, index }: { template: Template; index: number }
     e.currentTarget.style.setProperty('--rx', '0deg');
   };
 
+  const name = getTemplateName(template);
   const badge = template.type === 'website' ? t('badgeWebsite') : template.type === 'physical' ? t('badgePrint') : t('badgePhoto');
   const category = template.category === 'wedding' ? t('catWedding') : template.category === 'birthday' ? t('catBirthday') : template.category;
   const hasDiscount = template.discount_price !== null && template.discount_price !== undefined;
@@ -50,7 +51,7 @@ function TemplateCard({ template, index }: { template: Template; index: number }
             </div>
           </div>
         ) : (
-          <img src={getMediaUrl(template.media_url)} alt="" loading="lazy" decoding="async" />
+          <img src={getMediaUrl(template.media_url)} alt={name} loading="lazy" decoding="async" />
         )}
         <div className="lx-card__badge"><span className="lx-eyebrow">{badge}</span></div>
       </div>
@@ -58,7 +59,7 @@ function TemplateCard({ template, index }: { template: Template; index: number }
         <div>
           <h3 className="lx-card__title">
             {/* Card click bubbles from this button, so keyboard and pointer share one handler */}
-            <button type="button" className="lx-card__hit">{getTemplateName(template)}</button>
+            <button type="button" className="lx-card__hit">{name}</button>
           </h3>
           <p className="lx-card__meta">
             {category} ·{' '}
@@ -72,9 +73,16 @@ function TemplateCard({ template, index }: { template: Template; index: number }
             {hasDiscount && <s>{fmt(template.price)}</s>}
             {fmt(hasDiscount ? (template.discount_price as number) : template.price)}
           </span>
-          <span className="lx-card__cta">
+          <Link
+            to={`/editor/${template.id}`}
+            className="lx-card__cta"
+            onClick={(e) => {
+              e.stopPropagation();
+              reachGoal('LANDING_TEMPLATE_CLICK', { templateId: template.id });
+            }}
+          >
             {t('cardCreate')} <ArrowRight size={16} aria-hidden />
-          </span>
+          </Link>
         </div>
       </div>
     </div>
@@ -131,9 +139,8 @@ export function Catalog({ templates }: { templates: Template[] }) {
     : filteredTemplates.slice((currentPage - 1) * ITEMS_PER_PAGE, currentPage * ITEMS_PER_PAGE);
 
   const types = [
-    { id: 'virtual_photo', label: t('filterTypePhoto'), disabled: false },
-    { id: 'website', label: t('filterTypeWebsite'), disabled: false },
-    { id: 'physical', label: t('filterTypePhysical'), disabled: true },
+    { id: 'virtual_photo', label: t('filterTypePhoto') },
+    { id: 'website', label: t('filterTypeWebsite') },
   ];
   const categories = [
     { id: 'all', label: t('catAll') },
@@ -156,13 +163,10 @@ export function Catalog({ templates }: { templates: Template[] }) {
                   key={item.id}
                   type="button"
                   className="lx-chip"
-                  disabled={item.disabled}
                   aria-pressed={typeFilter === item.id}
-                  title={item.disabled ? t('disabledNotice') : undefined}
-                  onClick={() => !item.disabled && setTypeFilter(item.id)}
+                  onClick={() => setTypeFilter(item.id)}
                 >
                   {item.label}
-                  {item.disabled && <small>{t('badgeSoon')}</small>}
                 </button>
               ))}
             </div>
