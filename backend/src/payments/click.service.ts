@@ -33,7 +33,7 @@ export class ClickService {
   ) {
     this.serviceId = Number(this.configService.get<string>('CLICK_SERVICE_ID', '108456'));
     this.merchantId = Number(this.configService.get<string>('CLICK_MERCHANT_ID', '63342'));
-    this.secretKey = this.configService.get<string>('CLICK_SECRET_KEY', 'wVvpwyZtKL');
+    this.secretKey = this.configService.getOrThrow<string>('CLICK_SECRET_KEY');
   }
 
   generateMd5(str: string): string {

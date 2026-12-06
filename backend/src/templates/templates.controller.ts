@@ -7,12 +7,15 @@ import {
   Body, 
   Param, 
   Query,
-  NotFoundException, 
-  ParseIntPipe, 
-  UseGuards, 
-  UseInterceptors, 
-  UploadedFile 
+  NotFoundException,
+  BadRequestException,
+  ParseIntPipe,
+  UseGuards,
+  UseInterceptors,
+  UploadedFile,
+  Req,
 } from '@nestjs/common';
+import { OptionalJwtAuthGuard } from '../auth/guards/optional-jwt-auth.guard';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { diskStorage } from 'multer';
 import { basename, extname, join } from 'path';
@@ -25,6 +28,12 @@ import { RolesGuard } from '../auth/guards/roles.guard';
 import { Roles } from '../auth/decorators/roles.decorator';
 
 const MAX_UPLOAD_SIZE_BYTES = 100 * 1024 * 1024;
+// Uploads are served from our domain, so only allow media extensions (no .html/.svg/.js).
+const ALLOWED_UPLOAD_EXTENSIONS = new Set([
+  '.jpg', '.jpeg', '.png', '.webp', '.gif', '.heic', '.heif', '.avif',
+  '.mp4', '.mov', '.webm', '.m4v',
+  '.mp3', '.m4a', '.aac', '.wav', '.ogg', '.oga', '.opus',
+]);
 
 @Controller('templates')
 export class TemplatesController {
@@ -42,12 +51,16 @@ export class TemplatesController {
   }
 
   @Get('seed')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('admin')
   async seedGet() {
     await this.templatesService.seed();
     return { message: 'Templates seeded successfully' };
   }
 
   @Post('seed')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('admin')
   async seedPost() {
     await this.templatesService.seed();
     return { message: 'Templates seeded successfully' };
@@ -95,10 +108,19 @@ export class TemplatesController {
   }
 
   @Post('upload')
+  @UseGuards(OptionalJwtAuthGuard)
   @UseInterceptors(
     FileInterceptor('file', {
       limits: {
         fileSize: MAX_UPLOAD_SIZE_BYTES,
+      },
+      fileFilter: (req, file, cb) => {
+        const ext = extname(file.originalname || '').toLowerCase();
+        const isMedia = /^(image|video|audio)\//.test(file.mimetype || '');
+        if (!ALLOWED_UPLOAD_EXTENSIONS.has(ext) || !isMedia) {
+          return cb(new BadRequestException('Unsupported file type'), false);
+        }
+        cb(null, true);
       },
       storage: diskStorage({
         destination: './uploads/templates',
@@ -109,12 +131,17 @@ export class TemplatesController {
       }),
     }),
   )
-  async uploadFile(@UploadedFile() file: any, @Body('convertToVideo') convertToVideo?: string) {
+  async uploadFile(
+    @UploadedFile() file: any,
+    @Req() req: any,
+    @Body('convertToVideo') convertToVideo?: string,
+  ) {
     if (!file) {
       throw new NotFoundException('No file uploaded');
     }
 
-    const shouldConvertToVideo = convertToVideo === 'true';
+    // ffmpeg conversion is CPU-heavy: admin only (template management).
+    const shouldConvertToVideo = convertToVideo === 'true' && req.user?.role === 'admin';
     const isImage = file.mimetype?.startsWith('image/');
 
     if (shouldConvertToVideo && isImage) {

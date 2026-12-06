@@ -1,5 +1,5 @@
 import { Controller, Post, Get, Body, Param, Query, ParseUUIDPipe, UseGuards, Request } from '@nestjs/common';
-import { OrdersService } from './orders.service';
+import { OrdersService, toPublicOrder } from './orders.service';
 import { Order } from '@prisma/client';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
@@ -31,8 +31,8 @@ export class OrdersController {
   }
 
   @Get(':id')
-  async findOne(@Param('id', ParseUUIDPipe) id: string): Promise<Order> {
-    return this.ordersService.findOne(id);
+  async findOne(@Param('id', ParseUUIDPipe) id: string) {
+    return toPublicOrder(await this.ordersService.findOne(id));
   }
 
   @Post(':id/rsvp')
@@ -42,8 +42,8 @@ export class OrdersController {
     @Body('attending') attending: boolean,
     @Body('guestCount') guestCount: number,
     @Body('wishes') wishes: string,
-  ): Promise<Order> {
-    return this.ordersService.addRsvp(id, { name, attending, guestCount, wishes });
+  ) {
+    return toPublicOrder(await this.ordersService.addRsvp(id, { name, attending, guestCount, wishes }));
   }
 
   @Get('admin/list')
