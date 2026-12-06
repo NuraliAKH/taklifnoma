@@ -48,12 +48,14 @@ import { DRESS_PALETTES } from './templates/sites/palettes';
 // three.js is heavy: load the ambient background in its own chunk, after the page content
 const HeroThreeCanvas = lazy(() => import('./components/HeroThreeCanvas').then((m) => ({ default: m.HeroThreeCanvas })));
 const LandingPage = lazy(() => import('./pages/landing/LandingPage').then((m) => ({ default: m.LandingPage })));
+const AdminAnalytics = lazy(() => import('./pages/admin/AdminAnalytics'));
 import { ClickPayButtons } from './components/ClickPayButtons';
 import { GoogleLoginButton } from './components/GoogleLoginButton';
 import { AuthCallbackPage } from './components/AuthCallbackPage';
 import { parseEventDateTime, calculateTimeLeft, useCountdownTimer } from './utils/timer';
 import { futureDemoDate, isDateField, isTimeField } from './utils/demoDate';
 import { ANALYTICS_CONSENT_KEY, initAnalytics, reachGoal, trackPageView } from './utils/analytics';
+import { trackView } from './utils/tracker';
 import { PRESET_MUSIC_TRACKS, DEFAULT_MUSIC_TRACK, getMusicTrackTitle } from './constants/musicTracks';
 import { translations, type Language, type TranslationKey } from './i18n/translations';
 
@@ -73,6 +75,10 @@ function MetrikaTracker() {
     initAnalytics();
     trackPageView(`${location.pathname}${location.search}${location.hash}`);
   }, [location.pathname, location.search, location.hash, consentVersion]);
+
+  useEffect(() => {
+    trackView(location.pathname);
+  }, [location.pathname]);
 
   return null;
 }
@@ -3740,7 +3746,7 @@ function CabinetPage() {
 // ----------------- ADMIN PAGE -----------------
 function AdminPage() {
   const { token } = useAuth();
-  const [activeTab, setActiveTab] = useState<'orders' | 'templates' | 'promocodes'>('orders');
+  const [activeTab, setActiveTab] = useState<'overview' | 'visitors' | 'users' | 'events' | 'invites' | 'orders' | 'templates' | 'promocodes'>('overview');
   
   // Orders State
   const [orders, setOrders] = useState<Order[]>([]);
@@ -4110,27 +4116,35 @@ function AdminPage() {
         </div>
 
         {/* Tab Controls */}
-        <div className="flex bg-white/5 border border-white/10 p-1 rounded-xl w-fit">
-          <button
-            onClick={() => setActiveTab('orders')}
-            className={`px-4 py-2 rounded-lg text-xs font-bold tracking-wide transition-all ${activeTab === 'orders' ? 'bg-amber-500 text-slate-950 shadow-md' : 'text-slate-400 hover:text-slate-200'}`}
-          >
-            Заказы
-          </button>
-          <button
-            onClick={() => setActiveTab('templates')}
-            className={`px-4 py-2 rounded-lg text-xs font-bold tracking-wide transition-all ${activeTab === 'templates' ? 'bg-amber-500 text-slate-950 shadow-md' : 'text-slate-400 hover:text-slate-200'}`}
-          >
-            Каталог шаблонов
-          </button>
-          <button
-            onClick={() => setActiveTab('promocodes')}
-            className={`px-4 py-2 rounded-lg text-xs font-bold tracking-wide transition-all ${activeTab === 'promocodes' ? 'bg-amber-500 text-slate-950 shadow-md' : 'text-slate-400 hover:text-slate-200'}`}
-          >
-            Промокоды
-          </button>
+        <div className="flex bg-white/5 border border-white/10 p-1 rounded-xl w-fit max-w-full overflow-x-auto whitespace-nowrap [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+          {(
+            [
+              ['overview', 'Обзор'],
+              ['visitors', 'Посетители'],
+              ['users', 'Пользователи'],
+              ['events', 'Журнал'],
+              ['invites', 'Приглашения'],
+              ['orders', 'Заказы'],
+              ['templates', 'Каталог шаблонов'],
+              ['promocodes', 'Промокоды'],
+            ] as const
+          ).map(([key, label]) => (
+            <button
+              key={key}
+              onClick={() => setActiveTab(key)}
+              className={`px-4 py-2 rounded-lg text-xs font-bold tracking-wide transition-all shrink-0 ${activeTab === key ? 'bg-amber-500 text-slate-950 shadow-md' : 'text-slate-400 hover:text-slate-200'}`}
+            >
+              {label}
+            </button>
+          ))}
         </div>
       </div>
+
+      {(activeTab === 'overview' || activeTab === 'visitors' || activeTab === 'users' || activeTab === 'events' || activeTab === 'invites') && (
+        <Suspense fallback={<div className="min-h-screen bg-slate-950 flex items-center justify-center"><Loader2 className="w-8 h-8 text-amber-500 animate-spin" /></div>}>
+          <AdminAnalytics tab={activeTab} />
+        </Suspense>
+      )}
 
       {activeTab === 'orders' && (
         // ORDERS TAB

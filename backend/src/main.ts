@@ -7,7 +7,9 @@ async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule, {
     rawBody: true,
   });
-  
+
+  app.set('trust proxy', true);
+
   app.enableCors();
   
   app.useStaticAssets(join(process.cwd(), 'uploads'), {
