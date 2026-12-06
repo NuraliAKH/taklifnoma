@@ -26,8 +26,8 @@ export function FinalCta() {
           </a>
           <div className="lx-final__social lx-fade" style={{ ['--d' as string]: '360ms' }}>
             <span className="lx-body" style={{ alignSelf: 'center' }}>{t('finalAsk')}</span>
-            <a className="lx-link" href="https://t.me/web_taklifnoma" target="_blank" rel="noopener noreferrer">Telegram</a>
-            <a className="lx-link" href="https://instagram.com/web_taklifnoma" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a className="lx-link" href="https://t.me/web_taklifnoma_uz" target="_blank" rel="noopener noreferrer">Telegram</a>
+            <a className="lx-link" href="https://www.instagram.com/web_taklifnoma.uz/" target="_blank" rel="noopener noreferrer">Instagram</a>
           </div>
         </div>
       </div>

@@ -821,7 +821,7 @@ export const getTemplateName = (t: Template) => {
 };
 
 // ----------------- ROOT LAYOUT -----------------
-const TELEGRAM_URL = 'https://t.me/web_taklifnoma';
+const TELEGRAM_URL = 'https://t.me/web_taklifnoma_uz';
 
 const FOOTER_EXTRA_TEXT: Record<Language, { privacy: string; contact: string }> = {
   ru: { privacy: 'Политика конфиденциальности', contact: 'Связаться:' },
@@ -1128,7 +1128,7 @@ function Layout({ children }: { children: React.ReactNode }) {
             </a>
 
             <a
-              href="https://instagram.com/web_taklifnoma"
+              href="https://www.instagram.com/web_taklifnoma.uz/"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 px-4 py-2 rounded-xl bg-pink-500/10 hover:bg-pink-500/20 border border-pink-500/30 text-pink-400 font-semibold text-xs transition-all hover:scale-105"
@@ -1147,9 +1147,14 @@ function Layout({ children }: { children: React.ReactNode }) {
                 href={TELEGRAM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={(e) => {
+                  // support-bot widget (supportWidget.ts); without it — fall back to the channel link
+                  const sb = (window as { SupportBot?: { open: () => void } }).SupportBot;
+                  if (sb) { e.preventDefault(); sb.open(); }
+                }}
                 className="font-semibold text-sky-400 hover:text-sky-300 hover:underline transition-colors"
               >
-                Telegram @web_taklifnoma
+                Telegram
               </a>
             </span>
             <Link
