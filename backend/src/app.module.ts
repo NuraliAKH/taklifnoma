@@ -11,6 +11,7 @@ import { AuthModule } from './auth/auth.module';
 import { PaymentsModule } from './payments/payments.module';
 import { PromocodesModule } from './promocodes/promocodes.module';
 import { WebhookModule } from './webhook/webhook.module';
+import { AnalyticsModule } from './analytics/analytics.module';
 
 @Module({
   imports: [
@@ -35,6 +36,7 @@ import { WebhookModule } from './webhook/webhook.module';
     PaymentsModule,
     PromocodesModule,
     WebhookModule,
+    AnalyticsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
