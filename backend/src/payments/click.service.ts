@@ -88,8 +88,13 @@ export class ClickService {
       };
     }
 
-    // 4. Check if order is already completed
-    if (order.status === 'paid' || order.status === 'completed') {
+    // 4. Already paid? 'completed' only means rendered (websites/images finish before payment),
+    // so check for a successful Click transaction instead.
+    const paidTransaction = await this.prisma.paymentTransaction.findFirst({
+      where: { merchantTransId: order.id, status: 'completed' },
+      select: { id: true },
+    });
+    if (order.status === 'paid' || paidTransaction) {
       return {
         error: -4,
         error_note: 'ALREADY PAID',
