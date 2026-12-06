@@ -40,6 +40,18 @@ function formatPhoneNumber(value: string): string {
 
 import { PromocodesService } from '../promocodes/promocodes.service';
 
+// Never return password_hash / googleId with an order.
+const SAFE_USER = {
+  select: { id: true, email: true, name: true, avatar: true, role: true },
+} as const;
+
+/** Order as seen by anyone holding the invite link: no owner data, no guest answers. */
+export function toPublicOrder(order: any) {
+  const { user, userId, ...rest } = order;
+  const { rsvps, ...userData } = (order.user_data as any) || {};
+  return { ...rest, user_data: userData };
+}
+
 @Injectable()
 export class OrdersService {
   constructor(
@@ -110,7 +122,7 @@ export class OrdersService {
       },
       include: {
         template: true,
-        user: true,
+        user: SAFE_USER,
         promocode: true,
       },
     });
@@ -130,7 +142,7 @@ export class OrdersService {
         },
         include: {
           template: true,
-          user: true,
+          user: SAFE_USER,
         },
       });
     } else if (template.type === 'virtual' || template.type === 'physical') {
@@ -152,7 +164,7 @@ export class OrdersService {
         data: { status: 'pending' },
         include: {
           template: true,
-          user: true,
+          user: SAFE_USER,
         },
       });
       
@@ -176,7 +188,7 @@ export class OrdersService {
       where: { id },
       include: {
         template: true,
-        user: true,
+        user: SAFE_USER,
       },
     });
     if (!order) {
@@ -195,7 +207,7 @@ export class OrdersService {
           orderBy: { createdAt: 'desc' },
           include: {
             template: true,
-            user: true,
+            user: SAFE_USER,
           },
         }),
         this.prisma.order.count(),
@@ -206,7 +218,7 @@ export class OrdersService {
       orderBy: { createdAt: 'desc' },
       include: {
         template: true,
-        user: true,
+        user: SAFE_USER,
       },
     });
   }
@@ -229,7 +241,7 @@ export class OrdersService {
       orderBy: { createdAt: 'desc' },
       include: {
         template: true,
-        user: true,
+        user: SAFE_USER,
       },
     });
   }
@@ -279,7 +291,7 @@ export class OrdersService {
       },
       include: {
         template: true,
-        user: true,
+        user: SAFE_USER,
       },
     });
   }
@@ -388,7 +400,7 @@ export class OrdersService {
       data: { user_data: updatedUserData },
       include: {
         template: true,
-        user: true,
+        user: SAFE_USER,
       },
     });
   }

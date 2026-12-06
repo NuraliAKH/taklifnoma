@@ -38,3 +38,16 @@ on direct requests, and returns HTTP 404 for unknown routes.
 
 The TLS certificate must cover both `web-taklifnoma.uz` and
 `www.web-taklifnoma.uz`. After editing nginx, run `sudo nginx -t` before reload.
+
+## Invitation link previews
+
+Telegram/WhatsApp don't run JS, so `/invite/:id` is proxied to the backend
+(`GET /invite-page/:id`), which returns `frontend/dist/index.html` with the
+couple's names, date, venue and photo in the OG tags. The SPA boots as before.
+
+- `proxy_pass` port in `seo-and-redirects.conf` must match the backend `PORT`
+  used by the existing `/api/` proxy.
+- Optional env: `FRONTEND_INDEX_PATH` (default `../frontend/dist/index.html`
+  relative to the backend cwd), `SITE_URL` (default `https://web-taklifnoma.uz`).
+- Check after deploy: `curl -s https://web-taklifnoma.uz/invite/<id> | grep og:`.
+  Telegram caches previews; refresh one via @WebpageBot.

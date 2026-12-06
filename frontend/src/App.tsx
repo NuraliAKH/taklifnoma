@@ -3781,7 +3781,7 @@ function AdminPage() {
 
   const refreshPromocodes = () => {
     setLoadingPromocodes(true);
-    fetch(`${API_URL}/promocodes`)
+    fetch(`${API_URL}/promocodes`, { headers: { 'Authorization': `Bearer ${token}` } })
       .then(res => res.json())
       .then(data => {
         const list = Array.isArray(data) ? data : data?.data || [];
@@ -4068,7 +4068,7 @@ function AdminPage() {
     try {
       const res = await fetch(`${API_URL}/promocodes`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
         body: JSON.stringify({
           code: newPromoCode,
           discount_type: newPromoType,
@@ -4094,7 +4094,7 @@ function AdminPage() {
   const handleDeletePromocode = async (id: number) => {
     if (!window.confirm('Вы уверены, что хотите удалить этот промокод?')) return;
     try {
-      await fetch(`${API_URL}/promocodes/${id}`, { method: 'DELETE' });
+      await fetch(`${API_URL}/promocodes/${id}`, { method: 'DELETE', headers: { 'Authorization': `Bearer ${token}` } });
       refreshPromocodes();
     } catch (err) {}
   };
@@ -4103,7 +4103,7 @@ function AdminPage() {
     try {
       await fetch(`${API_URL}/promocodes/${id}`, {
         method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
         body: JSON.stringify({ is_active: !currentActive }),
       });
       refreshPromocodes();

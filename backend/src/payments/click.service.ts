@@ -33,7 +33,7 @@ export class ClickService {
   ) {
     this.serviceId = Number(this.configService.get<string>('CLICK_SERVICE_ID', '108456'));
     this.merchantId = Number(this.configService.get<string>('CLICK_MERCHANT_ID', '63342'));
-    this.secretKey = this.configService.get<string>('CLICK_SECRET_KEY', 'wVvpwyZtKL');
+    this.secretKey = this.configService.getOrThrow<string>('CLICK_SECRET_KEY');
   }
 
   generateMd5(str: string): string {
@@ -88,8 +88,13 @@ export class ClickService {
       };
     }
 
-    // 4. Check if order is already completed
-    if (order.status === 'paid' || order.status === 'completed') {
+    // 4. Already paid? 'completed' only means rendered (websites/images finish before payment),
+    // so check for a successful Click transaction instead.
+    const paidTransaction = await this.prisma.paymentTransaction.findFirst({
+      where: { merchantTransId: order.id, status: 'completed' },
+      select: { id: true },
+    });
+    if (order.status === 'paid' || paidTransaction) {
       return {
         error: -4,
         error_note: 'ALREADY PAID',

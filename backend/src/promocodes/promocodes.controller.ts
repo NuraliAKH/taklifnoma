@@ -11,6 +11,9 @@ import {
   UseGuards
 } from '@nestjs/common';
 import { PromocodesService, CreatePromocodeDto } from './promocodes.service';
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
+import { RolesGuard } from '../auth/guards/roles.guard';
+import { Roles } from '../auth/decorators/roles.decorator';
 
 @Controller('promocodes')
 export class PromocodesController {
@@ -22,6 +25,8 @@ export class PromocodesController {
   }
 
   @Get()
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('admin')
   async findAll(@Query('page') page?: string, @Query('limit') limit?: string) {
     return this.promocodesService.findAll(
       page ? parseInt(page, 10) : undefined,
@@ -30,11 +35,15 @@ export class PromocodesController {
   }
 
   @Post()
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('admin')
   async create(@Body() dto: CreatePromocodeDto) {
     return this.promocodesService.create(dto);
   }
 
   @Put(':id')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('admin')
   async update(
     @Param('id', ParseIntPipe) id: number,
     @Body() dto: Partial<CreatePromocodeDto>,
@@ -43,6 +52,8 @@ export class PromocodesController {
   }
 
   @Delete(':id')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('admin')
   async remove(@Param('id', ParseIntPipe) id: number) {
     return this.promocodesService.remove(id);
   }
