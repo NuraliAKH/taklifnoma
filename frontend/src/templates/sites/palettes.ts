@@ -105,7 +105,6 @@ export const ZAR_THEME_PALETTES: readonly ThemePalette[] = [
   { id: 'default', color: '#C9A55A', label: L('Золото', 'Oltin', 'Gold') },
   { id: 'zar-emerald', color: '#1f5a4c', label: L('Изумруд', 'Zumrad', 'Emerald') },
   { id: 'zar-navy', color: '#14213d', label: L('Тёмно-синий', 'Toʻq koʻk', 'Midnight Navy') },
-  { id: 'zar-burgundy', color: '#6b1724', label: L('Бордо', 'Bordo', 'Burgundy') },
 ];
 
 export const MARMAR_THEME_PALETTES: readonly ThemePalette[] = [
