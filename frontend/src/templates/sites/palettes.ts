@@ -69,3 +69,116 @@ export const DRESS_PALETTES: Record<string, string[]> = {
   'velvet-olive': ['#4f5532', '#6e7548', '#9ea37a', '#d4c39c', '#f6f2e9'],
   'velvet-noir': ['#26201f', '#4a403e', '#857874', '#c9b37e', '#f5f0e8'],
 };
+
+export interface ThemePalette {
+  id: string;
+  color: string;
+  label: Record<'ru' | 'uz' | 'en', string>;
+}
+
+const L = (ru: string, uz: string, en: string) => ({ ru, uz, en });
+
+// Hilal: ids = HILAL_PALETTES keys. 'emerald' omitted (identical to default).
+export const HILAL_THEME_PALETTES: readonly ThemePalette[] = [
+  { id: 'default', color: '#D4AF37', label: L('Изумруд и золото', 'Zumrad va oltin', 'Emerald & Gold') },
+  { id: 'sapphire', color: '#7DD3FC', label: L('Сапфир', 'Sapfir', 'Sapphire') },
+  { id: 'rose', color: '#F9A8D4', label: L('Роза', 'Atirgul', 'Rose') },
+  { id: 'champagne-hilal', color: '#D8C3A5', label: L('Шампань', 'Shampan', 'Champagne') },
+  { id: 'dusty-rose-hilal', color: '#E2B3BE', label: L('Пыльная роза', 'Changli atirgul', 'Dusty Rose') },
+  { id: 'dusty-blue-hilal', color: '#BAC9DB', label: L('Пыльный голубой', 'Changli havorang', 'Dusty Blue') },
+  { id: 'navy-hilal', color: '#C5D4E6', label: L('Тёмно-синий', 'Toʻq koʻk', 'Midnight Navy') },
+  { id: 'burgundy-hilal', color: '#7A1B2E', label: L('Бордо', 'Bordo', 'Burgundy') },
+];
+
+// Envelope: ids = ENVELOPE_PALETTES keys. 'dusty-rose-envelope' omitted (near-identical to pink-envelope).
+export const ENVELOPE_THEME_PALETTES: readonly ThemePalette[] = [
+  { id: 'default', color: '#C2B2D1', label: L('Лаванда', 'Lavanda', 'Lavender') },
+  { id: 'pink-envelope', color: '#DEAFB8', label: L('Роза', 'Atirgul', 'Rose') },
+  { id: 'emerald-envelope', color: '#4F6F63', label: L('Изумруд', 'Zumrad', 'Emerald') },
+  { id: 'champagne-envelope', color: '#D9CCA7', label: L('Шампань', 'Shampan', 'Champagne') },
+  { id: 'dusty-blue-envelope', color: '#A6BAC9', label: L('Пыльный голубой', 'Changli havorang', 'Dusty Blue') },
+  { id: 'navy-envelope', color: '#364A5F', label: L('Тёмно-синий', 'Toʻq koʻk', 'Midnight Navy') },
+  { id: 'burgundy-envelope', color: '#733C47', label: L('Бордо', 'Bordo', 'Burgundy') },
+];
+
+export const ZAR_THEME_PALETTES: readonly ThemePalette[] = [
+  { id: 'default', color: '#C9A55A', label: L('Золото', 'Oltin', 'Gold') },
+  { id: 'zar-emerald', color: '#1f5a4c', label: L('Изумруд', 'Zumrad', 'Emerald') },
+  { id: 'zar-navy', color: '#14213d', label: L('Тёмно-синий', 'Toʻq koʻk', 'Midnight Navy') },
+  { id: 'zar-burgundy', color: '#6b1724', label: L('Бордо', 'Bordo', 'Burgundy') },
+];
+
+export const MARMAR_THEME_PALETTES: readonly ThemePalette[] = [
+  { id: 'default', color: '#C5A265', label: L('Золото', 'Oltin', 'Gold') },
+  { id: 'marmar-sage', color: '#8a9a7b', label: L('Шалфей', 'Marmarak', 'Sage') },
+  { id: 'marmar-blush', color: '#d9a7a7', label: L('Румянец', 'Pushti', 'Blush') },
+  { id: 'marmar-navy', color: '#1f2f4d', label: L('Тёмно-синий', 'Toʻq koʻk', 'Midnight Navy') },
+];
+
+export const ANOR_THEME_PALETTES: readonly ThemePalette[] = [
+  { id: 'default', color: '#7A1B2E', label: L('Гранат', 'Anor', 'Pomegranate') },
+  { id: 'anor-olive', color: '#565e3d', label: L('Олива', 'Zaytun', 'Olive') },
+  { id: 'anor-navy', color: '#14213d', label: L('Тёмно-синий', 'Toʻq koʻk', 'Midnight Navy') },
+  { id: 'anor-gold', color: '#D4AF37', label: L('Золото', 'Oltin', 'Gold') },
+];
+
+export const MALIKA_THEME_PALETTES: readonly ThemePalette[] = [
+  { id: 'default', color: '#2C2420', label: L('Классика', 'Klassik', 'Classic') },
+  { id: 'malika-sage', color: '#8a9a7b', label: L('Шалфей', 'Marmarak', 'Sage') },
+  { id: 'malika-dusty-blue', color: '#8E9AAF', label: L('Пыльный голубой', 'Changli havorang', 'Dusty Blue') },
+  { id: 'malika-burgundy', color: '#6b1724', label: L('Бордо', 'Bordo', 'Burgundy') },
+];
+
+export interface PaletteGroup {
+  palettes: readonly ThemePalette[];
+  /** colour-duplicate template id -> palette key it stands for */
+  duplicateIds: Record<number, string>;
+}
+
+// Single source of truth: base template id -> palettes + legacy duplicate ids.
+export const PALETTE_GROUPS: Record<number, PaletteGroup> = {
+  4: { palettes: ZAR_THEME_PALETTES, duplicateIds: {} },
+  5: { palettes: MARMAR_THEME_PALETTES, duplicateIds: {} },
+  6: { palettes: ANOR_THEME_PALETTES, duplicateIds: {} },
+  7: {
+    palettes: HILAL_THEME_PALETTES,
+    duplicateIds: { 11: 'sapphire', 12: 'rose', 20: 'champagne-hilal', 21: 'dusty-rose-hilal', 22: 'dusty-blue-hilal', 23: 'navy-hilal', 24: 'burgundy-hilal' },
+  },
+  8: {
+    palettes: ENVELOPE_THEME_PALETTES,
+    duplicateIds: { 13: 'pink-envelope', 14: 'emerald-envelope', 15: 'champagne-envelope', 16: 'dusty-rose-envelope', 17: 'dusty-blue-envelope', 18: 'navy-envelope', 19: 'burgundy-envelope' },
+  },
+  9: { palettes: MALIKA_THEME_PALETTES, duplicateIds: {} },
+  25: {
+    palettes: OLIVE_THEME_PALETTES,
+    duplicateIds: { 26: 'olive-emerald', 27: 'olive-champagne', 28: 'olive-dusty-rose', 29: 'olive-dusty-blue', 30: 'olive-navy', 31: 'olive-burgundy' },
+  },
+  33: { palettes: SWAN_THEME_PALETTES, duplicateIds: {} },
+  34: { palettes: VELVET_THEME_PALETTES, duplicateIds: {} },
+};
+
+const groupOf = (templateId: number | string | undefined): { group?: PaletteGroup; key?: string } => {
+  const n = Number(templateId);
+  for (const [base, g] of Object.entries(PALETTE_GROUPS)) {
+    if (n === Number(base)) return { group: g };
+    if (g.duplicateIds[n]) return { group: g, key: g.duplicateIds[n] };
+  }
+  // legacy string ids ('olive-emerald', 'swan-...', 'velvet-...')
+  const s = String(templateId || '');
+  if (s.includes('swan')) return { group: PALETTE_GROUPS[33] };
+  if (s.includes('velvet')) return { group: PALETTE_GROUPS[34] };
+  if (s.includes('olive')) return { group: PALETTE_GROUPS[25], key: Object.values(PALETTE_GROUPS[25].duplicateIds).find(k => k === s) };
+  return {};
+};
+
+export const getThemePalettes = (templateId: number | string | undefined): readonly ThemePalette[] | undefined =>
+  groupOf(templateId).group?.palettes;
+
+/** Duplicate id -> its own palette key; base id -> first palette of its group; unknown -> undefined. */
+export const getDefaultThemePalette = (templateId: number | string | undefined): string | undefined => {
+  const { group, key } = groupOf(templateId);
+  return key ?? group?.palettes[0]?.id;
+};
+
+export const isColourDuplicateId = (templateId: number | string | undefined): boolean =>
+  Object.values(PALETTE_GROUPS).some((g) => Number(templateId) in g.duplicateIds);

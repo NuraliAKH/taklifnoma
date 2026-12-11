@@ -727,8 +727,8 @@ export const TaklifetPinkSite: React.FC<WebsiteTemplateProps> = ({
 }) => {
   // 1. Color Palette Configuration
   const palette = useMemo(() => {
-    return ENVELOPE_PALETTES[visualVariant] || ENVELOPE_PALETTES.default;
-  }, [visualVariant]);
+    return ENVELOPE_PALETTES[String(data.themePalette)] || ENVELOPE_PALETTES[visualVariant] || ENVELOPE_PALETTES.default;
+  }, [visualVariant, data.themePalette]);
 
   // 2. Language & Localized Strings
   const [currentLang, setCurrentLang] = useState<'uz' | 'ru' | 'en'>(lang || 'uz');

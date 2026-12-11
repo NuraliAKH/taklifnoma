@@ -49,7 +49,7 @@ export const PomegranateMark: React.FC<{
   className?: string;
   strokeWidth?: number;
   animated?: boolean;
-}> = ({ className = 'w-16 h-16 text-[#D4AF37]', strokeWidth = 1.5, animated = true }) => {
+}> = ({ className = 'w-16 h-16 text-[var(--an-gold,#D4AF37)]', strokeWidth = 1.5, animated = true }) => {
   const calm = useCalmMotion();
   const shouldAnimate = animated && !calm;
 
@@ -150,7 +150,7 @@ export const SuzaniCorner: React.FC<{
   className?: string;
   position?: 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right';
   strokeWidth?: number;
-}> = ({ className = 'w-16 h-16 text-[#D4AF37]', position = 'top-left', strokeWidth = 1.5 }) => {
+}> = ({ className = 'w-16 h-16 text-[var(--an-gold,#D4AF37)]', position = 'top-left', strokeWidth = 1.5 }) => {
   const rotationClass = {
     'top-left': '',
     'top-right': 'scale-x-[-1]',
@@ -204,7 +204,7 @@ export const SuzaniCorner: React.FC<{
 export const SuzaniDivider: React.FC<{
   className?: string;
   strokeWidth?: number;
-}> = ({ className = 'w-48 h-6 text-[#D4AF37]', strokeWidth = 1.5 }) => {
+}> = ({ className = 'w-48 h-6 text-[var(--an-gold,#D4AF37)]', strokeWidth = 1.5 }) => {
   return (
     <svg
       viewBox="0 0 200 24"
@@ -267,8 +267,8 @@ export const ScallopDivider: React.FC<{
   className?: string;
 }> = ({ direction = 'dark-to-cream', className = '' }) => {
   const isDarkToCream = direction === 'dark-to-cream';
-  const fillColor = isDarkToCream ? '#FAF6F0' : '#2B0711';
-  const bgColor = isDarkToCream ? '#2B0711' : '#FAF6F0';
+  const fillColor = isDarkToCream ? 'var(--an-paper,#FAF6F0)' : 'var(--an-d2,#2B0711)';
+  const bgColor = isDarkToCream ? 'var(--an-d2,#2B0711)' : 'var(--an-paper,#FAF6F0)';
 
   return (
     <div
@@ -321,7 +321,7 @@ export const ScallopDivider: React.FC<{
             C 1025 22 1075 22 1100 0
             C 1125 22 1175 22 1200 0
           "
-          stroke="#D4AF37"
+          stroke="var(--an-gold,#D4AF37)"
           strokeWidth="1.2"
           opacity="0.75"
         />
@@ -648,7 +648,7 @@ const TRANSLATIONS = {
 // ==========================================
 // 8. MAIN TEMPLATE COMPONENT
 // ==========================================
-export const AnorWeddingSite: React.FC<WebsiteTemplateProps> = ({
+const AnorWeddingSiteInner: React.FC<WebsiteTemplateProps> = ({
   data,
   lang = 'ru',
   isOpened = false,
@@ -818,15 +818,15 @@ export const AnorWeddingSite: React.FC<WebsiteTemplateProps> = ({
       <div
         className={`${
           isPreview ? 'h-full min-h-full p-4' : 'min-h-[100dvh] p-4 sm:p-6'
-        } w-full bg-[#2B0711] text-[#FDF8F0] flex flex-col items-center justify-center relative overflow-hidden select-none`}
+        } w-full bg-[var(--an-d2,#2B0711)] text-[var(--an-paper2,#FDF8F0)] flex flex-col items-center justify-center relative overflow-hidden select-none`}
         style={{ fontFamily: SANS_FONT }}
       >
         {/* Subtle velvet texture overlay */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#350A16] via-[#2B0711] to-[#1E040B] opacity-90 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#350A16] via-[var(--an-d2,#2B0711)] to-[var(--an-d1,#1E040B)] opacity-90 pointer-events-none" />
 
         {/* Floating Language Switcher in Envelope screen */}
-        <div className="absolute top-4 right-4 z-30 flex items-center gap-1 bg-[#1E040B]/90 border border-[#D4AF37]/40 p-1 rounded-full shadow-lg backdrop-blur-md">
-          <Globe className="w-3.5 h-3.5 text-[#D4AF37] ml-1.5" aria-hidden="true" />
+        <div className="absolute top-4 right-4 z-30 flex items-center gap-1 bg-[var(--an-d1,#1E040B)]/90 border border-[var(--an-gold,#D4AF37)]/40 p-1 rounded-full shadow-lg backdrop-blur-md">
+          <Globe className="w-3.5 h-3.5 text-[var(--an-gold,#D4AF37)] ml-1.5" aria-hidden="true" />
           {(['ru', 'uz', 'en'] as const).map((l) => (
             <button
               key={l}
@@ -834,7 +834,7 @@ export const AnorWeddingSite: React.FC<WebsiteTemplateProps> = ({
               aria-label={`Tilni tanlash: ${l.toUpperCase()}`}
               className={`px-2.5 py-1 rounded-full text-xs font-bold uppercase transition-all ${
                 currentLang === l
-                  ? 'bg-[#7A1B2E] text-[#FDF8F0] shadow-sm'
+                  ? 'bg-[var(--an-main,#7A1B2E)] text-[var(--an-paper2,#FDF8F0)] shadow-sm'
                   : 'text-[#E6C29E] hover:text-white'
               }`}
             >
@@ -844,32 +844,32 @@ export const AnorWeddingSite: React.FC<WebsiteTemplateProps> = ({
         </div>
 
         {/* Card Frame */}
-        <div className="w-full max-w-sm bg-[#320814] border border-[#D4AF37]/50 rounded-3xl p-6 sm:p-8 shadow-2xl flex flex-col items-center gap-5 relative text-center z-10">
+        <div className="w-full max-w-sm bg-[var(--an-d4,#320814)] border border-[var(--an-gold,#D4AF37)]/50 rounded-3xl p-6 sm:p-8 shadow-2xl flex flex-col items-center gap-5 relative text-center z-10">
           {/* Suzani corners in card */}
           <SuzaniCorner
             position="top-left"
-            className="absolute top-2 left-2 w-12 h-12 text-[#D4AF37]/60 pointer-events-none"
+            className="absolute top-2 left-2 w-12 h-12 text-[var(--an-gold,#D4AF37)]/60 pointer-events-none"
           />
           <SuzaniCorner
             position="top-right"
-            className="absolute top-2 right-2 w-12 h-12 text-[#D4AF37]/60 pointer-events-none"
+            className="absolute top-2 right-2 w-12 h-12 text-[var(--an-gold,#D4AF37)]/60 pointer-events-none"
           />
           <SuzaniCorner
             position="bottom-left"
-            className="absolute bottom-2 left-2 w-12 h-12 text-[#D4AF37]/60 pointer-events-none"
+            className="absolute bottom-2 left-2 w-12 h-12 text-[var(--an-gold,#D4AF37)]/60 pointer-events-none"
           />
           <SuzaniCorner
             position="bottom-right"
-            className="absolute bottom-2 right-2 w-12 h-12 text-[#D4AF37]/60 pointer-events-none"
+            className="absolute bottom-2 right-2 w-12 h-12 text-[var(--an-gold,#D4AF37)]/60 pointer-events-none"
           />
 
           {/* Golden Pomegranate Wax Seal / Emblem */}
-          <div className="w-20 h-20 rounded-full bg-[#1E040B] border border-[#D4AF37] flex items-center justify-center text-[#D4AF37] shadow-xl relative mt-2">
-            <PomegranateMark className="w-12 h-12 text-[#D4AF37]" animated={false} />
+          <div className="w-20 h-20 rounded-full bg-[var(--an-d1,#1E040B)] border border-[var(--an-gold,#D4AF37)] flex items-center justify-center text-[var(--an-gold,#D4AF37)] shadow-xl relative mt-2">
+            <PomegranateMark className="w-12 h-12 text-[var(--an-gold,#D4AF37)]" animated={false} />
           </div>
 
           <span
-            className="text-[11px] uppercase tracking-[0.25em] text-[#D4AF37] font-semibold"
+            className="text-[11px] uppercase tracking-[0.25em] text-[var(--an-gold,#D4AF37)] font-semibold"
             style={{ fontFamily: SANS_FONT }}
           >
             {t.invitationTitle}
@@ -877,19 +877,19 @@ export const AnorWeddingSite: React.FC<WebsiteTemplateProps> = ({
 
           <div className="flex flex-col items-center gap-1">
             <h1
-              className="text-3xl sm:text-4xl text-[#FDF8F0] tracking-wide font-normal leading-tight"
+              className="text-3xl sm:text-4xl text-[var(--an-paper2,#FDF8F0)] tracking-wide font-normal leading-tight"
               style={{ fontFamily: SERIF_FONT, fontWeight: 600 }}
             >
               {groomName}
             </h1>
             <span
-              className="text-[#D4AF37] text-2xl italic leading-none my-0.5"
+              className="text-[var(--an-gold,#D4AF37)] text-2xl italic leading-none my-0.5"
               style={{ fontFamily: SERIF_FONT }}
             >
               &
             </span>
             <h1
-              className="text-3xl sm:text-4xl text-[#FDF8F0] tracking-wide font-normal leading-tight"
+              className="text-3xl sm:text-4xl text-[var(--an-paper2,#FDF8F0)] tracking-wide font-normal leading-tight"
               style={{ fontFamily: SERIF_FONT, fontWeight: 600 }}
             >
               {brideName}
@@ -906,7 +906,7 @@ export const AnorWeddingSite: React.FC<WebsiteTemplateProps> = ({
           <button
             type="button"
             onClick={onOpenEnvelope}
-            className="w-full min-h-[48px] py-3 px-6 bg-gradient-to-r from-[#5E1224] via-[#7A1B2E] to-[#5E1224] hover:from-[#7A1B2E] hover:to-[#5E1224] text-[#FDF8F0] font-semibold rounded-2xl text-xs uppercase tracking-widest border border-[#D4AF37]/50 shadow-lg active:scale-95 transition-all mt-2 cursor-pointer"
+            className="w-full min-h-[48px] py-3 px-6 bg-gradient-to-r from-[var(--an-deep,#5E1224)] via-[var(--an-main,#7A1B2E)] to-[var(--an-deep,#5E1224)] hover:from-[var(--an-main,#7A1B2E)] hover:to-[var(--an-deep,#5E1224)] text-[var(--an-paper2,#FDF8F0)] font-semibold rounded-2xl text-xs uppercase tracking-widest border border-[var(--an-gold,#D4AF37)]/50 shadow-lg active:scale-95 transition-all mt-2 cursor-pointer"
           >
             {t.openEnvelopeBtn}
           </button>
@@ -919,8 +919,8 @@ export const AnorWeddingSite: React.FC<WebsiteTemplateProps> = ({
   // MAIN INVITATION SITE (Opened State)
   // ==========================================
   const containerClasses = isPreview
-    ? 'w-full h-full overflow-y-auto bg-[#2B0711] text-[#2E0711] select-none scrollbar-thin relative'
-    : 'min-h-[100dvh] w-full bg-[#2B0711] text-[#2E0711] flex flex-col items-center select-none relative overflow-x-hidden';
+    ? 'w-full h-full overflow-y-auto bg-[var(--an-d2,#2B0711)] text-[var(--an-d3,#2E0711)] select-none scrollbar-thin relative'
+    : 'min-h-[100dvh] w-full bg-[var(--an-d2,#2B0711)] text-[var(--an-d3,#2E0711)] flex flex-col items-center select-none relative overflow-x-hidden';
 
   const innerClasses = 'w-full max-w-lg mx-auto flex flex-col relative z-20';
 
@@ -932,8 +932,8 @@ export const AnorWeddingSite: React.FC<WebsiteTemplateProps> = ({
       {/* FLOATING CONTROLS (Top Bar) */}
       <div className="fixed top-3 left-3 right-3 z-50 flex items-center justify-between pointer-events-none max-w-lg mx-auto">
         {/* Language switcher */}
-        <div className="pointer-events-auto flex items-center gap-1 bg-[#1E040B]/90 border border-[#D4AF37]/50 p-1 rounded-full shadow-xl backdrop-blur-md">
-          <Globe className="w-3.5 h-3.5 text-[#D4AF37] ml-1.5" aria-hidden="true" />
+        <div className="pointer-events-auto flex items-center gap-1 bg-[var(--an-d1,#1E040B)]/90 border border-[var(--an-gold,#D4AF37)]/50 p-1 rounded-full shadow-xl backdrop-blur-md">
+          <Globe className="w-3.5 h-3.5 text-[var(--an-gold,#D4AF37)] ml-1.5" aria-hidden="true" />
           {(['ru', 'uz', 'en'] as const).map((l) => (
             <button
               key={l}
@@ -941,7 +941,7 @@ export const AnorWeddingSite: React.FC<WebsiteTemplateProps> = ({
               aria-label={`Tilni tanlash: ${l.toUpperCase()}`}
               className={`px-2.5 py-1 rounded-full text-xs font-bold uppercase transition-all ${
                 currentLang === l
-                  ? 'bg-[#7A1B2E] text-[#FDF8F0] shadow-sm'
+                  ? 'bg-[var(--an-main,#7A1B2E)] text-[var(--an-paper2,#FDF8F0)] shadow-sm'
                   : 'text-[#E6C29E] hover:text-white'
               }`}
             >
@@ -958,11 +958,11 @@ export const AnorWeddingSite: React.FC<WebsiteTemplateProps> = ({
               onClick={() => setShowSectionManager(!showSectionManager)}
               aria-label={t.sectionsManager}
               title={t.sectionsManager}
-              className="w-11 h-11 rounded-full bg-[#1E040B]/90 border border-[#D4AF37]/50 text-[#D4AF37] flex items-center justify-center shadow-xl backdrop-blur-md hover:bg-[#320814] transition-all relative cursor-pointer"
+              className="w-11 h-11 rounded-full bg-[var(--an-d1,#1E040B)]/90 border border-[var(--an-gold,#D4AF37)]/50 text-[var(--an-gold,#D4AF37)] flex items-center justify-center shadow-xl backdrop-blur-md hover:bg-[var(--an-d4,#320814)] transition-all relative cursor-pointer"
             >
-              <SlidersHorizontal className="w-4 h-4 text-[#D4AF37]" aria-hidden="true" />
+              <SlidersHorizontal className="w-4 h-4 text-[var(--an-gold,#D4AF37)]" aria-hidden="true" />
               {hiddenSections.length > 0 && (
-                <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[#7A1B2E] text-white text-[11px] font-bold flex items-center justify-center border border-white/40">
+                <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[var(--an-main,#7A1B2E)] text-white text-[11px] font-bold flex items-center justify-center border border-white/40">
                   {hiddenSections.length}
                 </span>
               )}
@@ -974,16 +974,16 @@ export const AnorWeddingSite: React.FC<WebsiteTemplateProps> = ({
               type="button"
               onClick={onToggleAudio}
               aria-label={isPlaying ? t.audioPause : t.audioPlay}
-              className="w-11 h-11 rounded-full bg-[#1E040B]/90 border border-[#D4AF37]/50 text-[#D4AF37] flex items-center justify-center shadow-xl backdrop-blur-md hover:bg-[#320814] transition-all cursor-pointer"
+              className="w-11 h-11 rounded-full bg-[var(--an-d1,#1E040B)]/90 border border-[var(--an-gold,#D4AF37)]/50 text-[var(--an-gold,#D4AF37)] flex items-center justify-center shadow-xl backdrop-blur-md hover:bg-[var(--an-d4,#320814)] transition-all cursor-pointer"
             >
               {isPlaying ? (
                 <div className="flex items-center gap-0.5" aria-hidden="true">
-                  <span className="w-1 h-3 bg-[#D4AF37] rounded-full animate-bounce" />
+                  <span className="w-1 h-3 bg-[var(--an-gold,#D4AF37)] rounded-full animate-bounce" />
                   <span className="w-1 h-4 bg-[#F2D89A] rounded-full animate-bounce [animation-delay:0.2s]" />
-                  <span className="w-1 h-2.5 bg-[#D4AF37] rounded-full animate-bounce [animation-delay:0.4s]" />
+                  <span className="w-1 h-2.5 bg-[var(--an-gold,#D4AF37)] rounded-full animate-bounce [animation-delay:0.4s]" />
                 </div>
               ) : (
-                <VolumeX className="w-4 h-4 text-[#D4AF37]/75" aria-hidden="true" />
+                <VolumeX className="w-4 h-4 text-[var(--an-gold,#D4AF37)]/75" aria-hidden="true" />
               )}
             </button>
           )}
@@ -1000,10 +1000,10 @@ export const AnorWeddingSite: React.FC<WebsiteTemplateProps> = ({
             role="dialog"
             aria-modal="true"
             aria-label={t.sectionsManager}
-            className="fixed top-16 right-3 left-3 max-w-sm mx-auto z-50 bg-[#1E040B]/95 border border-[#D4AF37]/70 rounded-2xl p-4 shadow-2xl backdrop-blur-xl text-[#FDF8F0] flex flex-col gap-3"
+            className="fixed top-16 right-3 left-3 max-w-sm mx-auto z-50 bg-[var(--an-d1,#1E040B)]/95 border border-[var(--an-gold,#D4AF37)]/70 rounded-2xl p-4 shadow-2xl backdrop-blur-xl text-[var(--an-paper2,#FDF8F0)] flex flex-col gap-3"
           >
-            <div className="flex items-center justify-between border-b border-[#D4AF37]/30 pb-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#D4AF37] flex items-center gap-1.5">
+            <div className="flex items-center justify-between border-b border-[var(--an-gold,#D4AF37)]/30 pb-2">
+              <span className="text-xs font-bold uppercase tracking-wider text-[var(--an-gold,#D4AF37)] flex items-center gap-1.5">
                 <SlidersHorizontal className="w-3.5 h-3.5" aria-hidden="true" />
                 {t.sectionsManager}
               </span>
@@ -1011,7 +1011,7 @@ export const AnorWeddingSite: React.FC<WebsiteTemplateProps> = ({
                 type="button"
                 onClick={() => setShowSectionManager(false)}
                 aria-label={t.close}
-                className="w-8 h-8 rounded-full bg-[#320814] hover:bg-[#7A1B2E] text-stone-300 flex items-center justify-center transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-full bg-[var(--an-d4,#320814)] hover:bg-[var(--an-main,#7A1B2E)] text-stone-300 flex items-center justify-center transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
               </button>
@@ -1025,13 +1025,13 @@ export const AnorWeddingSite: React.FC<WebsiteTemplateProps> = ({
                   onClick={() => toggleHideSection(sec.key)}
                   className={`py-2 px-2.5 rounded-xl text-xs font-semibold border flex items-center justify-between gap-1.5 transition-all text-left ${
                     isSectionVisible(sec.key)
-                      ? 'bg-[#3A0C18] border-[#D4AF37]/60 text-[#F5DFB8]'
+                      ? 'bg-[#3A0C18] border-[var(--an-gold,#D4AF37)]/60 text-[var(--an-gold-light,#F5DFB8)]'
                       : 'bg-[#180308] border-stone-800 text-stone-500 line-through'
                   }`}
                 >
                   <span className="truncate">{t.sections[sec.id]}</span>
                   {isSectionVisible(sec.key) ? (
-                    <Eye className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" aria-hidden="true" />
+                    <Eye className="w-3.5 h-3.5 text-[var(--an-gold,#D4AF37)] shrink-0" aria-hidden="true" />
                   ) : (
                     <EyeOff className="w-3.5 h-3.5 text-stone-500 shrink-0" aria-hidden="true" />
                   )}
@@ -1043,7 +1043,7 @@ export const AnorWeddingSite: React.FC<WebsiteTemplateProps> = ({
               <button
                 type="button"
                 onClick={() => setHiddenSections([])}
-                className="mt-1 w-full py-2.5 bg-[#7A1B2E] hover:bg-[#5E1224] text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-md border border-[#D4AF37]/40 cursor-pointer"
+                className="mt-1 w-full py-2.5 bg-[var(--an-main,#7A1B2E)] hover:bg-[var(--an-deep,#5E1224)] text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-md border border-[var(--an-gold,#D4AF37)]/40 cursor-pointer"
               >
                 {t.restoreAll}
               </button>
@@ -1059,24 +1059,24 @@ export const AnorWeddingSite: React.FC<WebsiteTemplateProps> = ({
         {isSectionVisible('hero') && (
           <section
             aria-label={t.invitationTitle}
-            className="w-full min-h-[90vh] flex flex-col justify-between items-center text-center px-4 pt-16 pb-8 bg-[#2B0711] text-[#FDF8F0] relative overflow-hidden"
+            className="w-full min-h-[90vh] flex flex-col justify-between items-center text-center px-4 pt-16 pb-8 bg-[var(--an-d2,#2B0711)] text-[var(--an-paper2,#FDF8F0)] relative overflow-hidden"
           >
             {/* Corner Suzani Ornaments */}
             <SuzaniCorner
               position="top-left"
-              className="absolute top-3 left-3 w-16 h-16 sm:w-20 sm:h-20 text-[#D4AF37]/65 pointer-events-none"
+              className="absolute top-3 left-3 w-16 h-16 sm:w-20 sm:h-20 text-[var(--an-gold,#D4AF37)]/65 pointer-events-none"
             />
             <SuzaniCorner
               position="top-right"
-              className="absolute top-3 right-3 w-16 h-16 sm:w-20 sm:h-20 text-[#D4AF37]/65 pointer-events-none"
+              className="absolute top-3 right-3 w-16 h-16 sm:w-20 sm:h-20 text-[var(--an-gold,#D4AF37)]/65 pointer-events-none"
             />
             <SuzaniCorner
               position="bottom-left"
-              className="absolute bottom-6 left-3 w-16 h-16 sm:w-20 sm:h-20 text-[#D4AF37]/65 pointer-events-none"
+              className="absolute bottom-6 left-3 w-16 h-16 sm:w-20 sm:h-20 text-[var(--an-gold,#D4AF37)]/65 pointer-events-none"
             />
             <SuzaniCorner
               position="bottom-right"
-              className="absolute bottom-6 right-3 w-16 h-16 sm:w-20 sm:h-20 text-[#D4AF37]/65 pointer-events-none"
+              className="absolute bottom-6 right-3 w-16 h-16 sm:w-20 sm:h-20 text-[var(--an-gold,#D4AF37)]/65 pointer-events-none"
             />
 
             {/* In-preview hide button */}
@@ -1086,7 +1086,7 @@ export const AnorWeddingSite: React.FC<WebsiteTemplateProps> = ({
                 onClick={() => toggleHideSection('hero')}
                 title={t.hideSectionHint}
                 aria-label={t.hideSectionHint}
-                className="absolute top-4 right-14 z-20 w-8 h-8 rounded-full bg-[#1E040B]/80 text-[#D4AF37] border border-[#D4AF37]/40 flex items-center justify-center cursor-pointer"
+                className="absolute top-4 right-14 z-20 w-8 h-8 rounded-full bg-[var(--an-d1,#1E040B)]/80 text-[var(--an-gold,#D4AF37)] border border-[var(--an-gold,#D4AF37)]/40 flex items-center justify-center cursor-pointer"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
               </button>
@@ -1095,36 +1095,36 @@ export const AnorWeddingSite: React.FC<WebsiteTemplateProps> = ({
             {/* Top Subtitle */}
             <div className="flex flex-col items-center gap-2 pt-4">
               <span
-                className="text-[11px] uppercase tracking-[0.3em] text-[#D4AF37] font-semibold"
+                className="text-[11px] uppercase tracking-[0.3em] text-[var(--an-gold,#D4AF37)] font-semibold"
                 style={{ fontFamily: SANS_FONT }}
               >
                 {t.invitationTitle}
               </span>
-              <SuzaniDivider className="w-36 h-4 text-[#D4AF37]/50" />
+              <SuzaniDivider className="w-36 h-4 text-[var(--an-gold,#D4AF37)]/50" />
             </div>
 
             {/* Central Pomegranate Mark with slow single-run path drawing */}
             <div className="flex flex-col items-center gap-4 my-auto py-6">
-              <div className="w-24 h-24 rounded-full bg-[#1E040B] border border-[#D4AF37]/80 flex items-center justify-center text-[#D4AF37] shadow-2xl relative">
-                <PomegranateMark className="w-16 h-16 text-[#D4AF37]" animated={true} />
+              <div className="w-24 h-24 rounded-full bg-[var(--an-d1,#1E040B)] border border-[var(--an-gold,#D4AF37)]/80 flex items-center justify-center text-[var(--an-gold,#D4AF37)] shadow-2xl relative">
+                <PomegranateMark className="w-16 h-16 text-[var(--an-gold,#D4AF37)]" animated={true} />
               </div>
 
               {/* Couple Names */}
               <div className="flex flex-col items-center gap-1 mt-2">
                 <h1
-                  className="text-4xl sm:text-5xl text-[#FDF8F0] tracking-wide font-normal leading-tight"
+                  className="text-4xl sm:text-5xl text-[var(--an-paper2,#FDF8F0)] tracking-wide font-normal leading-tight"
                   style={{ fontFamily: SERIF_FONT, fontWeight: 600 }}
                 >
                   {groomName}
                 </h1>
                 <span
-                  className="text-[#D4AF37] text-2xl sm:text-3xl italic leading-none my-1"
+                  className="text-[var(--an-gold,#D4AF37)] text-2xl sm:text-3xl italic leading-none my-1"
                   style={{ fontFamily: SERIF_FONT }}
                 >
                   &
                 </span>
                 <h1
-                  className="text-4xl sm:text-5xl text-[#FDF8F0] tracking-wide font-normal leading-tight"
+                  className="text-4xl sm:text-5xl text-[var(--an-paper2,#FDF8F0)] tracking-wide font-normal leading-tight"
                   style={{ fontFamily: SERIF_FONT, fontWeight: 600 }}
                 >
                   {brideName}
@@ -1133,7 +1133,7 @@ export const AnorWeddingSite: React.FC<WebsiteTemplateProps> = ({
 
               {/* Welcome text */}
               <p
-                className="text-sm sm:text-base text-[#F5DFB8]/90 italic max-w-sm px-4 leading-relaxed mt-2"
+                className="text-sm sm:text-base text-[var(--an-gold-light,#F5DFB8)]/90 italic max-w-sm px-4 leading-relaxed mt-2"
                 style={{ fontFamily: SERIF_FONT }}
               >
                 «{t.welcomeText}»
@@ -1141,13 +1141,13 @@ export const AnorWeddingSite: React.FC<WebsiteTemplateProps> = ({
             </div>
 
             {/* Hero Bottom: Date & Time strip */}
-            <div className="w-full max-w-xs border-t border-[#D4AF37]/30 pt-4 flex items-center justify-around text-xs text-[#F5DFB8]">
+            <div className="w-full max-w-xs border-t border-[var(--an-gold,#D4AF37)]/30 pt-4 flex items-center justify-around text-xs text-[var(--an-gold-light,#F5DFB8)]">
               <div className="flex items-center gap-1.5">
-                <Calendar className="w-4 h-4 text-[#D4AF37]" aria-hidden="true" />
+                <Calendar className="w-4 h-4 text-[var(--an-gold,#D4AF37)]" aria-hidden="true" />
                 <span className="capitalize">{dateFormatted.full}</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <Clock className="w-4 h-4 text-[#D4AF37]" aria-hidden="true" />
+                <Clock className="w-4 h-4 text-[var(--an-gold,#D4AF37)]" aria-hidden="true" />
                 <span>{timeStr}</span>
               </div>
             </div>
@@ -1160,7 +1160,7 @@ export const AnorWeddingSite: React.FC<WebsiteTemplateProps> = ({
         {/* ==================================================== */}
         {/* CREAM PAPER CONTENT SECTIONS */}
         {/* ==================================================== */}
-        <div className="w-full bg-[#FAF6F0] text-[#2E0711] flex flex-col items-center">
+        <div className="w-full bg-[var(--an-paper,#FAF6F0)] text-[var(--an-d3,#2E0711)] flex flex-col items-center">
           {/* ==================================================== */}
           {/* 2. PHOTO SECTION (Arched Oriental Frame) */}
           {/* ==================================================== */}
@@ -1172,19 +1172,19 @@ export const AnorWeddingSite: React.FC<WebsiteTemplateProps> = ({
                   onClick={() => toggleHideSection('photo')}
                   title={t.hideSectionHint}
                   aria-label={t.hideSectionHint}
-                  className="absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-[#FAF6F0] text-[#7A1B2E] border border-[#D4AF37]/50 flex items-center justify-center cursor-pointer shadow-sm"
+                  className="absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-[var(--an-paper,#FAF6F0)] text-[var(--an-main,#7A1B2E)] border border-[var(--an-gold,#D4AF37)]/50 flex items-center justify-center cursor-pointer shadow-sm"
                 >
                   <X className="w-4 h-4" aria-hidden="true" />
                 </button>
               )}
 
               {/* Arch Frame */}
-              <div className="w-full max-w-sm rounded-t-[140px] sm:rounded-t-[180px] rounded-b-3xl p-3 bg-[#FAF6F0] border-2 border-[#D4AF37]/60 shadow-xl relative overflow-hidden">
+              <div className="w-full max-w-sm rounded-t-[140px] sm:rounded-t-[180px] rounded-b-3xl p-3 bg-[var(--an-paper,#FAF6F0)] border-2 border-[var(--an-gold,#D4AF37)]/60 shadow-xl relative overflow-hidden">
                 {/* Outer hairline ornament */}
-                <div className="absolute inset-1.5 rounded-t-[132px] sm:rounded-t-[172px] rounded-b-2xl border border-[#D4AF37]/30 pointer-events-none" />
+                <div className="absolute inset-1.5 rounded-t-[132px] sm:rounded-t-[172px] rounded-b-2xl border border-[var(--an-gold,#D4AF37)]/30 pointer-events-none" />
 
                 {heroPhotoUrl ? (
-                  <div className="w-full h-80 sm:h-96 rounded-t-[128px] sm:rounded-t-[168px] rounded-b-xl overflow-hidden relative bg-[#FAF6F0]">
+                  <div className="w-full h-80 sm:h-96 rounded-t-[128px] sm:rounded-t-[168px] rounded-b-xl overflow-hidden relative bg-[var(--an-paper,#FAF6F0)]">
                     <img
                       src={heroPhotoUrl}
                       alt={`${groomName} & ${brideName}`}
@@ -1193,8 +1193,8 @@ export const AnorWeddingSite: React.FC<WebsiteTemplateProps> = ({
                       className="w-full h-full object-cover"
                     />
                     {/* Subtle warm vignette */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#2B0711]/60 via-transparent to-transparent flex flex-col justify-end p-4 text-left">
-                      <span className="text-xs font-bold uppercase tracking-wider text-[#F5DFB8]">
+                    <div className="absolute inset-0 bg-gradient-to-t from-[var(--an-d2,#2B0711)]/60 via-transparent to-transparent flex flex-col justify-end p-4 text-left">
+                      <span className="text-xs font-bold uppercase tracking-wider text-[var(--an-gold-light,#F5DFB8)]">
                         {groomName} & {brideName}
                       </span>
                       <span
@@ -1206,16 +1206,16 @@ export const AnorWeddingSite: React.FC<WebsiteTemplateProps> = ({
                     </div>
                   </div>
                 ) : (
-                  <div className="w-full h-72 sm:h-80 rounded-t-[128px] sm:rounded-t-[168px] rounded-b-xl bg-[#F5EFEB] flex flex-col items-center justify-center p-6 text-center border border-[#D4AF37]/25">
-                    <PomegranateMark className="w-16 h-16 text-[#C5A059] mb-3" animated={false} />
+                  <div className="w-full h-72 sm:h-80 rounded-t-[128px] sm:rounded-t-[168px] rounded-b-xl bg-[#F5EFEB] flex flex-col items-center justify-center p-6 text-center border border-[var(--an-gold,#D4AF37)]/25">
+                    <PomegranateMark className="w-16 h-16 text-[var(--an-gold2,#C5A059)] mb-3" animated={false} />
                     <h3
-                      className="text-2xl text-[#5E1224] font-normal"
+                      className="text-2xl text-[var(--an-deep,#5E1224)] font-normal"
                       style={{ fontFamily: SERIF_FONT, fontWeight: 600 }}
                     >
                       {groomName} & {brideName}
                     </h3>
-                    <SuzaniDivider className="w-28 h-4 text-[#C5A059]/60 my-2" />
-                    <p className="text-xs text-[#6B4C55] capitalize">{dateFormatted.full}</p>
+                    <SuzaniDivider className="w-28 h-4 text-[var(--an-gold2,#C5A059)]/60 my-2" />
+                    <p className="text-xs text-[var(--an-muted,#6B4C55)] capitalize">{dateFormatted.full}</p>
                   </div>
                 )}
               </div>
@@ -1226,28 +1226,28 @@ export const AnorWeddingSite: React.FC<WebsiteTemplateProps> = ({
           {/* 3. VIDEO SECTION */}
           {/* ==================================================== */}
           {isSectionVisible('video') && data.videoUrl && (
-            <section className="w-full py-10 px-4 sm:px-6 flex flex-col items-center text-center relative border-t border-[#EFE6D8]">
+            <section className="w-full py-10 px-4 sm:px-6 flex flex-col items-center text-center relative border-t border-[var(--an-soft,#EFE6D8)]">
               {isPreview && (
                 <button
                   type="button"
                   onClick={() => toggleHideSection('video')}
                   title={t.hideSectionHint}
                   aria-label={t.hideSectionHint}
-                  className="absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-[#FAF6F0] text-[#7A1B2E] border border-[#D4AF37]/50 flex items-center justify-center cursor-pointer shadow-sm"
+                  className="absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-[var(--an-paper,#FAF6F0)] text-[var(--an-main,#7A1B2E)] border border-[var(--an-gold,#D4AF37)]/50 flex items-center justify-center cursor-pointer shadow-sm"
                 >
                   <X className="w-4 h-4" aria-hidden="true" />
                 </button>
               )}
 
               <span
-                className="text-[11px] uppercase tracking-[0.25em] text-[#7A1B2E] font-semibold mb-1"
+                className="text-[11px] uppercase tracking-[0.25em] text-[var(--an-main,#7A1B2E)] font-semibold mb-1"
                 style={{ fontFamily: SANS_FONT }}
               >
                 {t.videoTitle}
               </span>
-              <SuzaniDivider className="w-32 h-4 text-[#C5A059]/70 mb-4" />
+              <SuzaniDivider className="w-32 h-4 text-[var(--an-gold2,#C5A059)]/70 mb-4" />
 
-              <div className="w-full max-w-sm aspect-video rounded-2xl overflow-hidden border-2 border-[#D4AF37]/50 bg-black shadow-lg">
+              <div className="w-full max-w-sm aspect-video rounded-2xl overflow-hidden border-2 border-[var(--an-gold,#D4AF37)]/50 bg-black shadow-lg">
                 <video
                   src={getMediaUrl(data.videoUrl)}
                   controls
@@ -1263,33 +1263,33 @@ export const AnorWeddingSite: React.FC<WebsiteTemplateProps> = ({
           {/* 4. LOVE STORY SECTION */}
           {/* ==================================================== */}
           {isSectionVisible('loveStory') && loveStory && (
-            <section className="w-full py-12 px-4 sm:px-6 flex flex-col items-center text-center relative border-t border-[#EFE6D8]">
+            <section className="w-full py-12 px-4 sm:px-6 flex flex-col items-center text-center relative border-t border-[var(--an-soft,#EFE6D8)]">
               {isPreview && (
                 <button
                   type="button"
                   onClick={() => toggleHideSection('loveStory')}
                   title={t.hideSectionHint}
                   aria-label={t.hideSectionHint}
-                  className="absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-[#FAF6F0] text-[#7A1B2E] border border-[#D4AF37]/50 flex items-center justify-center cursor-pointer shadow-sm"
+                  className="absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-[var(--an-paper,#FAF6F0)] text-[var(--an-main,#7A1B2E)] border border-[var(--an-gold,#D4AF37)]/50 flex items-center justify-center cursor-pointer shadow-sm"
                 >
                   <X className="w-4 h-4" aria-hidden="true" />
                 </button>
               )}
 
-              <div className="w-12 h-12 rounded-full bg-[#F5EFEB] border border-[#D4AF37]/60 flex items-center justify-center text-[#7A1B2E] mb-3 shadow-inner">
-                <PomegranateMark className="w-7 h-7 text-[#7A1B2E]" animated={false} />
+              <div className="w-12 h-12 rounded-full bg-[#F5EFEB] border border-[var(--an-gold,#D4AF37)]/60 flex items-center justify-center text-[var(--an-main,#7A1B2E)] mb-3 shadow-inner">
+                <PomegranateMark className="w-7 h-7 text-[var(--an-main,#7A1B2E)]" animated={false} />
               </div>
 
               <span
-                className="text-[11px] uppercase tracking-[0.25em] text-[#7A1B2E] font-semibold mb-1"
+                className="text-[11px] uppercase tracking-[0.25em] text-[var(--an-main,#7A1B2E)] font-semibold mb-1"
                 style={{ fontFamily: SANS_FONT }}
               >
                 {t.ourStoryTitle}
               </span>
-              <SuzaniDivider className="w-36 h-4 text-[#C5A059] mb-4" />
+              <SuzaniDivider className="w-36 h-4 text-[var(--an-gold2,#C5A059)] mb-4" />
 
               <p
-                className="text-base sm:text-lg text-[#2E0711] italic max-w-md px-3 leading-relaxed"
+                className="text-base sm:text-lg text-[var(--an-d3,#2E0711)] italic max-w-md px-3 leading-relaxed"
                 style={{ fontFamily: SERIF_FONT }}
               >
                 «{loveStory}»
@@ -1301,53 +1301,53 @@ export const AnorWeddingSite: React.FC<WebsiteTemplateProps> = ({
           {/* 5. DATE & VENUE + MAPS + CALENDAR */}
           {/* ==================================================== */}
           {isSectionVisible('dateVenue') && (
-            <section className="w-full py-12 px-4 sm:px-6 flex flex-col items-center text-center relative border-t border-[#EFE6D8]">
+            <section className="w-full py-12 px-4 sm:px-6 flex flex-col items-center text-center relative border-t border-[var(--an-soft,#EFE6D8)]">
               {isPreview && (
                 <button
                   type="button"
                   onClick={() => toggleHideSection('dateVenue')}
                   title={t.hideSectionHint}
                   aria-label={t.hideSectionHint}
-                  className="absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-[#FAF6F0] text-[#7A1B2E] border border-[#D4AF37]/50 flex items-center justify-center cursor-pointer shadow-sm"
+                  className="absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-[var(--an-paper,#FAF6F0)] text-[var(--an-main,#7A1B2E)] border border-[var(--an-gold,#D4AF37)]/50 flex items-center justify-center cursor-pointer shadow-sm"
                 >
                   <X className="w-4 h-4" aria-hidden="true" />
                 </button>
               )}
 
               <span
-                className="text-[11px] uppercase tracking-[0.25em] text-[#7A1B2E] font-semibold mb-1"
+                className="text-[11px] uppercase tracking-[0.25em] text-[var(--an-main,#7A1B2E)] font-semibold mb-1"
                 style={{ fontFamily: SANS_FONT }}
               >
                 {t.dateAndPlace}
               </span>
-              <SuzaniDivider className="w-36 h-4 text-[#C5A059] mb-4" />
+              <SuzaniDivider className="w-36 h-4 text-[var(--an-gold2,#C5A059)] mb-4" />
 
-              <div className="w-full max-w-sm bg-[#F5EFEB] border border-[#D4AF37]/50 rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col gap-4">
+              <div className="w-full max-w-sm bg-[#F5EFEB] border border-[var(--an-gold,#D4AF37)]/50 rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col gap-4">
                 {/* Venue name & Address */}
                 <div className="flex flex-col items-center gap-1">
                   <h3
-                    className="text-2xl sm:text-3xl text-[#5E1224] font-normal"
+                    className="text-2xl sm:text-3xl text-[var(--an-deep,#5E1224)] font-normal"
                     style={{ fontFamily: SERIF_FONT, fontWeight: 600 }}
                   >
                     {venue}
                   </h3>
-                  <div className="flex items-center justify-center gap-1.5 text-xs sm:text-sm text-[#55333C] mt-1 max-w-xs">
-                    <MapPin className="w-4 h-4 text-[#7A1B2E] shrink-0" aria-hidden="true" />
+                  <div className="flex items-center justify-center gap-1.5 text-xs sm:text-sm text-[var(--an-muted2,#55333C)] mt-1 max-w-xs">
+                    <MapPin className="w-4 h-4 text-[var(--an-main,#7A1B2E)] shrink-0" aria-hidden="true" />
                     <span>{address}</span>
                   </div>
                 </div>
 
                 {/* Date & Time badges */}
-                <div className="grid grid-cols-2 gap-3 py-3 border-y border-[#D4AF37]/30 text-xs">
-                  <div className="flex flex-col items-center gap-1 p-2.5 bg-white/70 rounded-xl border border-[#D4AF37]/30">
-                    <Calendar className="w-4 h-4 text-[#7A1B2E]" aria-hidden="true" />
-                    <span className="font-semibold text-[#5E1224] capitalize text-center leading-tight">
+                <div className="grid grid-cols-2 gap-3 py-3 border-y border-[var(--an-gold,#D4AF37)]/30 text-xs">
+                  <div className="flex flex-col items-center gap-1 p-2.5 bg-white/70 rounded-xl border border-[var(--an-gold,#D4AF37)]/30">
+                    <Calendar className="w-4 h-4 text-[var(--an-main,#7A1B2E)]" aria-hidden="true" />
+                    <span className="font-semibold text-[var(--an-deep,#5E1224)] capitalize text-center leading-tight">
                       {dateFormatted.full}
                     </span>
                   </div>
-                  <div className="flex flex-col items-center gap-1 p-2.5 bg-white/70 rounded-xl border border-[#D4AF37]/30">
-                    <Clock className="w-4 h-4 text-[#7A1B2E]" aria-hidden="true" />
-                    <span className="font-semibold text-[#5E1224] text-center leading-tight">
+                  <div className="flex flex-col items-center gap-1 p-2.5 bg-white/70 rounded-xl border border-[var(--an-gold,#D4AF37)]/30">
+                    <Clock className="w-4 h-4 text-[var(--an-main,#7A1B2E)]" aria-hidden="true" />
+                    <span className="font-semibold text-[var(--an-deep,#5E1224)] text-center leading-tight">
                       {timeStr}
                     </span>
                   </div>
@@ -1360,18 +1360,18 @@ export const AnorWeddingSite: React.FC<WebsiteTemplateProps> = ({
                       href={getYandexMapsUrl(venue, address)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="min-h-[44px] py-2.5 px-3 bg-white hover:bg-stone-50 border border-[#D4AF37]/50 rounded-xl text-xs font-semibold text-[#5E1224] flex items-center justify-center gap-1.5 shadow-sm transition-all"
+                      className="min-h-[44px] py-2.5 px-3 bg-white hover:bg-stone-50 border border-[var(--an-gold,#D4AF37)]/50 rounded-xl text-xs font-semibold text-[var(--an-deep,#5E1224)] flex items-center justify-center gap-1.5 shadow-sm transition-all"
                     >
-                      <Navigation className="w-3.5 h-3.5 text-[#7A1B2E]" aria-hidden="true" />
+                      <Navigation className="w-3.5 h-3.5 text-[var(--an-main,#7A1B2E)]" aria-hidden="true" />
                       <span>{t.openYandex}</span>
                     </a>
                     <a
                       href={getGoogleMapsUrl(venue, address)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="min-h-[44px] py-2.5 px-3 bg-white hover:bg-stone-50 border border-[#D4AF37]/50 rounded-xl text-xs font-semibold text-[#5E1224] flex items-center justify-center gap-1.5 shadow-sm transition-all"
+                      className="min-h-[44px] py-2.5 px-3 bg-white hover:bg-stone-50 border border-[var(--an-gold,#D4AF37)]/50 rounded-xl text-xs font-semibold text-[var(--an-deep,#5E1224)] flex items-center justify-center gap-1.5 shadow-sm transition-all"
                     >
-                      <Navigation className="w-3.5 h-3.5 text-[#7A1B2E]" aria-hidden="true" />
+                      <Navigation className="w-3.5 h-3.5 text-[var(--an-main,#7A1B2E)]" aria-hidden="true" />
                       <span>{t.openGoogle}</span>
                     </a>
                   </div>
@@ -1380,19 +1380,19 @@ export const AnorWeddingSite: React.FC<WebsiteTemplateProps> = ({
                   <button
                     type="button"
                     onClick={() => copyAddress(`${venue}, ${address}`)}
-                    className="min-h-[44px] py-2 px-3 bg-white/90 hover:bg-white border border-[#D4AF37]/40 rounded-xl text-xs font-medium text-[#5E1224] flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                    className="min-h-[44px] py-2 px-3 bg-white/90 hover:bg-white border border-[var(--an-gold,#D4AF37)]/40 rounded-xl text-xs font-medium text-[var(--an-deep,#5E1224)] flex items-center justify-center gap-1.5 transition-all cursor-pointer"
                   >
                     {addressCopied ? (
                       <Check className="w-3.5 h-3.5 text-emerald-600" aria-hidden="true" />
                     ) : (
-                      <Copy className="w-3.5 h-3.5 text-[#7A1B2E]" aria-hidden="true" />
+                      <Copy className="w-3.5 h-3.5 text-[var(--an-main,#7A1B2E)]" aria-hidden="true" />
                     )}
                     <span>{addressCopied ? t.copiedText : t.copyAddress}</span>
                   </button>
 
                   {/* Add to Calendar: Dual Option */}
-                  <div className="pt-2 border-t border-[#D4AF37]/20 flex flex-col gap-2">
-                    <span className="text-[11px] uppercase tracking-wider text-[#7A1B2E] font-medium text-center">
+                  <div className="pt-2 border-t border-[var(--an-gold,#D4AF37)]/20 flex flex-col gap-2">
+                    <span className="text-[11px] uppercase tracking-wider text-[var(--an-main,#7A1B2E)] font-medium text-center">
                       {t.addToCalendar}
                     </span>
                     <div className="grid grid-cols-2 gap-2">
@@ -1400,7 +1400,7 @@ export const AnorWeddingSite: React.FC<WebsiteTemplateProps> = ({
                         href={getGoogleCalendarUrl(calendarPayload)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="min-h-[44px] py-2.5 px-2 bg-gradient-to-r from-[#5E1224] to-[#7A1B2E] text-white rounded-xl text-xs font-semibold flex items-center justify-center gap-1 shadow-sm transition-all"
+                        className="min-h-[44px] py-2.5 px-2 bg-gradient-to-r from-[var(--an-deep,#5E1224)] to-[var(--an-main,#7A1B2E)] text-white rounded-xl text-xs font-semibold flex items-center justify-center gap-1 shadow-sm transition-all"
                       >
                         <CalendarPlus className="w-3.5 h-3.5" aria-hidden="true" />
                         <span>{t.googleCalendar}</span>
@@ -1408,7 +1408,7 @@ export const AnorWeddingSite: React.FC<WebsiteTemplateProps> = ({
                       <button
                         type="button"
                         onClick={() => downloadIcs(calendarPayload)}
-                        className="min-h-[44px] py-2.5 px-2 bg-gradient-to-r from-[#5E1224] to-[#7A1B2E] text-white rounded-xl text-xs font-semibold flex items-center justify-center gap-1 shadow-sm transition-all cursor-pointer"
+                        className="min-h-[44px] py-2.5 px-2 bg-gradient-to-r from-[var(--an-deep,#5E1224)] to-[var(--an-main,#7A1B2E)] text-white rounded-xl text-xs font-semibold flex items-center justify-center gap-1 shadow-sm transition-all cursor-pointer"
                       >
                         <Download className="w-3.5 h-3.5" aria-hidden="true" />
                         <span>{t.downloadIcs}</span>
@@ -1428,30 +1428,30 @@ export const AnorWeddingSite: React.FC<WebsiteTemplateProps> = ({
         {/* 6. COUNTDOWN (Dark Wine Velvet Section) */}
         {/* ==================================================== */}
         {isSectionVisible('countdown') && (
-          <section className="w-full py-12 px-4 sm:px-6 bg-[#2B0711] text-[#FDF8F0] flex flex-col items-center text-center relative overflow-hidden">
+          <section className="w-full py-12 px-4 sm:px-6 bg-[var(--an-d2,#2B0711)] text-[var(--an-paper2,#FDF8F0)] flex flex-col items-center text-center relative overflow-hidden">
             {isPreview && (
               <button
                 type="button"
                 onClick={() => toggleHideSection('countdown')}
                 title={t.hideSectionHint}
                 aria-label={t.hideSectionHint}
-                className="absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-[#1E040B] text-[#D4AF37] border border-[#D4AF37]/50 flex items-center justify-center cursor-pointer shadow-sm"
+                className="absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-[var(--an-d1,#1E040B)] text-[var(--an-gold,#D4AF37)] border border-[var(--an-gold,#D4AF37)]/50 flex items-center justify-center cursor-pointer shadow-sm"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
               </button>
             )}
 
             <span
-              className="text-[11px] uppercase tracking-[0.25em] text-[#D4AF37] font-semibold mb-1"
+              className="text-[11px] uppercase tracking-[0.25em] text-[var(--an-gold,#D4AF37)] font-semibold mb-1"
               style={{ fontFamily: SANS_FONT }}
             >
               {t.countdownTitle}
             </span>
-            <SuzaniDivider className="w-36 h-4 text-[#D4AF37]/70 mb-6" />
+            <SuzaniDivider className="w-36 h-4 text-[var(--an-gold,#D4AF37)]/70 mb-6" />
 
             {currentDifference.isPassed ? (
               <p
-                className="text-xl sm:text-2xl text-[#F5DFB8] font-normal"
+                className="text-xl sm:text-2xl text-[var(--an-gold-light,#F5DFB8)] font-normal"
                 style={{ fontFamily: SERIF_FONT, fontWeight: 600 }}
               >
                 {t.passed}
@@ -1465,15 +1465,15 @@ export const AnorWeddingSite: React.FC<WebsiteTemplateProps> = ({
                   { label: t.seconds, val: currentDifference.seconds },
                 ].map((item, idx, arr) => (
                   <React.Fragment key={idx}>
-                    <div className="flex-1 bg-[#3A0D1A] border border-[#D4AF37]/40 rounded-2xl py-3 px-1.5 flex flex-col items-center justify-center shadow-lg">
+                    <div className="flex-1 bg-[#3A0D1A] border border-[var(--an-gold,#D4AF37)]/40 rounded-2xl py-3 px-1.5 flex flex-col items-center justify-center shadow-lg">
                       <span
-                        className="text-3xl sm:text-4xl text-[#F5DFB8] font-semibold tabular-nums leading-none"
+                        className="text-3xl sm:text-4xl text-[var(--an-gold-light,#F5DFB8)] font-semibold tabular-nums leading-none"
                         style={{ fontFamily: SERIF_FONT }}
                       >
                         {String(item.val).padStart(2, '0')}
                       </span>
                       <span
-                        className="text-[11px] uppercase tracking-wider text-[#D4AF37] font-semibold mt-1"
+                        className="text-[11px] uppercase tracking-wider text-[var(--an-gold,#D4AF37)] font-semibold mt-1"
                         style={{ fontFamily: SANS_FONT }}
                       >
                         {item.label}
@@ -1482,8 +1482,8 @@ export const AnorWeddingSite: React.FC<WebsiteTemplateProps> = ({
                     {/* Colon separator: Pomegranate Seed Dots */}
                     {idx < arr.length - 1 && (
                       <div className="flex flex-col gap-1 items-center justify-center px-0.5">
-                        <PomegranateSeedDot className="w-2.5 h-3.5 text-[#D4AF37]" />
-                        <PomegranateSeedDot className="w-2.5 h-3.5 text-[#D4AF37]" />
+                        <PomegranateSeedDot className="w-2.5 h-3.5 text-[var(--an-gold,#D4AF37)]" />
+                        <PomegranateSeedDot className="w-2.5 h-3.5 text-[var(--an-gold,#D4AF37)]" />
                       </div>
                     )}
                   </React.Fragment>
@@ -1499,7 +1499,7 @@ export const AnorWeddingSite: React.FC<WebsiteTemplateProps> = ({
         {/* ==================================================== */}
         {/* CREAM PAPER CONTENT SECTIONS (Part 2) */}
         {/* ==================================================== */}
-        <div className="w-full bg-[#FAF6F0] text-[#2E0711] flex flex-col items-center">
+        <div className="w-full bg-[var(--an-paper,#FAF6F0)] text-[var(--an-d3,#2E0711)] flex flex-col items-center">
           {/* ==================================================== */}
           {/* 7. SCHEDULE / PROGRAM */}
           {/* ==================================================== */}
@@ -1511,42 +1511,42 @@ export const AnorWeddingSite: React.FC<WebsiteTemplateProps> = ({
                   onClick={() => toggleHideSection('schedule')}
                   title={t.hideSectionHint}
                   aria-label={t.hideSectionHint}
-                  className="absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-[#FAF6F0] text-[#7A1B2E] border border-[#D4AF37]/50 flex items-center justify-center cursor-pointer shadow-sm"
+                  className="absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-[var(--an-paper,#FAF6F0)] text-[var(--an-main,#7A1B2E)] border border-[var(--an-gold,#D4AF37)]/50 flex items-center justify-center cursor-pointer shadow-sm"
                 >
                   <X className="w-4 h-4" aria-hidden="true" />
                 </button>
               )}
 
               <span
-                className="text-[11px] uppercase tracking-[0.25em] text-[#7A1B2E] font-semibold mb-1"
+                className="text-[11px] uppercase tracking-[0.25em] text-[var(--an-main,#7A1B2E)] font-semibold mb-1"
                 style={{ fontFamily: SANS_FONT }}
               >
                 {t.programTitle}
               </span>
-              <p className="text-xs text-[#6B4C55] mb-2">{t.programSubtitle}</p>
-              <SuzaniDivider className="w-36 h-4 text-[#C5A059] mb-6" />
+              <p className="text-xs text-[var(--an-muted,#6B4C55)] mb-2">{t.programSubtitle}</p>
+              <SuzaniDivider className="w-36 h-4 text-[var(--an-gold2,#C5A059)] mb-6" />
 
-              <div className="w-full max-w-sm flex flex-col gap-4 text-left relative before:absolute before:left-5 before:top-3 before:bottom-3 before:w-[2px] before:bg-gradient-to-b before:from-[#D4AF37]/60 before:via-[#7A1B2E]/40 before:to-[#D4AF37]/60">
+              <div className="w-full max-w-sm flex flex-col gap-4 text-left relative before:absolute before:left-5 before:top-3 before:bottom-3 before:w-[2px] before:bg-gradient-to-b before:from-[var(--an-gold,#D4AF37)]/60 before:via-[var(--an-main,#7A1B2E)]/40 before:to-[var(--an-gold,#D4AF37)]/60">
                 {scheduleList.map((item: any, i: number) => (
                   <div key={i} className="flex items-start gap-4 relative z-10">
                     {/* Timeline Node with Pomegranate Seed emblem */}
-                    <div className="w-10 h-10 rounded-full bg-[#FAF6F0] border-2 border-[#D4AF37] flex items-center justify-center text-[#7A1B2E] shrink-0 shadow-md">
-                      <PomegranateSeedDot className="w-4 h-5 text-[#7A1B2E]" />
+                    <div className="w-10 h-10 rounded-full bg-[var(--an-paper,#FAF6F0)] border-2 border-[var(--an-gold,#D4AF37)] flex items-center justify-center text-[var(--an-main,#7A1B2E)] shrink-0 shadow-md">
+                      <PomegranateSeedDot className="w-4 h-5 text-[var(--an-main,#7A1B2E)]" />
                     </div>
                     <div className="flex flex-col pt-0.5">
                       <div className="flex items-baseline gap-2">
-                        <span className="text-xs font-bold text-[#7A1B2E] font-mono">
+                        <span className="text-xs font-bold text-[var(--an-main,#7A1B2E)] font-mono">
                           {item.time}
                         </span>
                         <h4
-                          className="text-base text-[#2E0711] font-semibold"
+                          className="text-base text-[var(--an-d3,#2E0711)] font-semibold"
                           style={{ fontFamily: SERIF_FONT }}
                         >
                           {item.title || item.label}
                         </h4>
                       </div>
                       {item.desc && (
-                        <p className="text-xs text-[#6B4C55] mt-0.5 leading-relaxed">
+                        <p className="text-xs text-[var(--an-muted,#6B4C55)] mt-0.5 leading-relaxed">
                           {item.desc}
                         </p>
                       )}
@@ -1561,27 +1561,27 @@ export const AnorWeddingSite: React.FC<WebsiteTemplateProps> = ({
           {/* 8. GALLERY + ACCESSIBLE LIGHTBOX */}
           {/* ==================================================== */}
           {isSectionVisible('gallery') && galleryPhotos.length > 0 && (
-            <section className="w-full py-12 px-4 sm:px-6 flex flex-col items-center text-center relative border-t border-[#EFE6D8]">
+            <section className="w-full py-12 px-4 sm:px-6 flex flex-col items-center text-center relative border-t border-[var(--an-soft,#EFE6D8)]">
               {isPreview && (
                 <button
                   type="button"
                   onClick={() => toggleHideSection('gallery')}
                   title={t.hideSectionHint}
                   aria-label={t.hideSectionHint}
-                  className="absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-[#FAF6F0] text-[#7A1B2E] border border-[#D4AF37]/50 flex items-center justify-center cursor-pointer shadow-sm"
+                  className="absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-[var(--an-paper,#FAF6F0)] text-[var(--an-main,#7A1B2E)] border border-[var(--an-gold,#D4AF37)]/50 flex items-center justify-center cursor-pointer shadow-sm"
                 >
                   <X className="w-4 h-4" aria-hidden="true" />
                 </button>
               )}
 
               <span
-                className="text-[11px] uppercase tracking-[0.25em] text-[#7A1B2E] font-semibold mb-1"
+                className="text-[11px] uppercase tracking-[0.25em] text-[var(--an-main,#7A1B2E)] font-semibold mb-1"
                 style={{ fontFamily: SANS_FONT }}
               >
                 {t.galleryTitle}
               </span>
-              <p className="text-xs text-[#6B4C55] mb-2">{t.gallerySubtitle}</p>
-              <SuzaniDivider className="w-36 h-4 text-[#C5A059] mb-6" />
+              <p className="text-xs text-[var(--an-muted,#6B4C55)] mb-2">{t.gallerySubtitle}</p>
+              <SuzaniDivider className="w-36 h-4 text-[var(--an-gold2,#C5A059)] mb-6" />
 
               <div className="grid grid-cols-2 gap-3 w-full max-w-sm">
                 {galleryPhotos.map((url, idx) => (
@@ -1590,7 +1590,7 @@ export const AnorWeddingSite: React.FC<WebsiteTemplateProps> = ({
                     key={idx}
                     onClick={() => setActiveModalPhoto(url)}
                     aria-label={`Rasmni kattalashtirish ${idx + 1}`}
-                    className="relative aspect-square rounded-2xl overflow-hidden border border-[#D4AF37]/40 group cursor-pointer shadow-sm focus:outline-none focus:ring-2 focus:ring-[#D4AF37]"
+                    className="relative aspect-square rounded-2xl overflow-hidden border border-[var(--an-gold,#D4AF37)]/40 group cursor-pointer shadow-sm focus:outline-none focus:ring-2 focus:ring-[var(--an-gold,#D4AF37)]"
                   >
                     <img
                       src={url}
@@ -1599,7 +1599,7 @@ export const AnorWeddingSite: React.FC<WebsiteTemplateProps> = ({
                       decoding="async"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
-                    <div className="absolute inset-0 bg-[#2B0711]/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-[#F5DFB8]">
+                    <div className="absolute inset-0 bg-[var(--an-d2,#2B0711)]/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-[var(--an-gold-light,#F5DFB8)]">
                       <Maximize2 className="w-5 h-5" aria-hidden="true" />
                     </div>
                   </button>
@@ -1619,10 +1619,10 @@ export const AnorWeddingSite: React.FC<WebsiteTemplateProps> = ({
                 aria-modal="true"
                 aria-label="Modal preview"
                 onClick={() => setActiveModalPhoto(null)}
-                className="fixed inset-0 z-50 bg-[#1E040B]/95 flex items-center justify-center p-4 backdrop-blur-md"
+                className="fixed inset-0 z-50 bg-[var(--an-d1,#1E040B)]/95 flex items-center justify-center p-4 backdrop-blur-md"
               >
                 <div
-                  className="relative max-w-lg w-full max-h-[85vh] rounded-2xl overflow-hidden border-2 border-[#D4AF37]/80 bg-black shadow-2xl"
+                  className="relative max-w-lg w-full max-h-[85vh] rounded-2xl overflow-hidden border-2 border-[var(--an-gold,#D4AF37)]/80 bg-black shadow-2xl"
                   onClick={(e) => e.stopPropagation()}
                 >
                   <img
@@ -1634,7 +1634,7 @@ export const AnorWeddingSite: React.FC<WebsiteTemplateProps> = ({
                     type="button"
                     onClick={() => setActiveModalPhoto(null)}
                     aria-label={t.close}
-                    className="absolute top-3 right-3 w-11 h-11 rounded-full bg-[#1E040B] text-[#D4AF37] border border-[#D4AF37]/50 flex items-center justify-center hover:bg-[#320814] cursor-pointer"
+                    className="absolute top-3 right-3 w-11 h-11 rounded-full bg-[var(--an-d1,#1E040B)] text-[var(--an-gold,#D4AF37)] border border-[var(--an-gold,#D4AF37)]/50 flex items-center justify-center hover:bg-[var(--an-d4,#320814)] cursor-pointer"
                   >
                     <X className="w-5 h-5" aria-hidden="true" />
                   </button>
@@ -1647,27 +1647,27 @@ export const AnorWeddingSite: React.FC<WebsiteTemplateProps> = ({
           {/* 9. DRESS CODE */}
           {/* ==================================================== */}
           {isSectionVisible('dressCode') && (
-            <section className="w-full py-12 px-4 sm:px-6 flex flex-col items-center text-center relative border-t border-[#EFE6D8]">
+            <section className="w-full py-12 px-4 sm:px-6 flex flex-col items-center text-center relative border-t border-[var(--an-soft,#EFE6D8)]">
               {isPreview && (
                 <button
                   type="button"
                   onClick={() => toggleHideSection('dressCode')}
                   title={t.hideSectionHint}
                   aria-label={t.hideSectionHint}
-                  className="absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-[#FAF6F0] text-[#7A1B2E] border border-[#D4AF37]/50 flex items-center justify-center cursor-pointer shadow-sm"
+                  className="absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-[var(--an-paper,#FAF6F0)] text-[var(--an-main,#7A1B2E)] border border-[var(--an-gold,#D4AF37)]/50 flex items-center justify-center cursor-pointer shadow-sm"
                 >
                   <X className="w-4 h-4" aria-hidden="true" />
                 </button>
               )}
 
               <span
-                className="text-[11px] uppercase tracking-[0.25em] text-[#7A1B2E] font-semibold mb-1"
+                className="text-[11px] uppercase tracking-[0.25em] text-[var(--an-main,#7A1B2E)] font-semibold mb-1"
                 style={{ fontFamily: SANS_FONT }}
               >
                 {t.dressCodeTitle}
               </span>
-              <p className="text-xs text-[#6B4C55] max-w-xs mb-2">{t.dressCodeSubtitle}</p>
-              <SuzaniDivider className="w-36 h-4 text-[#C5A059] mb-6" />
+              <p className="text-xs text-[var(--an-muted,#6B4C55)] max-w-xs mb-2">{t.dressCodeSubtitle}</p>
+              <SuzaniDivider className="w-36 h-4 text-[var(--an-gold2,#C5A059)] mb-6" />
 
               <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 w-full max-w-sm">
                 {t.colors.map((c, i) => (
@@ -1678,15 +1678,15 @@ export const AnorWeddingSite: React.FC<WebsiteTemplateProps> = ({
                     aria-label={c.name}
                     className={`flex flex-col items-center gap-1.5 p-2 rounded-2xl border transition-all cursor-pointer ${
                       selectedColor === i
-                        ? 'border-[#7A1B2E] bg-white shadow-md scale-105'
-                        : 'border-[#D4AF37]/30 bg-white/60 hover:bg-white'
+                        ? 'border-[var(--an-main,#7A1B2E)] bg-white shadow-md scale-105'
+                        : 'border-[var(--an-gold,#D4AF37)]/30 bg-white/60 hover:bg-white'
                     }`}
                   >
                     <div
                       className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-black/10 shadow-inner"
                       style={{ backgroundColor: c.hex }}
                     />
-                    <span className="text-xs font-medium text-[#2E0711] leading-tight text-center max-w-[64px] truncate">
+                    <span className="text-xs font-medium text-[var(--an-d3,#2E0711)] leading-tight text-center max-w-[64px] truncate">
                       {c.name}
                     </span>
                   </button>
@@ -1695,8 +1695,8 @@ export const AnorWeddingSite: React.FC<WebsiteTemplateProps> = ({
 
               {/* Selected Color Description */}
               {selectedColor !== null && t.colors[selectedColor] && (
-                <div className="mt-4 p-3 bg-white border border-[#D4AF37]/40 rounded-xl max-w-xs text-xs text-[#55333C] leading-relaxed shadow-sm">
-                  <span className="font-bold text-[#7A1B2E] block mb-0.5">
+                <div className="mt-4 p-3 bg-white border border-[var(--an-gold,#D4AF37)]/40 rounded-xl max-w-xs text-xs text-[var(--an-muted2,#55333C)] leading-relaxed shadow-sm">
+                  <span className="font-bold text-[var(--an-main,#7A1B2E)] block mb-0.5">
                     {t.colors[selectedColor].name}
                   </span>
                   <p>{t.colors[selectedColor].desc}</p>
@@ -1709,29 +1709,29 @@ export const AnorWeddingSite: React.FC<WebsiteTemplateProps> = ({
           {/* 10. RSVP (Confirmation Form) */}
           {/* ==================================================== */}
           {isSectionVisible('rsvp') && (
-            <section className="w-full py-12 px-4 sm:px-6 flex flex-col items-center text-center relative border-t border-[#EFE6D8]">
+            <section className="w-full py-12 px-4 sm:px-6 flex flex-col items-center text-center relative border-t border-[var(--an-soft,#EFE6D8)]">
               {isPreview && (
                 <button
                   type="button"
                   onClick={() => toggleHideSection('rsvp')}
                   title={t.hideSectionHint}
                   aria-label={t.hideSectionHint}
-                  className="absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-[#FAF6F0] text-[#7A1B2E] border border-[#D4AF37]/50 flex items-center justify-center cursor-pointer shadow-sm"
+                  className="absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-[var(--an-paper,#FAF6F0)] text-[var(--an-main,#7A1B2E)] border border-[var(--an-gold,#D4AF37)]/50 flex items-center justify-center cursor-pointer shadow-sm"
                 >
                   <X className="w-4 h-4" aria-hidden="true" />
                 </button>
               )}
 
               <span
-                className="text-[11px] uppercase tracking-[0.25em] text-[#7A1B2E] font-semibold mb-1"
+                className="text-[11px] uppercase tracking-[0.25em] text-[var(--an-main,#7A1B2E)] font-semibold mb-1"
                 style={{ fontFamily: SANS_FONT }}
               >
                 {t.rsvpTitle}
               </span>
-              <p className="text-xs text-[#6B4C55] max-w-xs mb-2">{t.rsvpSubtitle}</p>
-              <SuzaniDivider className="w-36 h-4 text-[#C5A059] mb-6" />
+              <p className="text-xs text-[var(--an-muted,#6B4C55)] max-w-xs mb-2">{t.rsvpSubtitle}</p>
+              <SuzaniDivider className="w-36 h-4 text-[var(--an-gold2,#C5A059)] mb-6" />
 
-              <div className="w-full max-w-sm bg-white border border-[#D4AF37]/50 rounded-2xl p-5 sm:p-6 shadow-sm text-left">
+              <div className="w-full max-w-sm bg-white border border-[var(--an-gold,#D4AF37)]/50 rounded-2xl p-5 sm:p-6 shadow-sm text-left">
                 {rsvpState && rsvpState.isSuccess ? (
                   <div className="bg-emerald-50 border border-emerald-400 rounded-xl p-4 text-center text-xs font-semibold text-emerald-800 flex flex-col items-center gap-1.5">
                     <Check className="w-5 h-5 text-emerald-600" aria-hidden="true" />
@@ -1751,7 +1751,7 @@ export const AnorWeddingSite: React.FC<WebsiteTemplateProps> = ({
                     <div>
                       <label
                         htmlFor={rsvpNameId}
-                        className="text-xs uppercase tracking-wider text-[#7A1B2E] font-semibold block mb-1"
+                        className="text-xs uppercase tracking-wider text-[var(--an-main,#7A1B2E)] font-semibold block mb-1"
                       >
                         {t.yourName}
                       </label>
@@ -1762,12 +1762,12 @@ export const AnorWeddingSite: React.FC<WebsiteTemplateProps> = ({
                         placeholder={t.namePlaceholder}
                         value={rsvpState ? rsvpState.name : ''}
                         onChange={(e) => rsvpState && rsvpState.setName(e.target.value)}
-                        className="w-full bg-[#FAF6F0] border border-[#D4AF37]/50 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-[#2E0711] outline-none focus:border-[#7A1B2E] focus:ring-1 focus:ring-[#7A1B2E]"
+                        className="w-full bg-[var(--an-paper,#FAF6F0)] border border-[var(--an-gold,#D4AF37)]/50 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-[var(--an-d3,#2E0711)] outline-none focus:border-[var(--an-main,#7A1B2E)] focus:ring-1 focus:ring-[var(--an-main,#7A1B2E)]"
                       />
                     </div>
 
                     <div>
-                      <span className="text-xs uppercase tracking-wider text-[#7A1B2E] font-semibold block mb-1">
+                      <span className="text-xs uppercase tracking-wider text-[var(--an-main,#7A1B2E)] font-semibold block mb-1">
                         {t.willAttend}
                       </span>
                       <div className="grid grid-cols-2 gap-2">
@@ -1777,7 +1777,7 @@ export const AnorWeddingSite: React.FC<WebsiteTemplateProps> = ({
                           className={`min-h-[44px] py-2.5 px-3 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${
                             rsvpState && rsvpState.attending === true
                               ? 'bg-emerald-900 text-white border-emerald-700 shadow-sm'
-                              : 'bg-[#FAF6F0] border-[#D4AF37]/40 text-[#55333C] hover:bg-white'
+                              : 'bg-[var(--an-paper,#FAF6F0)] border-[var(--an-gold,#D4AF37)]/40 text-[var(--an-muted2,#55333C)] hover:bg-white'
                           }`}
                         >
                           {t.yes}
@@ -1787,8 +1787,8 @@ export const AnorWeddingSite: React.FC<WebsiteTemplateProps> = ({
                           onClick={() => rsvpState && rsvpState.setAttending(false)}
                           className={`min-h-[44px] py-2.5 px-3 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${
                             rsvpState && rsvpState.attending === false
-                              ? 'bg-[#7A1B2E] text-white border-[#5E1224] shadow-sm'
-                              : 'bg-[#FAF6F0] border-[#D4AF37]/40 text-[#55333C] hover:bg-white'
+                              ? 'bg-[var(--an-main,#7A1B2E)] text-white border-[var(--an-deep,#5E1224)] shadow-sm'
+                              : 'bg-[var(--an-paper,#FAF6F0)] border-[var(--an-gold,#D4AF37)]/40 text-[var(--an-muted2,#55333C)] hover:bg-white'
                           }`}
                         >
                           {t.no}
@@ -1799,7 +1799,7 @@ export const AnorWeddingSite: React.FC<WebsiteTemplateProps> = ({
                     <div>
                       <label
                         htmlFor={rsvpWishesId}
-                        className="text-xs uppercase tracking-wider text-[#7A1B2E] font-semibold block mb-1"
+                        className="text-xs uppercase tracking-wider text-[var(--an-main,#7A1B2E)] font-semibold block mb-1"
                       >
                         {t.wishesPlaceholder}
                       </label>
@@ -1808,7 +1808,7 @@ export const AnorWeddingSite: React.FC<WebsiteTemplateProps> = ({
                         rows={3}
                         value={rsvpState ? rsvpState.wishes : ''}
                         onChange={(e) => rsvpState && rsvpState.setWishes(e.target.value)}
-                        className="w-full bg-[#FAF6F0] border border-[#D4AF37]/50 rounded-xl px-3 py-2 text-xs sm:text-sm text-[#2E0711] outline-none focus:border-[#7A1B2E] focus:ring-1 focus:ring-[#7A1B2E]"
+                        className="w-full bg-[var(--an-paper,#FAF6F0)] border border-[var(--an-gold,#D4AF37)]/50 rounded-xl px-3 py-2 text-xs sm:text-sm text-[var(--an-d3,#2E0711)] outline-none focus:border-[var(--an-main,#7A1B2E)] focus:ring-1 focus:ring-[var(--an-main,#7A1B2E)]"
                       />
                     </div>
 
@@ -1819,7 +1819,7 @@ export const AnorWeddingSite: React.FC<WebsiteTemplateProps> = ({
                       disabled={
                         !rsvpState || rsvpState.isSubmitting || rsvpState.attending === null
                       }
-                      className="w-full min-h-[48px] py-3 bg-gradient-to-r from-[#5E1224] to-[#7A1B2E] hover:from-[#7A1B2E] hover:to-[#5E1224] text-white font-semibold rounded-xl text-xs uppercase tracking-widest border border-[#D4AF37]/50 shadow-md disabled:opacity-50 transition-all cursor-pointer flex items-center justify-center gap-2"
+                      className="w-full min-h-[48px] py-3 bg-gradient-to-r from-[var(--an-deep,#5E1224)] to-[var(--an-main,#7A1B2E)] hover:from-[var(--an-main,#7A1B2E)] hover:to-[var(--an-deep,#5E1224)] text-white font-semibold rounded-xl text-xs uppercase tracking-widest border border-[var(--an-gold,#D4AF37)]/50 shadow-md disabled:opacity-50 transition-all cursor-pointer flex items-center justify-center gap-2"
                     >
                       {rsvpState && rsvpState.isSubmitting && (
                         <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
@@ -1838,49 +1838,49 @@ export const AnorWeddingSite: React.FC<WebsiteTemplateProps> = ({
           {/* 11. GIFTS & CARD */}
           {/* ==================================================== */}
           {isSectionVisible('giftCard') && (
-            <section className="w-full py-12 px-4 sm:px-6 flex flex-col items-center text-center relative border-t border-[#EFE6D8]">
+            <section className="w-full py-12 px-4 sm:px-6 flex flex-col items-center text-center relative border-t border-[var(--an-soft,#EFE6D8)]">
               {isPreview && (
                 <button
                   type="button"
                   onClick={() => toggleHideSection('giftCard')}
                   title={t.hideSectionHint}
                   aria-label={t.hideSectionHint}
-                  className="absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-[#FAF6F0] text-[#7A1B2E] border border-[#D4AF37]/50 flex items-center justify-center cursor-pointer shadow-sm"
+                  className="absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-[var(--an-paper,#FAF6F0)] text-[var(--an-main,#7A1B2E)] border border-[var(--an-gold,#D4AF37)]/50 flex items-center justify-center cursor-pointer shadow-sm"
                 >
                   <X className="w-4 h-4" aria-hidden="true" />
                 </button>
               )}
 
               <span
-                className="text-[11px] uppercase tracking-[0.25em] text-[#7A1B2E] font-semibold mb-1"
+                className="text-[11px] uppercase tracking-[0.25em] text-[var(--an-main,#7A1B2E)] font-semibold mb-1"
                 style={{ fontFamily: SANS_FONT }}
               >
                 {t.giftTitle}
               </span>
-              <p className="text-xs text-[#6B4C55] max-w-xs mb-2">{t.giftSubtitle}</p>
-              <SuzaniDivider className="w-36 h-4 text-[#C5A059] mb-6" />
+              <p className="text-xs text-[var(--an-muted,#6B4C55)] max-w-xs mb-2">{t.giftSubtitle}</p>
+              <SuzaniDivider className="w-36 h-4 text-[var(--an-gold2,#C5A059)] mb-6" />
 
-              <div className="w-full max-w-sm bg-white border border-[#D4AF37]/50 rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col items-center gap-3">
-                <p className="text-xs text-[#55333C] max-w-xs leading-relaxed">
+              <div className="w-full max-w-sm bg-white border border-[var(--an-gold,#D4AF37)]/50 rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col items-center gap-3">
+                <p className="text-xs text-[var(--an-muted2,#55333C)] max-w-xs leading-relaxed">
                   {t.giftCardHint}
                 </p>
 
                 {/* Card Number display */}
-                <div className="w-full bg-[#F5EFEB] border border-[#D4AF37]/40 rounded-xl p-3.5 flex flex-col items-center gap-1.5">
+                <div className="w-full bg-[#F5EFEB] border border-[var(--an-gold,#D4AF37)]/40 rounded-xl p-3.5 flex flex-col items-center gap-1.5">
                   {/* Masked example badge if in preview and no user card */}
                   {!data.giftCardNumber && isPreview && (
-                    <span className="text-[11px] uppercase tracking-wider text-[#7A1B2E] font-bold bg-[#FAF6F0] border border-[#D4AF37]/40 rounded-full px-2.5 py-0.5">
+                    <span className="text-[11px] uppercase tracking-wider text-[var(--an-main,#7A1B2E)] font-bold bg-[var(--an-paper,#FAF6F0)] border border-[var(--an-gold,#D4AF37)]/40 rounded-full px-2.5 py-0.5">
                       {t.cardExampleBadge}
                     </span>
                   )}
-                  <span className="text-base sm:text-lg font-mono font-bold text-[#5E1224] tracking-wider">
+                  <span className="text-base sm:text-lg font-mono font-bold text-[var(--an-deep,#5E1224)] tracking-wider">
                     {data.giftCardNumber
                       ? formatCardNumber(data.giftCardNumber)
                       : maskCardExample()}
                   </span>
 
                   {(data.giftCardOwner || isPreview) && (
-                    <span className="text-xs text-[#6B4C55]">
+                    <span className="text-xs text-[var(--an-muted,#6B4C55)]">
                       {t.cardOwner}: {data.giftCardOwner || `${groomName} S.`}
                     </span>
                   )}
@@ -1890,12 +1890,12 @@ export const AnorWeddingSite: React.FC<WebsiteTemplateProps> = ({
                     onClick={() =>
                       copyCard(data.giftCardNumber || maskCardExample())
                     }
-                    className="mt-1 min-h-[44px] py-2 px-4 bg-white hover:bg-stone-50 border border-[#D4AF37]/50 rounded-xl text-xs font-semibold text-[#5E1224] flex items-center gap-2 transition-all cursor-pointer shadow-sm"
+                    className="mt-1 min-h-[44px] py-2 px-4 bg-white hover:bg-stone-50 border border-[var(--an-gold,#D4AF37)]/50 rounded-xl text-xs font-semibold text-[var(--an-deep,#5E1224)] flex items-center gap-2 transition-all cursor-pointer shadow-sm"
                   >
                     {cardCopied ? (
                       <Check className="w-3.5 h-3.5 text-emerald-600" aria-hidden="true" />
                     ) : (
-                      <Copy className="w-3.5 h-3.5 text-[#7A1B2E]" aria-hidden="true" />
+                      <Copy className="w-3.5 h-3.5 text-[var(--an-main,#7A1B2E)]" aria-hidden="true" />
                     )}
                     <span>{cardCopied ? t.copiedText : t.copyCard}</span>
                   </button>
@@ -1911,33 +1911,97 @@ export const AnorWeddingSite: React.FC<WebsiteTemplateProps> = ({
         {/* ==================================================== */}
         {/* 12. FOOTER (Dark Wine Velvet Section) */}
         {/* ==================================================== */}
-        <footer className="w-full py-12 px-4 sm:px-6 bg-[#2B0711] text-[#FDF8F0] flex flex-col items-center text-center gap-3">
-          <PomegranateMark className="w-10 h-10 text-[#D4AF37]/80" animated={false} />
+        <footer className="w-full py-12 px-4 sm:px-6 bg-[var(--an-d2,#2B0711)] text-[var(--an-paper2,#FDF8F0)] flex flex-col items-center text-center gap-3">
+          <PomegranateMark className="w-10 h-10 text-[var(--an-gold,#D4AF37)]/80" animated={false} />
 
           <h2
-            className="text-2xl sm:text-3xl text-[#FDF8F0] font-normal"
+            className="text-2xl sm:text-3xl text-[var(--an-paper2,#FDF8F0)] font-normal"
             style={{ fontFamily: SERIF_FONT, fontWeight: 600 }}
           >
             {groomName} & {brideName}
           </h2>
 
           <p
-            className="text-xs sm:text-sm text-[#F5DFB8]/90 italic max-w-xs"
+            className="text-xs sm:text-sm text-[var(--an-gold-light,#F5DFB8)]/90 italic max-w-xs"
             style={{ fontFamily: SERIF_FONT }}
           >
             {t.footerBlessing}
           </p>
 
-          <SuzaniDivider className="w-32 h-4 text-[#D4AF37]/50 my-1" />
+          <SuzaniDivider className="w-32 h-4 text-[var(--an-gold,#D4AF37)]/50 my-1" />
 
           <div
-            className="text-[11px] uppercase tracking-[0.3em] text-[#D4AF37]/60 pt-2"
+            className="text-[11px] uppercase tracking-[0.3em] text-[var(--an-gold,#D4AF37)]/60 pt-2"
             style={{ fontFamily: SANS_FONT }}
           >
             {dateFormatted.year}
           </div>
         </footer>
       </div>
+    </div>
+  );
+};
+
+const AN_PALETTES: Record<string, Record<string, string>> = {
+  "anor-olive": {
+    "--an-gold": "#CDB04F",
+    "--an-gold2": "#B8A44E",
+    "--an-gold-light": "#EBDDA0",
+    "--an-main": "#4F5B2A",
+    "--an-deep": "#3A4420",
+    "--an-d1": "#121708",
+    "--an-d2": "#181E0B",
+    "--an-d3": "#1A200C",
+    "--an-d4": "#1F260E",
+    "--an-paper": "#F8F8EF",
+    "--an-paper2": "#FBFBF3",
+    "--an-soft": "#E9EBD9",
+    "--an-muted": "#55603F",
+    "--an-muted2": "#434C30",
+    "--an-ink": "#23271A"
+  },
+  "anor-navy": {
+    "--an-gold": "#C3CFE6",
+    "--an-gold2": "#A9B8D4",
+    "--an-gold-light": "#E4EAF5",
+    "--an-main": "#1F3A66",
+    "--an-deep": "#172B4D",
+    "--an-d1": "#050A14",
+    "--an-d2": "#08101F",
+    "--an-d3": "#070D1A",
+    "--an-d4": "#0A1428",
+    "--an-paper": "#F5F8FC",
+    "--an-paper2": "#F9FBFE",
+    "--an-soft": "#E3E9F3",
+    "--an-muted": "#4C5A74",
+    "--an-muted2": "#38465F",
+    "--an-ink": "#141C2E"
+  },
+  "anor-gold": {
+    "--an-gold": "#E3C25A",
+    "--an-gold2": "#C8A64A",
+    "--an-gold-light": "#F7E6B0",
+    "--an-main": "#8A6A1E",
+    "--an-deep": "#6B5014",
+    "--an-d1": "#1C1405",
+    "--an-d2": "#241A07",
+    "--an-d3": "#231907",
+    "--an-d4": "#2B1F09",
+    "--an-paper": "#FBF7EC",
+    "--an-paper2": "#FEFBF2",
+    "--an-soft": "#F0E8D2",
+    "--an-muted": "#6D5B3A",
+    "--an-muted2": "#54452A",
+    "--an-ink": "#2B2312"
+  }
+};
+
+export const AnorWeddingSite: React.FC<WebsiteTemplateProps> = (props) => {
+  const tp = props.data?.themePalette;
+  const vars = typeof tp === 'string' ? AN_PALETTES[tp] : undefined;
+  return (
+    <div className="contents" style={vars as React.CSSProperties | undefined}>
+      <AnorWeddingSiteInner {...props} />
     </div>
   );
 };

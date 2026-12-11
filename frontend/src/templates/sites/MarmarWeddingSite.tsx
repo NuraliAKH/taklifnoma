@@ -47,7 +47,7 @@ export const MarbleBackground: React.FC<{ isPreview?: boolean }> = ({ isPreview 
       aria-hidden="true"
     >
       {/* Alabaster base */}
-      <div className="absolute inset-0 bg-[#FAF8F5]" />
+      <div className="absolute inset-0 bg-[var(--mm-paper,#FAF8F5)]" />
 
       {/* SVG feTurbulence + feColorMatrix procedural Carrara marble veins */}
       <svg
@@ -77,7 +77,7 @@ export const MarbleBackground: React.FC<{ isPreview?: boolean }> = ({ isPreview 
             <feFuncA type="linear" slope="0.34" />
           </feComponentTransfer>
         </filter>
-        <rect width="100%" height="100%" filter="url(#marmar-carrara-veins)" fill="#FAF8F5" />
+        <rect width="100%" height="100%" filter="url(#marmar-carrara-veins)" fill="var(--mm-paper,#FAF8F5)" />
       </svg>
 
       {/* Subtle organic Carrara vein sweeps */}
@@ -97,7 +97,7 @@ export const MarbleBackground: React.FC<{ isPreview?: boolean }> = ({ isPreview 
         />
         <path
           d="M-20,140 Q180,280 320,520 T580,980 T820,1450"
-          stroke="#C5A265"
+          stroke="var(--mm-gold,#C5A265)"
           strokeWidth="0.6"
           opacity="0.7"
         />
@@ -115,7 +115,7 @@ export const MarbleBackground: React.FC<{ isPreview?: boolean }> = ({ isPreview 
         />
         <path
           d="M800,1430 Q640,1580 500,1800"
-          stroke="#C5A265"
+          stroke="var(--mm-gold,#C5A265)"
           strokeWidth="0.6"
           opacity="0.5"
         />
@@ -197,9 +197,9 @@ const MarmarCoverParticles: React.FC<{ isPreview?: boolean }> = ({ isPreview }) 
 // ==========================================
 export const MarmarDivider: React.FC<{ className?: string }> = ({ className = 'my-5' }) => (
   <div className={`flex items-center justify-center gap-3 select-none ${className}`} aria-hidden="true">
-    <span className="h-[1px] w-12 sm:w-16 bg-gradient-to-r from-transparent to-[#C5A265]/70" />
-    <span className="w-1.5 h-1.5 rotate-45 border border-[#C5A265] bg-[#FAF8F5]" />
-    <span className="h-[1px] w-12 sm:w-16 bg-gradient-to-l from-transparent to-[#C5A265]/70" />
+    <span className="h-[1px] w-12 sm:w-16 bg-gradient-to-r from-transparent to-[var(--mm-gold,#C5A265)]/70" />
+    <span className="w-1.5 h-1.5 rotate-45 border border-[var(--mm-gold,#C5A265)] bg-[var(--mm-paper,#FAF8F5)]" />
+    <span className="h-[1px] w-12 sm:w-16 bg-gradient-to-l from-transparent to-[var(--mm-gold,#C5A265)]/70" />
   </div>
 );
 
@@ -212,16 +212,16 @@ export const MarmarMonogram: React.FC<{
   className?: string;
 }> = ({ groomInitial, brideInitial, className = 'w-18 h-18 sm:w-20 sm:h-20' }) => {
   return (
-    <div className={`relative rounded-full border border-[#C5A265]/60 flex items-center justify-center p-1.5 ${className}`}>
-      <div className="w-full h-full rounded-full border border-[#C5A265]/30 flex items-center justify-center bg-[#FAF8F5]/80">
+    <div className={`relative rounded-full border border-[var(--mm-gold,#C5A265)]/60 flex items-center justify-center p-1.5 ${className}`}>
+      <div className="w-full h-full rounded-full border border-[var(--mm-gold,#C5A265)]/30 flex items-center justify-center bg-[var(--mm-paper,#FAF8F5)]/80">
         <span
-          className="font-serif text-lg sm:text-xl tracking-wider text-[#2A2724] font-medium select-none"
+          className="font-serif text-lg sm:text-xl tracking-wider text-[var(--mm-ink,#2A2724)] font-medium select-none"
           style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
         >
           {groomInitial}
           {brideInitial ? (
             <>
-              <span className="font-serif italic font-normal text-[#8C6B28] mx-1">&</span>
+              <span className="font-serif italic font-normal text-[var(--mm-gold-dark,#8C6B28)] mx-1">&</span>
               {brideInitial}
             </>
           ) : null}
@@ -248,7 +248,7 @@ const MarmarWaxSeal: React.FC<{
       onClick={onClick}
       disabled={disabled}
       aria-label={ariaLabel}
-      className="relative w-16 h-16 rounded-full cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#C5A265] focus:ring-offset-2 focus:ring-offset-[#181615] select-none touch-manipulation group"
+      className="relative w-16 h-16 rounded-full cursor-pointer focus:outline-none focus:ring-2 focus:ring-[var(--mm-gold,#C5A265)] focus:ring-offset-2 focus:ring-offset-[var(--mm-dark,#181615)] select-none touch-manipulation group"
     >
       <svg
         viewBox="0 0 64 64"
@@ -257,14 +257,14 @@ const MarmarWaxSeal: React.FC<{
       >
         <defs>
           <linearGradient id="marmar-wax-grad-left" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#7B1A28" />
-            <stop offset="60%" stopColor="#58121D" />
-            <stop offset="100%" stopColor="#3F0D15" />
+            <stop offset="0%" stopColor="var(--mm-seal1,#7B1A28)" />
+            <stop offset="60%" stopColor="var(--mm-seal2,#58121D)" />
+            <stop offset="100%" stopColor="var(--mm-seal3,#3F0D15)" />
           </linearGradient>
           <linearGradient id="marmar-wax-grad-right" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#7B1A28" />
-            <stop offset="60%" stopColor="#58121D" />
-            <stop offset="100%" stopColor="#3F0D15" />
+            <stop offset="0%" stopColor="var(--mm-seal1,#7B1A28)" />
+            <stop offset="60%" stopColor="var(--mm-seal2,#58121D)" />
+            <stop offset="100%" stopColor="var(--mm-seal3,#3F0D15)" />
           </linearGradient>
         </defs>
 
@@ -281,13 +281,13 @@ const MarmarWaxSeal: React.FC<{
           <path
             d="M 32 3 A 29 29 0 0 0 32 61 L 29 46 L 34 32 L 30 17 Z"
             fill="url(#marmar-wax-grad-left)"
-            stroke="#3F0D15"
+            stroke="var(--mm-seal3,#3F0D15)"
             strokeWidth="0.8"
           />
           <path
             d="M 32 9 A 23 23 0 0 0 32 55"
             fill="none"
-            stroke="#C5A265"
+            stroke="var(--mm-gold,#C5A265)"
             strokeWidth="0.9"
             strokeOpacity="0.85"
           />
@@ -295,7 +295,7 @@ const MarmarWaxSeal: React.FC<{
             x="22"
             y="38"
             textAnchor="middle"
-            fill="#FAF7F2"
+            fill="var(--mm-paper,#FAF7F2)"
             fontFamily="'Playfair Display', Georgia, serif"
             fontSize="15"
             fontWeight="600"
@@ -306,7 +306,7 @@ const MarmarWaxSeal: React.FC<{
             x="31"
             y="36"
             textAnchor="end"
-            fill="#C5A265"
+            fill="var(--mm-gold,#C5A265)"
             fontFamily="'Playfair Display', Georgia, serif"
             fontStyle="italic"
             fontSize="9"
@@ -328,13 +328,13 @@ const MarmarWaxSeal: React.FC<{
           <path
             d="M 32 3 A 29 29 0 0 1 32 61 L 29 46 L 34 32 L 30 17 Z"
             fill="url(#marmar-wax-grad-right)"
-            stroke="#3F0D15"
+            stroke="var(--mm-seal3,#3F0D15)"
             strokeWidth="0.8"
           />
           <path
             d="M 32 9 A 23 23 0 0 1 32 55"
             fill="none"
-            stroke="#C5A265"
+            stroke="var(--mm-gold,#C5A265)"
             strokeWidth="0.9"
             strokeOpacity="0.85"
           />
@@ -342,7 +342,7 @@ const MarmarWaxSeal: React.FC<{
             x="42"
             y="38"
             textAnchor="middle"
-            fill="#FAF7F2"
+            fill="var(--mm-paper,#FAF7F2)"
             fontFamily="'Playfair Display', Georgia, serif"
             fontSize="15"
             fontWeight="600"
@@ -413,54 +413,54 @@ const EnvelopeEntranceAnimation: React.FC<{
     <div
       className={`${
         isPreview ? 'h-full min-h-full' : 'min-h-[100dvh]'
-      } w-full bg-[#181615] text-[#FAF7F2] flex flex-col items-center justify-center p-4 relative overflow-hidden select-none transition-opacity duration-300 ${
+      } w-full bg-[var(--mm-dark,#181615)] text-[var(--mm-paper,#FAF7F2)] flex flex-col items-center justify-center p-4 relative overflow-hidden select-none transition-opacity duration-300 ${
         isFading ? 'opacity-0' : 'opacity-100'
       }`}
     >
       {/* Ambient background warmth */}
-      <div className="absolute w-96 h-96 rounded-full bg-[#C5A265]/10 blur-3xl pointer-events-none" />
+      <div className="absolute w-96 h-96 rounded-full bg-[var(--mm-gold,#C5A265)]/10 blur-3xl pointer-events-none" />
 
       {/* Top Title */}
       <div className="z-10 text-center max-w-sm flex flex-col items-center gap-1.5 mb-6">
-        <span className="text-[11px] uppercase tracking-[0.25em] text-[#C5A265] font-semibold">
+        <span className="text-[11px] uppercase tracking-[0.25em] text-[var(--mm-gold,#C5A265)] font-semibold">
           {t.invitationTitle}
         </span>
         <h1
-          className="text-2xl sm:text-3xl font-serif text-[#FAF7F2] font-medium tracking-wide"
+          className="text-2xl sm:text-3xl font-serif text-[var(--mm-paper,#FAF7F2)] font-medium tracking-wide"
           style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
         >
-          {groomName} <span className="font-serif italic text-xl text-[#C5A265]">&</span> {brideName}
+          {groomName} <span className="font-serif italic text-xl text-[var(--mm-gold,#C5A265)]">&</span> {brideName}
         </h1>
       </div>
 
       {/* Real CSS/SVG Envelope Container */}
       <div className="relative z-20 w-full max-w-[340px] sm:max-w-[370px] aspect-[1.48/1] flex items-center justify-center">
         {/* Envelope Body / Base Paper (Ivory) */}
-        <div className="absolute inset-0 bg-[#F5F2EB] rounded-xl border border-[#C5A265]/35 shadow-[0_20px_45px_rgba(0,0,0,0.6)] overflow-visible">
+        <div className="absolute inset-0 bg-[#F5F2EB] rounded-xl border border-[var(--mm-gold,#C5A265)]/35 shadow-[0_20px_45px_rgba(0,0,0,0.6)] overflow-visible">
           {/* Inside Emerging Card (z-10) */}
           <motion.div
             animate={{
               y: isCardSlid ? -100 : 0,
             }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute inset-x-3.5 top-3.5 h-[200px] bg-[#FFFFFF] border border-[#C5A265]/40 rounded-lg p-4 flex flex-col items-center text-center justify-center shadow-md z-10"
+            className="absolute inset-x-3.5 top-3.5 h-[200px] bg-[#FFFFFF] border border-[var(--mm-gold,#C5A265)]/40 rounded-lg p-4 flex flex-col items-center text-center justify-center shadow-md z-10"
           >
             <img
               src="/wedding_doves.webp"
               alt=""
               className="h-7 w-auto object-contain opacity-80 mb-1 pointer-events-none"
             />
-            <span className="text-[11px] uppercase tracking-[0.25em] text-[#8C6B28] font-semibold">
+            <span className="text-[11px] uppercase tracking-[0.25em] text-[var(--mm-gold-dark,#8C6B28)] font-semibold">
               {t.invitationTitle}
             </span>
             <h2
-              className="text-lg sm:text-xl font-serif text-[#2A2724] font-medium tracking-wide mt-1"
+              className="text-lg sm:text-xl font-serif text-[var(--mm-ink,#2A2724)] font-medium tracking-wide mt-1"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
-              {groomName} <span className="font-serif italic text-base text-[#8C6B28]">&</span> {brideName}
+              {groomName} <span className="font-serif italic text-base text-[var(--mm-gold-dark,#8C6B28)]">&</span> {brideName}
             </h2>
-            <div className="w-10 h-[1px] bg-[#C5A265]/50 my-1.5" />
-            <p className="text-xs text-[#57524A] font-serif italic max-w-xs">{dateStr}</p>
+            <div className="w-10 h-[1px] bg-[var(--mm-gold,#C5A265)]/50 my-1.5" />
+            <p className="text-xs text-[var(--mm-muted,#57524A)] font-serif italic max-w-xs">{dateStr}</p>
           </motion.div>
 
           {/* Front Pocket Overlay (z-20) - Hides lower card inside envelope */}
@@ -473,24 +473,24 @@ const EnvelopeEntranceAnimation: React.FC<{
             {/* Left triangle fold */}
             <polygon
               points="0,0 0,240 180,135"
-              fill="#EFEAE0"
-              stroke="#C5A265"
+              fill="var(--mm-soft,#EFEAE0)"
+              stroke="var(--mm-gold,#C5A265)"
               strokeWidth="0.75"
               strokeOpacity="0.3"
             />
             {/* Right triangle fold */}
             <polygon
               points="360,0 360,240 180,135"
-              fill="#EFEAE0"
-              stroke="#C5A265"
+              fill="var(--mm-soft,#EFEAE0)"
+              stroke="var(--mm-gold,#C5A265)"
               strokeWidth="0.75"
               strokeOpacity="0.3"
             />
             {/* Bottom triangular pouch */}
             <polygon
               points="0,240 360,240 180,135"
-              fill="#FAF7F2"
-              stroke="#C5A265"
+              fill="var(--mm-paper,#FAF7F2)"
+              stroke="var(--mm-gold,#C5A265)"
               strokeWidth="0.9"
               strokeOpacity="0.4"
             />
@@ -524,8 +524,8 @@ const EnvelopeEntranceAnimation: React.FC<{
               >
                 <polygon
                   points="0,0 360,0 180,135"
-                  fill="#FAF7F2"
-                  stroke="#C5A265"
+                  fill="var(--mm-paper,#FAF7F2)"
+                  stroke="var(--mm-gold,#C5A265)"
                   strokeWidth="0.9"
                   strokeOpacity="0.4"
                 />
@@ -552,7 +552,7 @@ const EnvelopeEntranceAnimation: React.FC<{
 
       {/* Bottom Action & Hint */}
       <div className="z-20 mt-6 flex flex-col items-center gap-2">
-        <p className="text-xs text-[#FAF7F2]/70 font-serif italic text-center">
+        <p className="text-xs text-[var(--mm-paper,#FAF7F2)]/70 font-serif italic text-center">
           {t.sealTapHint}
         </p>
 
@@ -561,7 +561,7 @@ const EnvelopeEntranceAnimation: React.FC<{
           onClick={handleOpen}
           disabled={isOpening}
           aria-label={t.openEnvelopeBtn}
-          className="min-h-[44px] py-2.5 px-6 rounded-full border border-[#C5A265]/40 bg-[#FAF7F2]/10 hover:bg-[#FAF7F2]/20 text-[#FAF7F2] text-xs font-medium tracking-widest uppercase transition-all shadow-sm flex items-center justify-center gap-2"
+          className="min-h-[44px] py-2.5 px-6 rounded-full border border-[var(--mm-gold,#C5A265)]/40 bg-[var(--mm-paper,#FAF7F2)]/10 hover:bg-[var(--mm-paper,#FAF7F2)]/20 text-[var(--mm-paper,#FAF7F2)] text-xs font-medium tracking-widest uppercase transition-all shadow-sm flex items-center justify-center gap-2"
         >
           {isOpening ? t.openingText : t.openEnvelopeBtn}
         </button>
@@ -831,7 +831,7 @@ const TRANSLATIONS = {
 // ==========================================
 // 9. MAIN MARMAR WEDDING SITE COMPONENT
 // ==========================================
-export const MarmarWeddingSite: React.FC<WebsiteTemplateProps> = ({
+const MarmarWeddingSiteInner: React.FC<WebsiteTemplateProps> = ({
   data,
   customFields = [],
   lang = 'ru',
@@ -1008,8 +1008,8 @@ export const MarmarWeddingSite: React.FC<WebsiteTemplateProps> = ({
   const romanNumerals = ['I', 'II', 'III', 'IV', 'V', 'VI'];
 
   const containerClasses = isPreview
-    ? 'w-full h-full overflow-y-auto bg-[#FAF8F5] text-[#2A2724] p-4 font-sans select-none scrollbar-thin relative'
-    : 'w-full min-h-screen bg-[#FAF8F5] text-[#2A2724] font-sans flex flex-col items-center select-none relative overflow-x-hidden';
+    ? 'w-full h-full overflow-y-auto bg-[var(--mm-paper,#FAF8F5)] text-[var(--mm-ink,#2A2724)] p-4 font-sans select-none scrollbar-thin relative'
+    : 'w-full min-h-screen bg-[var(--mm-paper,#FAF8F5)] text-[var(--mm-ink,#2A2724)] font-sans flex flex-col items-center select-none relative overflow-x-hidden';
 
   const innerClasses = isPreview
     ? 'w-full flex flex-col items-center max-w-lg mx-auto relative z-10'
@@ -1025,9 +1025,9 @@ export const MarmarWeddingSite: React.FC<WebsiteTemplateProps> = ({
         {/* Language Switcher */}
         <nav
           aria-label="Language selector"
-          className="pointer-events-auto flex items-center gap-1 bg-[#FAF8F5]/90 border border-[#C5A265]/40 p-1 rounded-full shadow-sm backdrop-blur-md"
+          className="pointer-events-auto flex items-center gap-1 bg-[var(--mm-paper,#FAF8F5)]/90 border border-[var(--mm-gold,#C5A265)]/40 p-1 rounded-full shadow-sm backdrop-blur-md"
         >
-          <Globe className="w-3.5 h-3.5 text-[#8C6B28] ml-1.5" aria-hidden="true" />
+          <Globe className="w-3.5 h-3.5 text-[var(--mm-gold-dark,#8C6B28)] ml-1.5" aria-hidden="true" />
           {(['ru', 'uz', 'en'] as const).map((l) => (
             <button
               key={l}
@@ -1036,8 +1036,8 @@ export const MarmarWeddingSite: React.FC<WebsiteTemplateProps> = ({
               aria-label={`Switch language to ${l.toUpperCase()}`}
               className={`min-h-[28px] px-2.5 py-1 rounded-full text-[11px] font-semibold uppercase transition-all ${
                 currentLang === l
-                  ? 'bg-[#2A2724] text-[#FAF8F5] shadow-xs'
-                  : 'text-[#57524A] hover:text-[#2A2724]'
+                  ? 'bg-[var(--mm-ink,#2A2724)] text-[var(--mm-paper,#FAF8F5)] shadow-xs'
+                  : 'text-[var(--mm-muted,#57524A)] hover:text-[var(--mm-ink,#2A2724)]'
               }`}
             >
               {l}
@@ -1052,9 +1052,9 @@ export const MarmarWeddingSite: React.FC<WebsiteTemplateProps> = ({
               type="button"
               onClick={() => setShowSectionManager(!showSectionManager)}
               aria-label={t.sectionsManager}
-              className="w-10 h-10 rounded-full bg-[#FAF8F5]/90 border border-[#C5A265]/40 text-[#2A2724] flex items-center justify-center shadow-sm backdrop-blur-md hover:bg-white transition-all relative"
+              className="w-10 h-10 rounded-full bg-[var(--mm-paper,#FAF8F5)]/90 border border-[var(--mm-gold,#C5A265)]/40 text-[var(--mm-ink,#2A2724)] flex items-center justify-center shadow-sm backdrop-blur-md hover:bg-white transition-all relative"
             >
-              <SlidersHorizontal className="w-4 h-4 text-[#8C6B28]" />
+              <SlidersHorizontal className="w-4 h-4 text-[var(--mm-gold-dark,#8C6B28)]" />
               {hiddenSections.length > 0 && (
                 <span className="absolute -top-1 -right-1 w-4.5 h-4.5 rounded-full bg-amber-700 text-white text-[11px] font-bold flex items-center justify-center">
                   {hiddenSections.length}
@@ -1068,16 +1068,16 @@ export const MarmarWeddingSite: React.FC<WebsiteTemplateProps> = ({
               type="button"
               onClick={onToggleAudio}
               aria-label={isPlaying ? 'Mute audio' : 'Play audio'}
-              className="w-10 h-10 rounded-full bg-[#FAF8F5]/90 border border-[#C5A265]/40 text-[#2A2724] flex items-center justify-center shadow-sm backdrop-blur-md hover:bg-white transition-all"
+              className="w-10 h-10 rounded-full bg-[var(--mm-paper,#FAF8F5)]/90 border border-[var(--mm-gold,#C5A265)]/40 text-[var(--mm-ink,#2A2724)] flex items-center justify-center shadow-sm backdrop-blur-md hover:bg-white transition-all"
             >
               {isPlaying ? (
                 <div className="flex items-center gap-0.5" aria-hidden="true">
-                  <span className="w-1 h-3 bg-[#8C6B28] rounded-full animate-bounce" />
-                  <span className="w-1 h-4 bg-[#C5A265] rounded-full animate-bounce [animation-delay:0.2s]" />
-                  <span className="w-1 h-2.5 bg-[#8C6B28] rounded-full animate-bounce [animation-delay:0.4s]" />
+                  <span className="w-1 h-3 bg-[var(--mm-gold-dark,#8C6B28)] rounded-full animate-bounce" />
+                  <span className="w-1 h-4 bg-[var(--mm-gold,#C5A265)] rounded-full animate-bounce [animation-delay:0.2s]" />
+                  <span className="w-1 h-2.5 bg-[var(--mm-gold-dark,#8C6B28)] rounded-full animate-bounce [animation-delay:0.4s]" />
                 </div>
               ) : (
-                <VolumeX className="w-4 h-4 text-[#787268]" />
+                <VolumeX className="w-4 h-4 text-[var(--mm-muted2,#787268)]" />
               )}
             </button>
           )}
@@ -1091,10 +1091,10 @@ export const MarmarWeddingSite: React.FC<WebsiteTemplateProps> = ({
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="fixed top-16 right-4 left-4 max-w-sm mx-auto z-50 bg-[#FAF8F5] border border-[#C5A265]/70 rounded-2xl p-4 shadow-xl text-[#2A2724] flex flex-col gap-3"
+            className="fixed top-16 right-4 left-4 max-w-sm mx-auto z-50 bg-[var(--mm-paper,#FAF8F5)] border border-[var(--mm-gold,#C5A265)]/70 rounded-2xl p-4 shadow-xl text-[var(--mm-ink,#2A2724)] flex flex-col gap-3"
           >
-            <div className="flex items-center justify-between border-b border-[#C5A265]/30 pb-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#8C6B28] flex items-center gap-1.5">
+            <div className="flex items-center justify-between border-b border-[var(--mm-gold,#C5A265)]/30 pb-2">
+              <span className="text-xs font-bold uppercase tracking-wider text-[var(--mm-gold-dark,#8C6B28)] flex items-center gap-1.5">
                 <SlidersHorizontal className="w-3.5 h-3.5" />
                 {t.sectionsManager}
               </span>
@@ -1102,7 +1102,7 @@ export const MarmarWeddingSite: React.FC<WebsiteTemplateProps> = ({
                 type="button"
                 onClick={() => setShowSectionManager(false)}
                 aria-label="Close section manager"
-                className="w-6 h-6 rounded-full bg-[#EFEAE0] hover:bg-[#E5DFD3] text-[#2A2724] flex items-center justify-center"
+                className="w-6 h-6 rounded-full bg-[var(--mm-soft,#EFEAE0)] hover:bg-[#E5DFD3] text-[var(--mm-ink,#2A2724)] flex items-center justify-center"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -1129,15 +1129,15 @@ export const MarmarWeddingSite: React.FC<WebsiteTemplateProps> = ({
                   onClick={() => toggleHideSection(sec.id)}
                   className={`py-1.5 px-2.5 rounded-xl text-xs font-medium border flex items-center justify-between transition-all ${
                     isSectionVisible(sec.id)
-                      ? 'bg-white border-[#C5A265]/60 text-[#2A2724] shadow-xs'
-                      : 'bg-[#EFEAE0] border-transparent text-[#787268] line-through'
+                      ? 'bg-white border-[var(--mm-gold,#C5A265)]/60 text-[var(--mm-ink,#2A2724)] shadow-xs'
+                      : 'bg-[var(--mm-soft,#EFEAE0)] border-transparent text-[var(--mm-muted2,#787268)] line-through'
                   }`}
                 >
                   <span className="truncate">{sec.name}</span>
                   {isSectionVisible(sec.id) ? (
-                    <Eye className="w-3.5 h-3.5 text-[#8C6B28] shrink-0 ml-1" />
+                    <Eye className="w-3.5 h-3.5 text-[var(--mm-gold-dark,#8C6B28)] shrink-0 ml-1" />
                   ) : (
-                    <EyeOff className="w-3.5 h-3.5 text-[#787268] shrink-0 ml-1" />
+                    <EyeOff className="w-3.5 h-3.5 text-[var(--mm-muted2,#787268)] shrink-0 ml-1" />
                   )}
                 </button>
               ))}
@@ -1147,7 +1147,7 @@ export const MarmarWeddingSite: React.FC<WebsiteTemplateProps> = ({
               <button
                 type="button"
                 onClick={() => setHiddenSections([])}
-                className="mt-1 w-full py-2 bg-[#2A2724] hover:bg-[#3D3833] text-[#FAF8F5] font-semibold rounded-xl text-xs flex items-center justify-center transition-colors shadow-xs"
+                className="mt-1 w-full py-2 bg-[var(--mm-ink,#2A2724)] hover:bg-[#3D3833] text-[var(--mm-paper,#FAF8F5)] font-semibold rounded-xl text-xs flex items-center justify-center transition-colors shadow-xs"
               >
                 {t.restoreAll}
               </button>
@@ -1172,7 +1172,7 @@ export const MarmarWeddingSite: React.FC<WebsiteTemplateProps> = ({
                 type="button"
                 onClick={() => toggleHideSection('hero')}
                 aria-label={t.hideSectionHint}
-                className="absolute top-6 right-0 z-20 w-8 h-8 rounded-full bg-white/80 border border-[#C5A265]/40 text-[#787268] hover:text-[#2A2724] flex items-center justify-center shadow-xs"
+                className="absolute top-6 right-0 z-20 w-8 h-8 rounded-full bg-white/80 border border-[var(--mm-gold,#C5A265)]/40 text-[var(--mm-muted2,#787268)] hover:text-[var(--mm-ink,#2A2724)] flex items-center justify-center shadow-xs"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1187,14 +1187,14 @@ export const MarmarWeddingSite: React.FC<WebsiteTemplateProps> = ({
               />
 
               {/* Title */}
-              <span className="text-[11px] uppercase tracking-[0.25em] text-[#8C6B28] font-semibold select-none">
+              <span className="text-[11px] uppercase tracking-[0.25em] text-[var(--mm-gold-dark,#8C6B28)] font-semibold select-none">
                 {t.invitationTitle}
               </span>
 
               {/* Couple Names in Two Lines with Italic & */}
               <div className="flex flex-col items-center my-3 gap-0.5">
                 <h1
-                  className="text-3xl sm:text-4xl text-[#2A2724] font-medium tracking-wide"
+                  className="text-3xl sm:text-4xl text-[var(--mm-ink,#2A2724)] font-medium tracking-wide"
                   style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                 >
                   {groomName}
@@ -1202,13 +1202,13 @@ export const MarmarWeddingSite: React.FC<WebsiteTemplateProps> = ({
                 {brideName && (
                   <>
                     <span
-                      className="font-serif italic text-2xl text-[#8C6B28] leading-none my-1 select-none"
+                      className="font-serif italic text-2xl text-[var(--mm-gold-dark,#8C6B28)] leading-none my-1 select-none"
                       style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                     >
                       &
                     </span>
                     <h1
-                      className="text-3xl sm:text-4xl text-[#2A2724] font-medium tracking-wide"
+                      className="text-3xl sm:text-4xl text-[var(--mm-ink,#2A2724)] font-medium tracking-wide"
                       style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                     >
                       {brideName}
@@ -1221,12 +1221,12 @@ export const MarmarWeddingSite: React.FC<WebsiteTemplateProps> = ({
               <MarmarDivider className="my-3" />
 
               {/* Event Date in Words */}
-              <p className="text-sm sm:text-base font-serif italic text-[#57524A] max-w-sm">
+              <p className="text-sm sm:text-base font-serif italic text-[var(--mm-muted,#57524A)] max-w-sm">
                 {formattedDateObj.full}
               </p>
 
               {/* Welcome text */}
-              <p className="text-xs sm:text-sm text-[#57524A] leading-relaxed max-w-md mx-auto mt-3 px-4">
+              <p className="text-xs sm:text-sm text-[var(--mm-muted,#57524A)] leading-relaxed max-w-md mx-auto mt-3 px-4">
                 {t.welcomeText}
               </p>
             </Reveal>
@@ -1243,7 +1243,7 @@ export const MarmarWeddingSite: React.FC<WebsiteTemplateProps> = ({
                 type="button"
                 onClick={() => toggleHideSection('photo')}
                 aria-label={t.hideSectionHint}
-                className="absolute top-2 right-0 z-20 w-8 h-8 rounded-full bg-white/80 border border-[#C5A265]/40 text-[#787268] hover:text-[#2A2724] flex items-center justify-center shadow-xs"
+                className="absolute top-2 right-0 z-20 w-8 h-8 rounded-full bg-white/80 border border-[var(--mm-gold,#C5A265)]/40 text-[var(--mm-muted2,#787268)] hover:text-[var(--mm-ink,#2A2724)] flex items-center justify-center shadow-xs"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1251,8 +1251,8 @@ export const MarmarWeddingSite: React.FC<WebsiteTemplateProps> = ({
 
             <Reveal className="w-full flex flex-col items-center">
               {/* Classical Dual Hairline Arch Frame */}
-              <div className="relative p-2 border border-[#C5A265]/40 rounded-t-[160px] rounded-b-2xl shadow-sm bg-white/60 max-w-[320px] w-full">
-                <div className="overflow-hidden rounded-t-[152px] rounded-b-xl aspect-[3/4] relative bg-[#FAF8F5]">
+              <div className="relative p-2 border border-[var(--mm-gold,#C5A265)]/40 rounded-t-[160px] rounded-b-2xl shadow-sm bg-white/60 max-w-[320px] w-full">
+                <div className="overflow-hidden rounded-t-[152px] rounded-b-xl aspect-[3/4] relative bg-[var(--mm-paper,#FAF8F5)]">
                   <img
                     src={getMediaUrl(heroPhoto)}
                     alt={`${groomName} & ${brideName}`}
@@ -1265,12 +1265,12 @@ export const MarmarWeddingSite: React.FC<WebsiteTemplateProps> = ({
               {/* Caption Under Photo */}
               <div className="mt-4 text-center">
                 <p
-                  className="font-serif italic text-base text-[#57524A]"
+                  className="font-serif italic text-base text-[var(--mm-muted,#57524A)]"
                   style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                 >
                   {groomName} & {brideName}
                 </p>
-                <p className="text-[11px] uppercase tracking-[0.25em] text-[#8C6B28] font-semibold mt-0.5">
+                <p className="text-[11px] uppercase tracking-[0.25em] text-[var(--mm-gold-dark,#8C6B28)] font-semibold mt-0.5">
                   {formattedDateObj.day} {formattedDateObj.month} {formattedDateObj.year}
                 </p>
               </div>
@@ -1288,27 +1288,27 @@ export const MarmarWeddingSite: React.FC<WebsiteTemplateProps> = ({
                 type="button"
                 onClick={() => toggleHideSection('loveStory')}
                 aria-label={t.hideSectionHint}
-                className="absolute top-2 right-0 z-20 w-8 h-8 rounded-full bg-white/80 border border-[#C5A265]/40 text-[#787268] hover:text-[#2A2724] flex items-center justify-center shadow-xs"
+                className="absolute top-2 right-0 z-20 w-8 h-8 rounded-full bg-white/80 border border-[var(--mm-gold,#C5A265)]/40 text-[var(--mm-muted2,#787268)] hover:text-[var(--mm-ink,#2A2724)] flex items-center justify-center shadow-xs"
               >
                 <X className="w-4 h-4" />
               </button>
             )}
 
             <Reveal className="w-full flex flex-col items-center">
-              <span className="text-[11px] uppercase tracking-[0.25em] text-[#8C6B28] font-semibold">
+              <span className="text-[11px] uppercase tracking-[0.25em] text-[var(--mm-gold-dark,#8C6B28)] font-semibold">
                 {t.ourStoryTitle}
               </span>
               <MarmarDivider className="my-3" />
 
               {storyParagraphs.length > 1 ? (
-                <div className="w-full max-w-md mx-auto flex flex-col gap-5 relative pl-6 border-l border-[#C5A265]/40 text-left my-3">
+                <div className="w-full max-w-md mx-auto flex flex-col gap-5 relative pl-6 border-l border-[var(--mm-gold,#C5A265)]/40 text-left my-3">
                   {storyParagraphs.map((para, i) => (
                     <div key={i} className="relative">
-                      <span className="absolute -left-[33px] top-1 w-4.5 h-4.5 rounded-full border border-[#C5A265] bg-[#FAF8F5] flex items-center justify-center text-[11px] font-serif font-bold text-[#8C6B28]">
+                      <span className="absolute -left-[33px] top-1 w-4.5 h-4.5 rounded-full border border-[var(--mm-gold,#C5A265)] bg-[var(--mm-paper,#FAF8F5)] flex items-center justify-center text-[11px] font-serif font-bold text-[var(--mm-gold-dark,#8C6B28)]">
                         {romanNumerals[i] || i + 1}
                       </span>
                       <p
-                        className="text-sm sm:text-base text-[#4A453E] leading-relaxed font-serif italic"
+                        className="text-sm sm:text-base text-[var(--mm-muted,#4A453E)] leading-relaxed font-serif italic"
                         style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                       >
                         {para}
@@ -1318,7 +1318,7 @@ export const MarmarWeddingSite: React.FC<WebsiteTemplateProps> = ({
                 </div>
               ) : (
                 <blockquote
-                  className="max-w-md mx-auto text-center font-serif italic text-sm sm:text-base text-[#4A453E] leading-relaxed my-2 px-4"
+                  className="max-w-md mx-auto text-center font-serif italic text-sm sm:text-base text-[var(--mm-muted,#4A453E)] leading-relaxed my-2 px-4"
                   style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                 >
                   «{storyParagraphs[0]}»
@@ -1338,43 +1338,43 @@ export const MarmarWeddingSite: React.FC<WebsiteTemplateProps> = ({
                 type="button"
                 onClick={() => toggleHideSection('dateVenue')}
                 aria-label={t.hideSectionHint}
-                className="absolute top-2 right-0 z-20 w-8 h-8 rounded-full bg-white/80 border border-[#C5A265]/40 text-[#787268] hover:text-[#2A2724] flex items-center justify-center shadow-xs"
+                className="absolute top-2 right-0 z-20 w-8 h-8 rounded-full bg-white/80 border border-[var(--mm-gold,#C5A265)]/40 text-[var(--mm-muted2,#787268)] hover:text-[var(--mm-ink,#2A2724)] flex items-center justify-center shadow-xs"
               >
                 <X className="w-4 h-4" />
               </button>
             )}
 
             <Reveal className="w-full flex flex-col items-center">
-              <div className="w-full max-w-lg bg-white/80 border border-[#C5A265]/35 rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col items-center text-center gap-5">
-                <span className="text-[11px] uppercase tracking-[0.25em] text-[#8C6B28] font-semibold">
+              <div className="w-full max-w-lg bg-white/80 border border-[var(--mm-gold,#C5A265)]/35 rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col items-center text-center gap-5">
+                <span className="text-[11px] uppercase tracking-[0.25em] text-[var(--mm-gold-dark,#8C6B28)] font-semibold">
                   {t.dateAndPlace}
                 </span>
 
                 <div className="flex flex-col items-center gap-1">
                   <h3
-                    className="font-serif text-xl sm:text-2xl text-[#2A2724] font-medium"
+                    className="font-serif text-xl sm:text-2xl text-[var(--mm-ink,#2A2724)] font-medium"
                     style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                   >
                     {venue}
                   </h3>
-                  <p className="text-xs sm:text-sm text-[#57524A] max-w-xs">{address}</p>
+                  <p className="text-xs sm:text-sm text-[var(--mm-muted,#57524A)] max-w-xs">{address}</p>
                 </div>
 
                 {/* Date & Time Row */}
-                <div className="grid grid-cols-2 gap-3 w-full border-y border-[#C5A265]/25 py-3">
+                <div className="grid grid-cols-2 gap-3 w-full border-y border-[var(--mm-gold,#C5A265)]/25 py-3">
                   <div className="flex flex-col items-center gap-0.5">
-                    <span className="text-[11px] uppercase tracking-wider text-[#787268] font-semibold">
+                    <span className="text-[11px] uppercase tracking-wider text-[var(--mm-muted2,#787268)] font-semibold">
                       {t.dateLabel}
                     </span>
-                    <span className="text-xs sm:text-sm font-semibold text-[#2A2724] capitalize">
+                    <span className="text-xs sm:text-sm font-semibold text-[var(--mm-ink,#2A2724)] capitalize">
                       {formattedDateObj.full}
                     </span>
                   </div>
-                  <div className="flex flex-col items-center gap-0.5 border-l border-[#C5A265]/25">
-                    <span className="text-[11px] uppercase tracking-wider text-[#787268] font-semibold">
+                  <div className="flex flex-col items-center gap-0.5 border-l border-[var(--mm-gold,#C5A265)]/25">
+                    <span className="text-[11px] uppercase tracking-wider text-[var(--mm-muted2,#787268)] font-semibold">
                       {t.timeLabel}
                     </span>
-                    <span className="text-xs sm:text-sm font-semibold text-[#2A2724]">
+                    <span className="text-xs sm:text-sm font-semibold text-[var(--mm-ink,#2A2724)]">
                       {time}
                     </span>
                   </div>
@@ -1386,12 +1386,12 @@ export const MarmarWeddingSite: React.FC<WebsiteTemplateProps> = ({
                     type="button"
                     onClick={() => copyAddress(address)}
                     aria-label={addressCopied ? t.addressCopied : t.copyAddress}
-                    className="min-h-[44px] py-2 px-4 rounded-full border border-[#C5A265]/40 text-xs text-[#2A2724] font-medium flex items-center gap-2 hover:bg-[#FAF8F5] transition-colors"
+                    className="min-h-[44px] py-2 px-4 rounded-full border border-[var(--mm-gold,#C5A265)]/40 text-xs text-[var(--mm-ink,#2A2724)] font-medium flex items-center gap-2 hover:bg-[var(--mm-paper,#FAF8F5)] transition-colors"
                   >
                     {addressCopied ? (
                       <Check className="w-3.5 h-3.5 text-emerald-600" />
                     ) : (
-                      <Copy className="w-3.5 h-3.5 text-[#8C6B28]" />
+                      <Copy className="w-3.5 h-3.5 text-[var(--mm-gold-dark,#8C6B28)]" />
                     )}
                     <span>{addressCopied ? t.addressCopied : t.copyAddress}</span>
                   </button>
@@ -1403,39 +1403,39 @@ export const MarmarWeddingSite: React.FC<WebsiteTemplateProps> = ({
                     href={getYandexMapsUrl(venue, address)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="min-h-[44px] py-2.5 px-4 rounded-xl border border-[#C5A265]/40 bg-[#FAF8F5] text-xs font-semibold text-[#2A2724] hover:border-[#C5A265] flex items-center justify-center gap-2 transition-all shadow-xs"
+                    className="min-h-[44px] py-2.5 px-4 rounded-xl border border-[var(--mm-gold,#C5A265)]/40 bg-[var(--mm-paper,#FAF8F5)] text-xs font-semibold text-[var(--mm-ink,#2A2724)] hover:border-[var(--mm-gold,#C5A265)] flex items-center justify-center gap-2 transition-all shadow-xs"
                   >
-                    <MapPin className="w-4 h-4 text-[#8C6B28]" />
+                    <MapPin className="w-4 h-4 text-[var(--mm-gold-dark,#8C6B28)]" />
                     <span>{t.openYandex}</span>
                   </a>
                   <a
                     href={getGoogleMapsUrl(venue, address)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="min-h-[44px] py-2.5 px-4 rounded-xl border border-[#C5A265]/40 bg-[#FAF8F5] text-xs font-semibold text-[#2A2724] hover:border-[#C5A265] flex items-center justify-center gap-2 transition-all shadow-xs"
+                    className="min-h-[44px] py-2.5 px-4 rounded-xl border border-[var(--mm-gold,#C5A265)]/40 bg-[var(--mm-paper,#FAF8F5)] text-xs font-semibold text-[var(--mm-ink,#2A2724)] hover:border-[var(--mm-gold,#C5A265)] flex items-center justify-center gap-2 transition-all shadow-xs"
                   >
-                    <Navigation className="w-4 h-4 text-[#8C6B28]" />
+                    <Navigation className="w-4 h-4 text-[var(--mm-gold-dark,#8C6B28)]" />
                     <span>{t.openGoogle}</span>
                   </a>
                 </div>
 
                 {/* Add to Calendar (Google + .ics download) */}
-                <div className="flex flex-wrap items-center justify-center gap-2.5 w-full pt-3 border-t border-[#C5A265]/20">
+                <div className="flex flex-wrap items-center justify-center gap-2.5 w-full pt-3 border-t border-[var(--mm-gold,#C5A265)]/20">
                   <a
                     href={getGoogleCalendarUrl(calendarEvent)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="min-h-[44px] py-2 px-3.5 rounded-full border border-[#C5A265]/35 text-xs text-[#57524A] hover:text-[#2A2724] hover:border-[#C5A265] flex items-center gap-1.5 transition-colors"
+                    className="min-h-[44px] py-2 px-3.5 rounded-full border border-[var(--mm-gold,#C5A265)]/35 text-xs text-[var(--mm-muted,#57524A)] hover:text-[var(--mm-ink,#2A2724)] hover:border-[var(--mm-gold,#C5A265)] flex items-center gap-1.5 transition-colors"
                   >
-                    <Calendar className="w-3.5 h-3.5 text-[#8C6B28]" />
+                    <Calendar className="w-3.5 h-3.5 text-[var(--mm-gold-dark,#8C6B28)]" />
                     <span>{t.addToCalendar}</span>
                   </a>
                   <button
                     type="button"
                     onClick={() => downloadIcs(calendarEvent)}
-                    className="min-h-[44px] py-2 px-3.5 rounded-full border border-[#C5A265]/35 text-xs text-[#57524A] hover:text-[#2A2724] hover:border-[#C5A265] flex items-center gap-1.5 transition-colors"
+                    className="min-h-[44px] py-2 px-3.5 rounded-full border border-[var(--mm-gold,#C5A265)]/35 text-xs text-[var(--mm-muted,#57524A)] hover:text-[var(--mm-ink,#2A2724)] hover:border-[var(--mm-gold,#C5A265)] flex items-center gap-1.5 transition-colors"
                   >
-                    <Download className="w-3.5 h-3.5 text-[#8C6B28]" />
+                    <Download className="w-3.5 h-3.5 text-[var(--mm-gold-dark,#8C6B28)]" />
                     <span>{t.downloadIcs}</span>
                   </button>
                 </div>
@@ -1454,20 +1454,20 @@ export const MarmarWeddingSite: React.FC<WebsiteTemplateProps> = ({
                 type="button"
                 onClick={() => toggleHideSection('countdown')}
                 aria-label={t.hideSectionHint}
-                className="absolute top-2 right-0 z-20 w-8 h-8 rounded-full bg-white/80 border border-[#C5A265]/40 text-[#787268] hover:text-[#2A2724] flex items-center justify-center shadow-xs"
+                className="absolute top-2 right-0 z-20 w-8 h-8 rounded-full bg-white/80 border border-[var(--mm-gold,#C5A265)]/40 text-[var(--mm-muted2,#787268)] hover:text-[var(--mm-ink,#2A2724)] flex items-center justify-center shadow-xs"
               >
                 <X className="w-4 h-4" />
               </button>
             )}
 
             <Reveal className="w-full flex flex-col items-center">
-              <span className="text-[11px] uppercase tracking-[0.25em] text-[#8C6B28] font-semibold">
+              <span className="text-[11px] uppercase tracking-[0.25em] text-[var(--mm-gold-dark,#8C6B28)] font-semibold">
                 {t.countdownTitle}
               </span>
               <MarmarDivider className="my-3" />
 
               {currentDifference.isPassed ? (
-                <p className="font-serif italic text-base text-[#8C6B28]">{t.passed}</p>
+                <p className="font-serif italic text-base text-[var(--mm-gold-dark,#8C6B28)]">{t.passed}</p>
               ) : (
                 <div className="grid grid-cols-4 gap-2.5 sm:gap-3.5 w-full max-w-md mx-auto">
                   {[
@@ -1478,15 +1478,15 @@ export const MarmarWeddingSite: React.FC<WebsiteTemplateProps> = ({
                   ].map((item, idx) => (
                     <div
                       key={idx}
-                      className="bg-white/80 border border-[#C5A265]/35 rounded-xl p-3 flex flex-col items-center shadow-xs"
+                      className="bg-white/80 border border-[var(--mm-gold,#C5A265)]/35 rounded-xl p-3 flex flex-col items-center shadow-xs"
                     >
                       <span
-                        className="font-serif text-2xl sm:text-3xl text-[#2A2724] font-medium tabular-nums"
+                        className="font-serif text-2xl sm:text-3xl text-[var(--mm-ink,#2A2724)] font-medium tabular-nums"
                         style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                       >
                         {item.val}
                       </span>
-                      <span className="text-[11px] uppercase tracking-wider text-[#787268] font-semibold mt-1">
+                      <span className="text-[11px] uppercase tracking-wider text-[var(--mm-muted2,#787268)] font-semibold mt-1">
                         {item.label}
                       </span>
                     </div>
@@ -1507,36 +1507,36 @@ export const MarmarWeddingSite: React.FC<WebsiteTemplateProps> = ({
                 type="button"
                 onClick={() => toggleHideSection('schedule')}
                 aria-label={t.hideSectionHint}
-                className="absolute top-2 right-0 z-20 w-8 h-8 rounded-full bg-white/80 border border-[#C5A265]/40 text-[#787268] hover:text-[#2A2724] flex items-center justify-center shadow-xs"
+                className="absolute top-2 right-0 z-20 w-8 h-8 rounded-full bg-white/80 border border-[var(--mm-gold,#C5A265)]/40 text-[var(--mm-muted2,#787268)] hover:text-[var(--mm-ink,#2A2724)] flex items-center justify-center shadow-xs"
               >
                 <X className="w-4 h-4" />
               </button>
             )}
 
             <Reveal className="w-full flex flex-col items-center">
-              <span className="text-[11px] uppercase tracking-[0.25em] text-[#8C6B28] font-semibold">
+              <span className="text-[11px] uppercase tracking-[0.25em] text-[var(--mm-gold-dark,#8C6B28)] font-semibold">
                 {t.programTitle}
               </span>
               <MarmarDivider className="my-3" />
 
-              <div className="w-full max-w-md mx-auto flex flex-col gap-6 relative pl-7 sm:pl-8 border-l border-[#C5A265]/40 text-left my-3">
+              <div className="w-full max-w-md mx-auto flex flex-col gap-6 relative pl-7 sm:pl-8 border-l border-[var(--mm-gold,#C5A265)]/40 text-left my-3">
                 {scheduleItems.map((item: any, i: number) => (
                   <div key={i} className="relative">
                     <span
-                      className="absolute -left-[36px] sm:-left-[40px] top-1 px-2 py-0.5 rounded-full border border-[#C5A265] bg-[#FAF8F5] text-[11px] font-serif font-semibold text-[#8C6B28] shadow-xs"
+                      className="absolute -left-[36px] sm:-left-[40px] top-1 px-2 py-0.5 rounded-full border border-[var(--mm-gold,#C5A265)] bg-[var(--mm-paper,#FAF8F5)] text-[11px] font-serif font-semibold text-[var(--mm-gold-dark,#8C6B28)] shadow-xs"
                       style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                     >
                       {item.time}
                     </span>
                     <div className="flex flex-col pt-0.5">
                       <h4
-                        className="font-serif text-base text-[#2A2724] font-medium"
+                        className="font-serif text-base text-[var(--mm-ink,#2A2724)] font-medium"
                         style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                       >
                         {item.title || item.label}
                       </h4>
                       {item.desc && (
-                        <p className="text-xs sm:text-sm text-[#57524A] mt-0.5 leading-relaxed">
+                        <p className="text-xs sm:text-sm text-[var(--mm-muted,#57524A)] mt-0.5 leading-relaxed">
                           {item.desc}
                         </p>
                       )}
@@ -1558,17 +1558,17 @@ export const MarmarWeddingSite: React.FC<WebsiteTemplateProps> = ({
                 type="button"
                 onClick={() => toggleHideSection('gallery')}
                 aria-label={t.hideSectionHint}
-                className="absolute top-2 right-0 z-20 w-8 h-8 rounded-full bg-white/80 border border-[#C5A265]/40 text-[#787268] hover:text-[#2A2724] flex items-center justify-center shadow-xs"
+                className="absolute top-2 right-0 z-20 w-8 h-8 rounded-full bg-white/80 border border-[var(--mm-gold,#C5A265)]/40 text-[var(--mm-muted2,#787268)] hover:text-[var(--mm-ink,#2A2724)] flex items-center justify-center shadow-xs"
               >
                 <X className="w-4 h-4" />
               </button>
             )}
 
             <Reveal className="w-full flex flex-col items-center">
-              <span className="text-[11px] uppercase tracking-[0.25em] text-[#8C6B28] font-semibold">
+              <span className="text-[11px] uppercase tracking-[0.25em] text-[var(--mm-gold-dark,#8C6B28)] font-semibold">
                 {t.galleryTitle}
               </span>
-              <p className="text-xs text-[#57524A] mt-1">{t.gallerySubtitle}</p>
+              <p className="text-xs text-[var(--mm-muted,#57524A)] mt-1">{t.gallerySubtitle}</p>
               <MarmarDivider className="my-3" />
 
               {/* 2-Column Masonry */}
@@ -1580,7 +1580,7 @@ export const MarmarWeddingSite: React.FC<WebsiteTemplateProps> = ({
                       type="button"
                       onClick={() => setActiveModalPhoto(url)}
                       aria-label={`Open gallery photo ${idx * 2 + 1}`}
-                      className={`w-full overflow-hidden rounded-2xl border border-[#C5A265]/35 shadow-xs cursor-pointer group focus:outline-none focus:ring-2 focus:ring-[#C5A265] bg-[#FAF8F5] ${
+                      className={`w-full overflow-hidden rounded-2xl border border-[var(--mm-gold,#C5A265)]/35 shadow-xs cursor-pointer group focus:outline-none focus:ring-2 focus:ring-[var(--mm-gold,#C5A265)] bg-[var(--mm-paper,#FAF8F5)] ${
                         idx % 2 === 0 ? 'aspect-[3/4]' : 'aspect-square'
                       }`}
                     >
@@ -1602,7 +1602,7 @@ export const MarmarWeddingSite: React.FC<WebsiteTemplateProps> = ({
                       type="button"
                       onClick={() => setActiveModalPhoto(url)}
                       aria-label={`Open gallery photo ${idx * 2 + 2}`}
-                      className={`w-full overflow-hidden rounded-2xl border border-[#C5A265]/35 shadow-xs cursor-pointer group focus:outline-none focus:ring-2 focus:ring-[#C5A265] bg-[#FAF8F5] ${
+                      className={`w-full overflow-hidden rounded-2xl border border-[var(--mm-gold,#C5A265)]/35 shadow-xs cursor-pointer group focus:outline-none focus:ring-2 focus:ring-[var(--mm-gold,#C5A265)] bg-[var(--mm-paper,#FAF8F5)] ${
                         idx % 2 === 0 ? 'aspect-square' : 'aspect-[3/4]'
                       }`}
                     >
@@ -1629,13 +1629,13 @@ export const MarmarWeddingSite: React.FC<WebsiteTemplateProps> = ({
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setActiveModalPhoto(null)}
-              className="fixed inset-0 z-50 bg-[#181615]/95 flex items-center justify-center p-4 backdrop-blur-md"
+              className="fixed inset-0 z-50 bg-[var(--mm-dark,#181615)]/95 flex items-center justify-center p-4 backdrop-blur-md"
               role="dialog"
               aria-modal="true"
               aria-label={t.closeLightbox}
             >
               <div
-                className="relative max-w-lg w-full max-h-[85vh] rounded-2xl overflow-hidden border border-[#C5A265]/60 shadow-2xl bg-black"
+                className="relative max-w-lg w-full max-h-[85vh] rounded-2xl overflow-hidden border border-[var(--mm-gold,#C5A265)]/60 shadow-2xl bg-black"
                 onClick={(e) => e.stopPropagation()}
               >
                 <img
@@ -1647,7 +1647,7 @@ export const MarmarWeddingSite: React.FC<WebsiteTemplateProps> = ({
                   type="button"
                   onClick={() => setActiveModalPhoto(null)}
                   aria-label={t.closeLightbox}
-                  className="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/70 text-[#FAF7F2] hover:text-white flex items-center justify-center border border-white/20 transition-colors"
+                  className="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/70 text-[var(--mm-paper,#FAF7F2)] hover:text-white flex items-center justify-center border border-white/20 transition-colors"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -1666,19 +1666,19 @@ export const MarmarWeddingSite: React.FC<WebsiteTemplateProps> = ({
                 type="button"
                 onClick={() => toggleHideSection('video')}
                 aria-label={t.hideSectionHint}
-                className="absolute top-2 right-0 z-20 w-8 h-8 rounded-full bg-white/80 border border-[#C5A265]/40 text-[#787268] hover:text-[#2A2724] flex items-center justify-center shadow-xs"
+                className="absolute top-2 right-0 z-20 w-8 h-8 rounded-full bg-white/80 border border-[var(--mm-gold,#C5A265)]/40 text-[var(--mm-muted2,#787268)] hover:text-[var(--mm-ink,#2A2724)] flex items-center justify-center shadow-xs"
               >
                 <X className="w-4 h-4" />
               </button>
             )}
 
             <Reveal className="w-full flex flex-col items-center">
-              <span className="text-[11px] uppercase tracking-[0.25em] text-[#8C6B28] font-semibold">
+              <span className="text-[11px] uppercase tracking-[0.25em] text-[var(--mm-gold-dark,#8C6B28)] font-semibold">
                 {t.videoTitle}
               </span>
               <MarmarDivider className="my-3" />
 
-              <div className="w-full max-w-lg aspect-video rounded-2xl overflow-hidden border border-[#C5A265]/35 shadow-sm bg-black relative">
+              <div className="w-full max-w-lg aspect-video rounded-2xl overflow-hidden border border-[var(--mm-gold,#C5A265)]/35 shadow-sm bg-black relative">
                 <video
                   src={getMediaUrl(data.videoUrl)}
                   controls
@@ -1701,17 +1701,17 @@ export const MarmarWeddingSite: React.FC<WebsiteTemplateProps> = ({
                 type="button"
                 onClick={() => toggleHideSection('dressCode')}
                 aria-label={t.hideSectionHint}
-                className="absolute top-2 right-0 z-20 w-8 h-8 rounded-full bg-white/80 border border-[#C5A265]/40 text-[#787268] hover:text-[#2A2724] flex items-center justify-center shadow-xs"
+                className="absolute top-2 right-0 z-20 w-8 h-8 rounded-full bg-white/80 border border-[var(--mm-gold,#C5A265)]/40 text-[var(--mm-muted2,#787268)] hover:text-[var(--mm-ink,#2A2724)] flex items-center justify-center shadow-xs"
               >
                 <X className="w-4 h-4" />
               </button>
             )}
 
             <Reveal className="w-full flex flex-col items-center">
-              <span className="text-[11px] uppercase tracking-[0.25em] text-[#8C6B28] font-semibold">
+              <span className="text-[11px] uppercase tracking-[0.25em] text-[var(--mm-gold-dark,#8C6B28)] font-semibold">
                 {t.dressCodeTitle}
               </span>
-              <p className="text-xs text-[#57524A] max-w-xs mt-1 leading-relaxed">
+              <p className="text-xs text-[var(--mm-muted,#57524A)] max-w-xs mt-1 leading-relaxed">
                 {t.dressCodeSubtitle}
               </p>
               <MarmarDivider className="my-3" />
@@ -1720,10 +1720,10 @@ export const MarmarWeddingSite: React.FC<WebsiteTemplateProps> = ({
                 {dressColors.map((color, i) => (
                   <div key={i} className="flex flex-col items-center gap-1.5">
                     <div
-                      className="w-10 h-10 rounded-full border border-[#C5A265]/50 shadow-xs"
+                      className="w-10 h-10 rounded-full border border-[var(--mm-gold,#C5A265)]/50 shadow-xs"
                       style={{ backgroundColor: color.hex }}
                     />
-                    <span className="text-xs text-[#57524A] font-medium max-w-[80px] truncate">
+                    <span className="text-xs text-[var(--mm-muted,#57524A)] font-medium max-w-[80px] truncate">
                       {color.name}
                     </span>
                   </div>
@@ -1742,12 +1742,12 @@ export const MarmarWeddingSite: React.FC<WebsiteTemplateProps> = ({
               {customFields.map((field: CustomField) => (
                 <div
                   key={field.id}
-                  className="bg-white/80 border border-[#C5A265]/35 rounded-2xl p-4 flex flex-col items-center gap-1 shadow-xs"
+                  className="bg-white/80 border border-[var(--mm-gold,#C5A265)]/35 rounded-2xl p-4 flex flex-col items-center gap-1 shadow-xs"
                 >
-                  <span className="text-[11px] uppercase tracking-wider font-semibold text-[#8C6B28]">
+                  <span className="text-[11px] uppercase tracking-wider font-semibold text-[var(--mm-gold-dark,#8C6B28)]">
                     {field.label}
                   </span>
-                  <span className="text-xs sm:text-sm text-[#4A453E]">
+                  <span className="text-xs sm:text-sm text-[var(--mm-muted,#4A453E)]">
                     {data[field.id] || field.placeholder}
                   </span>
                 </div>
@@ -1766,19 +1766,19 @@ export const MarmarWeddingSite: React.FC<WebsiteTemplateProps> = ({
                 type="button"
                 onClick={() => toggleHideSection('rsvp')}
                 aria-label={t.hideSectionHint}
-                className="absolute top-2 right-0 z-20 w-8 h-8 rounded-full bg-white/80 border border-[#C5A265]/40 text-[#787268] hover:text-[#2A2724] flex items-center justify-center shadow-xs"
+                className="absolute top-2 right-0 z-20 w-8 h-8 rounded-full bg-white/80 border border-[var(--mm-gold,#C5A265)]/40 text-[var(--mm-muted2,#787268)] hover:text-[var(--mm-ink,#2A2724)] flex items-center justify-center shadow-xs"
               >
                 <X className="w-4 h-4" />
               </button>
             )}
 
             <Reveal className="w-full flex flex-col items-center">
-              <div className="w-full max-w-md bg-white/85 border border-[#C5A265]/35 rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col gap-5 text-left">
+              <div className="w-full max-w-md bg-white/85 border border-[var(--mm-gold,#C5A265)]/35 rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col gap-5 text-left">
                 <div className="text-center flex flex-col items-center">
-                  <span className="text-[11px] uppercase tracking-[0.25em] text-[#8C6B28] font-semibold">
+                  <span className="text-[11px] uppercase tracking-[0.25em] text-[var(--mm-gold-dark,#8C6B28)] font-semibold">
                     {t.rsvpTitle}
                   </span>
-                  <p className="text-xs text-[#57524A] mt-1">{t.rsvpSubtitle}</p>
+                  <p className="text-xs text-[var(--mm-muted,#57524A)] mt-1">{t.rsvpSubtitle}</p>
                 </div>
 
                 {rsvpState && rsvpState.isSuccess ? (
@@ -1804,7 +1804,7 @@ export const MarmarWeddingSite: React.FC<WebsiteTemplateProps> = ({
                     <div>
                       <label
                         htmlFor="marmar-rsvp-name"
-                        className="text-[11px] uppercase font-semibold text-[#57524A] block mb-1.5"
+                        className="text-[11px] uppercase font-semibold text-[var(--mm-muted,#57524A)] block mb-1.5"
                       >
                         {t.yourName}
                       </label>
@@ -1815,12 +1815,12 @@ export const MarmarWeddingSite: React.FC<WebsiteTemplateProps> = ({
                         value={rsvpState ? rsvpState.name : ''}
                         onChange={(e) => rsvpState && rsvpState.setName(e.target.value)}
                         placeholder={t.yourNamePlaceholder}
-                        className="w-full bg-[#FAF8F5] border border-[#C5A265]/40 rounded-xl px-3.5 py-2.5 text-xs text-[#2A2724] focus:outline-none focus:border-[#C5A265] focus:ring-1 focus:ring-[#C5A265]"
+                        className="w-full bg-[var(--mm-paper,#FAF8F5)] border border-[var(--mm-gold,#C5A265)]/40 rounded-xl px-3.5 py-2.5 text-xs text-[var(--mm-ink,#2A2724)] focus:outline-none focus:border-[var(--mm-gold,#C5A265)] focus:ring-1 focus:ring-[var(--mm-gold,#C5A265)]"
                       />
                     </div>
 
                     <div>
-                      <label className="text-[11px] uppercase font-semibold text-[#57524A] block mb-1.5">
+                      <label className="text-[11px] uppercase font-semibold text-[var(--mm-muted,#57524A)] block mb-1.5">
                         {t.willAttend}
                       </label>
                       <div className="grid grid-cols-2 gap-2.5">
@@ -1830,7 +1830,7 @@ export const MarmarWeddingSite: React.FC<WebsiteTemplateProps> = ({
                           className={`min-h-[44px] py-2.5 px-3 rounded-xl border text-xs font-semibold transition-all ${
                             rsvpState?.attending === true
                               ? 'bg-emerald-50 border-emerald-500 text-emerald-950 shadow-xs ring-1 ring-emerald-400'
-                              : 'bg-[#FAF8F5] border-[#C5A265]/40 text-[#57524A] hover:border-[#C5A265]'
+                              : 'bg-[var(--mm-paper,#FAF8F5)] border-[var(--mm-gold,#C5A265)]/40 text-[var(--mm-muted,#57524A)] hover:border-[var(--mm-gold,#C5A265)]'
                           }`}
                         >
                           {t.yes}
@@ -1841,7 +1841,7 @@ export const MarmarWeddingSite: React.FC<WebsiteTemplateProps> = ({
                           className={`min-h-[44px] py-2.5 px-3 rounded-xl border text-xs font-semibold transition-all ${
                             rsvpState?.attending === false
                               ? 'bg-rose-50 border-rose-400 text-rose-950 shadow-xs ring-1 ring-rose-400'
-                              : 'bg-[#FAF8F5] border-[#C5A265]/40 text-[#57524A] hover:border-[#C5A265]'
+                              : 'bg-[var(--mm-paper,#FAF8F5)] border-[var(--mm-gold,#C5A265)]/40 text-[var(--mm-muted,#57524A)] hover:border-[var(--mm-gold,#C5A265)]'
                           }`}
                         >
                           {t.no}
@@ -1852,7 +1852,7 @@ export const MarmarWeddingSite: React.FC<WebsiteTemplateProps> = ({
                     <div>
                       <label
                         htmlFor="marmar-rsvp-wishes"
-                        className="text-[11px] uppercase font-semibold text-[#57524A] block mb-1.5"
+                        className="text-[11px] uppercase font-semibold text-[var(--mm-muted,#57524A)] block mb-1.5"
                       >
                         {t.wishesPlaceholder}
                       </label>
@@ -1862,7 +1862,7 @@ export const MarmarWeddingSite: React.FC<WebsiteTemplateProps> = ({
                         value={rsvpState ? rsvpState.wishes : ''}
                         onChange={(e) => rsvpState && rsvpState.setWishes(e.target.value)}
                         placeholder={t.wishesPlaceholder}
-                        className="w-full bg-[#FAF8F5] border border-[#C5A265]/40 rounded-xl px-3.5 py-2.5 text-xs text-[#2A2724] focus:outline-none focus:border-[#C5A265] focus:ring-1 focus:ring-[#C5A265]"
+                        className="w-full bg-[var(--mm-paper,#FAF8F5)] border border-[var(--mm-gold,#C5A265)]/40 rounded-xl px-3.5 py-2.5 text-xs text-[var(--mm-ink,#2A2724)] focus:outline-none focus:border-[var(--mm-gold,#C5A265)] focus:ring-1 focus:ring-[var(--mm-gold,#C5A265)]"
                       />
                     </div>
 
@@ -1871,11 +1871,11 @@ export const MarmarWeddingSite: React.FC<WebsiteTemplateProps> = ({
                     <button
                       type="submit"
                       disabled={!rsvpState || rsvpState.isSubmitting || rsvpState.attending === null}
-                      className="min-h-[44px] w-full py-3 bg-[#2A2724] hover:bg-[#3D3833] text-[#FAF8F5] font-semibold rounded-xl text-xs flex items-center justify-center gap-2 shadow-xs transition-colors border border-[#C5A265]/40 disabled:opacity-50 cursor-pointer"
+                      className="min-h-[44px] w-full py-3 bg-[var(--mm-ink,#2A2724)] hover:bg-[#3D3833] text-[var(--mm-paper,#FAF8F5)] font-semibold rounded-xl text-xs flex items-center justify-center gap-2 shadow-xs transition-colors border border-[var(--mm-gold,#C5A265)]/40 disabled:opacity-50 cursor-pointer"
                     >
                       {rsvpState?.isSubmitting ? (
                         <>
-                          <Loader2 className="w-4 h-4 animate-spin text-[#C5A265]" />
+                          <Loader2 className="w-4 h-4 animate-spin text-[var(--mm-gold,#C5A265)]" />
                           <span>{t.sending}</span>
                         </>
                       ) : (
@@ -1899,32 +1899,32 @@ export const MarmarWeddingSite: React.FC<WebsiteTemplateProps> = ({
                 type="button"
                 onClick={() => toggleHideSection('giftCard')}
                 aria-label={t.hideSectionHint}
-                className="absolute top-2 right-0 z-20 w-8 h-8 rounded-full bg-white/80 border border-[#C5A265]/40 text-[#787268] hover:text-[#2A2724] flex items-center justify-center shadow-xs"
+                className="absolute top-2 right-0 z-20 w-8 h-8 rounded-full bg-white/80 border border-[var(--mm-gold,#C5A265)]/40 text-[var(--mm-muted2,#787268)] hover:text-[var(--mm-ink,#2A2724)] flex items-center justify-center shadow-xs"
               >
                 <X className="w-4 h-4" />
               </button>
             )}
 
             <Reveal className="w-full flex flex-col items-center">
-              <div className="w-full max-w-md bg-white/85 border border-[#C5A265]/35 rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col items-center gap-3">
-                <span className="text-[11px] uppercase tracking-[0.25em] text-[#8C6B28] font-semibold">
+              <div className="w-full max-w-md bg-white/85 border border-[var(--mm-gold,#C5A265)]/35 rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col items-center gap-3">
+                <span className="text-[11px] uppercase tracking-[0.25em] text-[var(--mm-gold-dark,#8C6B28)] font-semibold">
                   {t.giftTitle}
                 </span>
-                <p className="text-xs text-[#57524A] max-w-xs leading-relaxed">{t.giftSubtitle}</p>
+                <p className="text-xs text-[var(--mm-muted,#57524A)] max-w-xs leading-relaxed">{t.giftSubtitle}</p>
 
-                <div className="w-full bg-[#FAF8F5] border border-[#C5A265]/40 rounded-xl p-4 flex flex-col items-center gap-2 mt-2">
+                <div className="w-full bg-[var(--mm-paper,#FAF8F5)] border border-[var(--mm-gold,#C5A265)]/40 rounded-xl p-4 flex flex-col items-center gap-2 mt-2">
                   {!hasGiftCard && isPreview && (
-                    <span className="text-[11px] uppercase tracking-wider text-[#8C6B28] font-semibold">
+                    <span className="text-[11px] uppercase tracking-wider text-[var(--mm-gold-dark,#8C6B28)] font-semibold">
                       {t.giftCardExampleLabel}
                     </span>
                   )}
 
-                  <span className="text-base sm:text-lg font-mono font-bold tracking-wider text-[#2A2724]">
+                  <span className="text-base sm:text-lg font-mono font-bold tracking-wider text-[var(--mm-ink,#2A2724)]">
                     {displayCardNumber}
                   </span>
 
                   {data.giftCardOwner && (
-                    <span className="text-xs text-[#57524A]">
+                    <span className="text-xs text-[var(--mm-muted,#57524A)]">
                       {t.cardOwner}: {data.giftCardOwner}
                     </span>
                   )}
@@ -1934,12 +1934,12 @@ export const MarmarWeddingSite: React.FC<WebsiteTemplateProps> = ({
                       type="button"
                       onClick={() => copyCard(data.giftCardNumber || '')}
                       aria-label={cardCopied ? t.copiedText : t.copyCard}
-                      className="min-h-[44px] mt-1 py-2 px-4 bg-white border border-[#C5A265]/40 rounded-lg text-xs font-semibold text-[#2A2724] flex items-center gap-2 hover:bg-[#FAF8F5] transition-all shadow-xs"
+                      className="min-h-[44px] mt-1 py-2 px-4 bg-white border border-[var(--mm-gold,#C5A265)]/40 rounded-lg text-xs font-semibold text-[var(--mm-ink,#2A2724)] flex items-center gap-2 hover:bg-[var(--mm-paper,#FAF8F5)] transition-all shadow-xs"
                     >
                       {cardCopied ? (
                         <Check className="w-3.5 h-3.5 text-emerald-600" />
                       ) : (
-                        <Copy className="w-3.5 h-3.5 text-[#8C6B28]" />
+                        <Copy className="w-3.5 h-3.5 text-[var(--mm-gold-dark,#8C6B28)]" />
                       )}
                       <span>{cardCopied ? t.copiedText : t.copyCard}</span>
                     </button>
@@ -1960,13 +1960,13 @@ export const MarmarWeddingSite: React.FC<WebsiteTemplateProps> = ({
                 type="button"
                 onClick={() => toggleHideSection('phone')}
                 aria-label={t.hideSectionHint}
-                className="absolute top-2 right-0 z-20 w-8 h-8 rounded-full bg-white/80 border border-[#C5A265]/40 text-[#787268] hover:text-[#2A2724] flex items-center justify-center shadow-xs"
+                className="absolute top-2 right-0 z-20 w-8 h-8 rounded-full bg-white/80 border border-[var(--mm-gold,#C5A265)]/40 text-[var(--mm-muted2,#787268)] hover:text-[var(--mm-ink,#2A2724)] flex items-center justify-center shadow-xs"
               >
                 <X className="w-4 h-4" />
               </button>
             )}
 
-            <Reveal className="w-full max-w-md bg-white/80 border border-[#C5A265]/35 rounded-2xl p-6 shadow-sm flex flex-col items-center gap-3">
+            <Reveal className="w-full max-w-md bg-white/80 border border-[var(--mm-gold,#C5A265)]/35 rounded-2xl p-6 shadow-sm flex flex-col items-center gap-3">
               {/* Modest Heart button with counter (no confetti) */}
               <button
                 type="button"
@@ -1975,29 +1975,29 @@ export const MarmarWeddingSite: React.FC<WebsiteTemplateProps> = ({
                 className={`min-h-[44px] flex items-center gap-2.5 px-6 py-2.5 rounded-full border shadow-xs transition-all ${
                   hasLiked
                     ? 'bg-rose-50 border-rose-300 text-rose-600'
-                    : 'bg-white border-[#C5A265]/40 text-[#57524A] hover:border-[#C5A265] hover:text-rose-500'
+                    : 'bg-white border-[var(--mm-gold,#C5A265)]/40 text-[var(--mm-muted,#57524A)] hover:border-[var(--mm-gold,#C5A265)] hover:text-rose-500'
                 }`}
               >
                 <Heart
                   className={`w-4 h-4 transition-colors ${
-                    hasLiked ? 'fill-rose-500 text-rose-500' : 'text-[#8C6B28]'
+                    hasLiked ? 'fill-rose-500 text-rose-500' : 'text-[var(--mm-gold-dark,#8C6B28)]'
                   }`}
                 />
-                <span className="font-serif text-sm font-semibold text-[#2A2724]">
+                <span className="font-serif text-sm font-semibold text-[var(--mm-ink,#2A2724)]">
                   {guestLikes}
                 </span>
               </button>
 
-              <span className="text-xs text-[#787268] italic">{t.likesCount}</span>
+              <span className="text-xs text-[var(--mm-muted2,#787268)] italic">{t.likesCount}</span>
 
               {/* Clickable Phone Number */}
               {phoneNumber && (
-                <div className="w-full pt-4 border-t border-[#C5A265]/25 flex items-center justify-center gap-2 text-xs text-[#57524A] mt-1">
-                  <Phone className="w-3.5 h-3.5 text-[#8C6B28]" />
+                <div className="w-full pt-4 border-t border-[var(--mm-gold,#C5A265)]/25 flex items-center justify-center gap-2 text-xs text-[var(--mm-muted,#57524A)] mt-1">
+                  <Phone className="w-3.5 h-3.5 text-[var(--mm-gold-dark,#8C6B28)]" />
                   <span>{t.phoneLabel}:</span>
                   <a
                     href={`tel:${phoneNumber.replace(/\s+/g, '')}`}
-                    className="font-semibold text-[#2A2724] hover:text-[#8C6B28] underline underline-offset-4"
+                    className="font-semibold text-[var(--mm-ink,#2A2724)] hover:text-[var(--mm-gold-dark,#8C6B28)] underline underline-offset-4"
                   >
                     {phoneNumber}
                   </a>
@@ -2012,16 +2012,68 @@ export const MarmarWeddingSite: React.FC<WebsiteTemplateProps> = ({
         ======================================================== */}
         <footer className="w-full pt-6 pb-12 flex flex-col items-center gap-1 select-none text-center">
           <p
-            className="text-base sm:text-lg font-serif text-[#2A2724]"
+            className="text-base sm:text-lg font-serif text-[var(--mm-ink,#2A2724)]"
             style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
           >
             {brideName ? `${groomName} & ${brideName}` : groomName}
           </p>
-          <p className="text-[11px] uppercase tracking-[0.25em] text-[#787268]">
+          <p className="text-[11px] uppercase tracking-[0.25em] text-[var(--mm-muted2,#787268)]">
             {formattedDateObj.year}
           </p>
         </footer>
       </main>
+    </div>
+  );
+};
+
+const MM_PALETTES: Record<string, Record<string, string>> = {
+  "marmar-sage": {
+    "--mm-gold": "#8FA37E",
+    "--mm-gold-dark": "#4F6341",
+    "--mm-ink": "#232A22",
+    "--mm-paper": "#F6F9F3",
+    "--mm-muted": "#4F5A4A",
+    "--mm-muted2": "#6C7767",
+    "--mm-soft": "#E8EEDF",
+    "--mm-seal1": "#4C6B48",
+    "--mm-seal2": "#37512F",
+    "--mm-seal3": "#243820",
+    "--mm-dark": "#131712"
+  },
+  "marmar-blush": {
+    "--mm-gold": "#D08E96",
+    "--mm-gold-dark": "#8E4A55",
+    "--mm-ink": "#3A2428",
+    "--mm-paper": "#FDF7F6",
+    "--mm-muted": "#6A545A",
+    "--mm-muted2": "#85707A",
+    "--mm-soft": "#F5E5E5",
+    "--mm-seal1": "#A94F5E",
+    "--mm-seal2": "#7E3340",
+    "--mm-seal3": "#5A222D",
+    "--mm-dark": "#1A1214"
+  },
+  "marmar-navy": {
+    "--mm-gold": "#8FA4C8",
+    "--mm-gold-dark": "#3E5586",
+    "--mm-ink": "#16213A",
+    "--mm-paper": "#F6F8FC",
+    "--mm-muted": "#4D5870",
+    "--mm-muted2": "#6B7690",
+    "--mm-soft": "#E4E9F3",
+    "--mm-seal1": "#2C4375",
+    "--mm-seal2": "#1F3160",
+    "--mm-seal3": "#14213F",
+    "--mm-dark": "#0C1220"
+  }
+};
+
+export const MarmarWeddingSite: React.FC<WebsiteTemplateProps> = (props) => {
+  const tp = props.data?.themePalette;
+  const vars = typeof tp === 'string' ? MM_PALETTES[tp] : undefined;
+  return (
+    <div className="contents" style={vars as React.CSSProperties | undefined}>
+      <MarmarWeddingSiteInner {...props} />
     </div>
   );
 };

@@ -313,9 +313,9 @@ const GoldParticleSystem = ({ calmMotion }: { calmMotion: boolean }) => {
             width: `${3 + (i % 3) * 2}px`,
             height: `${3 + (i % 3) * 2}px`,
             background: i % 2 === 0
-              ? 'radial-gradient(circle, rgba(212,175,55,0.85) 0%, rgba(212,175,55,0) 70%)'
+              ? 'radial-gradient(circle, rgba(var(--ml-gold-rgb,212,175,55),0.85) 0%, rgba(var(--ml-gold-rgb,212,175,55),0) 70%)'
               : 'radial-gradient(circle, rgba(255,223,128,0.75) 0%, rgba(245,158,11,0) 70%)',
-            boxShadow: '0 0 8px rgba(212, 175, 55, 0.4)',
+            boxShadow: '0 0 8px rgba(var(--ml-gold-rgb,212,175,55), 0.4)',
           }}
           animate={{
             y: [0, -45, 0],
@@ -392,7 +392,7 @@ const SwipeToOpenButton: React.FC<SwipeToOpenButtonProps> = ({ onOpen, label }) 
         }
       }}
       onClick={triggerSuccess}
-      className="w-full h-14 sm:h-16 rounded-full bg-slate-900/90 border border-amber-400/50 backdrop-blur-md p-1.5 flex items-center relative overflow-hidden select-none shadow-[0_0_30px_rgba(212,175,55,0.35)] cursor-pointer group focus:outline-none focus:ring-2 focus:ring-amber-400"
+      className="w-full h-14 sm:h-16 rounded-full bg-slate-900/90 border border-amber-400/50 backdrop-blur-md p-1.5 flex items-center relative overflow-hidden select-none shadow-[0_0_30px_rgba(var(--ml-gold-rgb,212,175,55),0.35)] cursor-pointer group focus:outline-none focus:ring-2 focus:ring-amber-400"
     >
       {/* Shimmer Light Passing Through */}
       <motion.div
@@ -444,7 +444,7 @@ const SwipeToOpenButton: React.FC<SwipeToOpenButtonProps> = ({ onOpen, label }) 
 // ==========================================
 // MAIN TEMPLATE COMPONENT
 // ==========================================
-export const MalikaUlugbekWeddingSite: React.FC<WebsiteTemplateProps> = ({
+const MalikaUlugbekWeddingSiteInner: React.FC<WebsiteTemplateProps> = ({
   data,
   lang = 'uz',
   isOpened = false,
@@ -635,7 +635,7 @@ export const MalikaUlugbekWeddingSite: React.FC<WebsiteTemplateProps> = ({
   const showCover = isSectionVisible('hero') && !isOpenedState;
 
   return (
-    <div className="w-full min-h-screen bg-[#FAF7F2] text-[#2C2420] font-serif antialiased relative selection:bg-amber-200 selection:text-amber-900 overflow-x-hidden">
+    <div className="w-full min-h-screen bg-[var(--ml-paper,#FAF7F2)] text-[var(--ml-ink,#2C2420)] font-serif antialiased relative selection:bg-amber-200 selection:text-amber-900 overflow-x-hidden">
       
       {/* ======================================================== */}
       {/* LUXURY SILK SHIMMER BACKGROUND (Slow 25s diagonal shift) */}
@@ -645,7 +645,7 @@ export const MalikaUlugbekWeddingSite: React.FC<WebsiteTemplateProps> = ({
         className="fixed inset-0 pointer-events-none z-0"
         style={{
           background:
-            'radial-gradient(ellipse at 50% 0%, rgba(212, 175, 55, 0.08) 0%, transparent 60%), linear-gradient(135deg, #FAF7F2 0%, #F5EDE0 28%, #FAF7F2 50%, #F1E5D3 75%, #FAF7F2 100%)',
+            'radial-gradient(ellipse at 50% 0%, rgba(var(--ml-gold-rgb,212,175,55), 0.08) 0%, transparent 60%), linear-gradient(135deg, var(--ml-paper,#FAF7F2) 0%, var(--ml-paper2,#F5EDE0) 28%, var(--ml-paper,#FAF7F2) 50%, var(--ml-paper3,#F1E5D3) 75%, var(--ml-paper,#FAF7F2) 100%)',
           backgroundSize: '250% 250%',
         }}
         animate={
@@ -723,7 +723,7 @@ export const MalikaUlugbekWeddingSite: React.FC<WebsiteTemplateProps> = ({
               opacity: 0,
               transition: { duration: 0.85, ease: [0.33, 1, 0.68, 1] } 
             }}
-            className="fixed inset-0 z-40 bg-[#0A0E17] flex flex-col items-center justify-between p-6 sm:p-10 text-center select-none overflow-hidden"
+            className="fixed inset-0 z-40 bg-[var(--ml-dark,#0A0E17)] flex flex-col items-center justify-between p-6 sm:p-10 text-center select-none overflow-hidden"
           >
             {/* Particles on cover only (<= 10 elements) */}
             <GoldParticleSystem calmMotion={calmMotion} />
@@ -806,7 +806,7 @@ export const MalikaUlugbekWeddingSite: React.FC<WebsiteTemplateProps> = ({
                 <button
                   type="button"
                   onClick={handleOpen}
-                  className="w-full h-14 rounded-full bg-gradient-to-r from-amber-500 via-yellow-300 to-amber-500 text-slate-950 border border-amber-200/80 shadow-[0_0_24px_rgba(212,175,55,0.35)] flex items-center justify-center gap-2 px-5 font-sans font-extrabold text-xs uppercase tracking-[0.12em] whitespace-nowrap cursor-pointer hover:brightness-110 active:scale-[0.98] transition-all"
+                  className="w-full h-14 rounded-full bg-gradient-to-r from-amber-500 via-yellow-300 to-amber-500 text-slate-950 border border-amber-200/80 shadow-[0_0_24px_rgba(var(--ml-gold-rgb,212,175,55),0.35)] flex items-center justify-center gap-2 px-5 font-sans font-extrabold text-xs uppercase tracking-[0.12em] whitespace-nowrap cursor-pointer hover:brightness-110 active:scale-[0.98] transition-all"
                 >
                   <Sparkles className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>{t.openInvitationButton}</span>
@@ -855,11 +855,11 @@ export const MalikaUlugbekWeddingSite: React.FC<WebsiteTemplateProps> = ({
                     {t.invitationTitle}
                   </span>
                   
-                  <h1 className="text-4xl sm:text-5xl font-serif text-[#2C2420] tracking-wide pt-1">
+                  <h1 className="text-4xl sm:text-5xl font-serif text-[var(--ml-ink,#2C2420)] tracking-wide pt-1">
                     {brideName}
                   </h1>
                   <div className="text-amber-600/80 text-xl font-light italic font-serif">&</div>
-                  <h1 className="text-4xl sm:text-5xl font-serif text-[#2C2420] tracking-wide">
+                  <h1 className="text-4xl sm:text-5xl font-serif text-[var(--ml-ink,#2C2420)] tracking-wide">
                     {groomName}
                   </h1>
 
@@ -895,7 +895,7 @@ export const MalikaUlugbekWeddingSite: React.FC<WebsiteTemplateProps> = ({
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.8 }}
-                  className="p-6 rounded-3xl bg-white/85 backdrop-blur-md border border-amber-200/80 shadow-[0_8px_25px_rgba(212,175,55,0.08)] text-center space-y-3.5 relative overflow-hidden"
+                  className="p-6 rounded-3xl bg-white/85 backdrop-blur-md border border-amber-200/80 shadow-[0_8px_25px_rgba(var(--ml-gold-rgb,212,175,55),0.08)] text-center space-y-3.5 relative overflow-hidden"
                 >
                   <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-amber-200 via-amber-400 to-amber-200"></div>
 
@@ -1356,7 +1356,7 @@ export const MalikaUlugbekWeddingSite: React.FC<WebsiteTemplateProps> = ({
           {/* ------------------------------------------------------ */}
           {isSectionVisible('rsvp') && (
             <section className="pt-4 pb-4">
-              <div className="p-7 rounded-3xl bg-[#0B0F17] border border-amber-500/30 text-center text-amber-100 shadow-2xl space-y-5 relative overflow-hidden">
+              <div className="p-7 rounded-3xl bg-[var(--ml-dark,#0B0F17)] border border-amber-500/30 text-center text-amber-100 shadow-2xl space-y-5 relative overflow-hidden">
                 <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-amber-400 via-amber-200 to-amber-500"></div>
 
                 <h2 className="text-3xl sm:text-4xl font-serif text-amber-300">
@@ -1595,6 +1595,91 @@ export const MalikaUlugbekWeddingSite: React.FC<WebsiteTemplateProps> = ({
           </motion.div>
         )}
       </AnimatePresence>
+    </div>
+  );
+};
+
+const ML_PALETTES: Record<string, Record<string, string>> = {
+  "malika-sage": {
+    "--color-amber-50": "#F4F7F0",
+    "--color-amber-100": "#E6EDDD",
+    "--color-amber-200": "#CFDBC0",
+    "--color-amber-300": "#B2C59B",
+    "--color-amber-400": "#94AD79",
+    "--color-amber-500": "#789462",
+    "--color-amber-600": "#5F7A4D",
+    "--color-amber-700": "#4B613D",
+    "--color-amber-800": "#3D4F33",
+    "--color-amber-900": "#323F2B",
+    "--color-amber-950": "#1B2316",
+    "--color-yellow-300": "#B2C59B",
+    "--color-yellow-400": "#94AD79",
+    "--color-yellow-500": "#789462",
+    "--color-slate-900": "#1A2418",
+    "--color-slate-950": "#0B120D",
+    "--ml-paper": "#F6F8F2",
+    "--ml-paper2": "#ECF0E4",
+    "--ml-paper3": "#E3E9D8",
+    "--ml-ink": "#232A20",
+    "--ml-dark": "#0B120D",
+    "--ml-gold-rgb": "148,173,121"
+  },
+  "malika-dusty-blue": {
+    "--color-amber-50": "#F2F6FA",
+    "--color-amber-100": "#E1EAF3",
+    "--color-amber-200": "#C8D8E8",
+    "--color-amber-300": "#A8C0D8",
+    "--color-amber-400": "#8AA8C6",
+    "--color-amber-500": "#6C8DB0",
+    "--color-amber-600": "#547495",
+    "--color-amber-700": "#435C78",
+    "--color-amber-800": "#364A60",
+    "--color-amber-900": "#2D3C4F",
+    "--color-amber-950": "#17212E",
+    "--color-yellow-300": "#A8C0D8",
+    "--color-yellow-400": "#8AA8C6",
+    "--color-yellow-500": "#6C8DB0",
+    "--color-slate-900": "#17212E",
+    "--color-slate-950": "#0A1119",
+    "--ml-paper": "#F5F8FB",
+    "--ml-paper2": "#EAF0F6",
+    "--ml-paper3": "#DFE8F1",
+    "--ml-ink": "#1E2733",
+    "--ml-dark": "#0A1119",
+    "--ml-gold-rgb": "138,168,198"
+  },
+  "malika-burgundy": {
+    "--color-amber-50": "#FBF3F4",
+    "--color-amber-100": "#F5E1E4",
+    "--color-amber-200": "#EBC2C9",
+    "--color-amber-300": "#DD9AA6",
+    "--color-amber-400": "#C9707F",
+    "--color-amber-500": "#AE4A5C",
+    "--color-amber-600": "#8F3347",
+    "--color-amber-700": "#732839",
+    "--color-amber-800": "#5C2230",
+    "--color-amber-900": "#4A1B27",
+    "--color-amber-950": "#28090F",
+    "--color-yellow-300": "#E8A9B3",
+    "--color-yellow-400": "#D98896",
+    "--color-yellow-500": "#B95B6E",
+    "--color-slate-900": "#2A0E14",
+    "--color-slate-950": "#14070B",
+    "--ml-paper": "#FBF6F5",
+    "--ml-paper2": "#F6EAEA",
+    "--ml-paper3": "#EFDDDD",
+    "--ml-ink": "#2E1A1E",
+    "--ml-dark": "#14070B",
+    "--ml-gold-rgb": "201,112,127"
+  }
+};
+
+export const MalikaUlugbekWeddingSite: React.FC<WebsiteTemplateProps> = (props) => {
+  const tp = props.data?.themePalette;
+  const vars = typeof tp === 'string' ? ML_PALETTES[tp] : undefined;
+  return (
+    <div className="contents" style={vars as React.CSSProperties | undefined}>
+      <MalikaUlugbekWeddingSiteInner {...props} />
     </div>
   );
 };

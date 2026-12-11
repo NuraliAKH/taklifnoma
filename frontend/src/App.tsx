@@ -44,7 +44,7 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { WebsiteTemplateDispatcher } from './templates/sites';
-import { DRESS_PALETTES, OLIVE_THEME_PALETTES, SWAN_THEME_PALETTES, VELVET_THEME_PALETTES } from './templates/sites/palettes';
+import { DRESS_PALETTES, getDefaultThemePalette, getThemePalettes } from './templates/sites/palettes';
 // three.js is heavy: load the ambient background in its own chunk, after the page content
 const HeroThreeCanvas = lazy(() => import('./components/HeroThreeCanvas').then((m) => ({ default: m.HeroThreeCanvas })));
 const LandingPage = lazy(() => import('./pages/landing/LandingPage').then((m) => ({ default: m.LandingPage })));
@@ -535,20 +535,6 @@ export const getMediaUrl = (url: string) => {
   return `${serverHost}${cleanPath}`;
 };
 
-const isSwanLakeTemplate = (templateId: number | string | undefined) => {
-  const numericId = Number(templateId);
-  if (numericId === 33) return true;
-  const idStr = String(templateId || '');
-  return idStr.includes('swan');
-};
-
-const isVelvetTemplate = (templateId: number | string | undefined) => {
-  const numericId = Number(templateId);
-  if (numericId === 34) return true;
-  const idStr = String(templateId || '');
-  return idStr.includes('velvet');
-};
-
 const isOliveEditorialTemplate = (templateId: number | string | undefined) => {
   const numericId = Number(templateId);
   if ((numericId >= 25 && numericId <= 31) || numericId === 33 || numericId === 34) return true;
@@ -691,19 +677,6 @@ const EDITOR_THEME_PALETTE_LABELS: Record<Language, { title: string; hint: strin
   ru: { title: 'Цвет оформления', hint: 'Нажмите на кружок, чтобы выбрать цветовую тему сайта' },
   uz: { title: 'Bezash rangi', hint: 'Sayt rang mavzusini tanlash uchun doirachani bosing' },
   en: { title: 'Theme color', hint: 'Click a swatch to choose the invitation theme color' },
-};
-
-const getDefaultOlivePalette = (templateId: number | string | undefined) => {
-  const numericId = Number(templateId);
-  if (numericId === 33 || String(templateId || '').includes('swan')) return 'swan-lake';
-  if (numericId === 34 || String(templateId || '').includes('velvet')) return 'velvet-burgundy';
-  if (numericId === 26 || templateId === 'olive-emerald') return 'olive-emerald';
-  if (numericId === 27 || templateId === 'olive-champagne') return 'olive-champagne';
-  if (numericId === 28 || templateId === 'olive-dusty-rose') return 'olive-dusty-rose';
-  if (numericId === 29 || templateId === 'olive-dusty-blue') return 'olive-dusty-blue';
-  if (numericId === 30 || templateId === 'olive-navy') return 'olive-navy';
-  if (numericId === 31 || templateId === 'olive-burgundy') return 'olive-burgundy';
-  return 'default';
 };
 
 const getEditorFieldsForTemplate = (template: any, lang: Language = 'ru'): any[] => {
@@ -1934,10 +1907,10 @@ function EditorPage({ onTemplateLoad }: { onTemplateLoad?: (tpl: Template | null
             </div>
 
             <div className="flex flex-col gap-5">
-              {isOliveEditorialTemplate(template.id) && (() => {
+              {getThemePalettes(template.id) && (() => {
                 const themeLabels = EDITOR_THEME_PALETTE_LABELS[lang] || EDITOR_THEME_PALETTE_LABELS.ru;
-                const themePalettes = isSwanLakeTemplate(template.id) ? SWAN_THEME_PALETTES : isVelvetTemplate(template.id) ? VELVET_THEME_PALETTES : OLIVE_THEME_PALETTES;
-                const defaultPaletteId = getDefaultOlivePalette(template.id);
+                const themePalettes = getThemePalettes(template.id) || [];
+                const defaultPaletteId = getDefaultThemePalette(template.id) || 'default';
                 const selectedPaletteId = typeof formData.themePalette === 'string' && themePalettes.some(p => p.id === formData.themePalette)
                   ? formData.themePalette
                   : defaultPaletteId;
@@ -2016,7 +1989,7 @@ function EditorPage({ onTemplateLoad }: { onTemplateLoad?: (tpl: Template | null
                 if (isColorPaletteField) {
                   const variantKey = (typeof formData.themePalette === 'string' && DRESS_PALETTES[formData.themePalette])
                     ? formData.themePalette
-                    : getDefaultOlivePalette(template.id);
+                    : (getDefaultThemePalette(template.id) || 'default');
 
                   const defaultPalette = DRESS_PALETTES[variantKey] || DRESS_PALETTES.default;
                   const currentColors: string[] = Array.isArray(formData.dressColors)

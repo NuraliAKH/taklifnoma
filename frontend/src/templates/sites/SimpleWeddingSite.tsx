@@ -855,6 +855,38 @@ export const SimpleWeddingSite: React.FC<WebsiteTemplateProps> = ({
         ornamentClass: 'w-56 h-6 text-[#C9A55A]',
       };
 
+  const ZAR_PALETTES: Record<string, Partial<typeof themeStyles>> = {
+    'zar-emerald': {
+      bgColor: '#05140F',
+      bgGradient:
+        'radial-gradient(ellipse 80% 50% at 50% -10%, rgba(18, 110, 80, 0.30), transparent 70%), radial-gradient(ellipse 70% 50% at 50% 110%, rgba(6, 36, 28, 0.5), transparent 80%), repeating-linear-gradient(135deg, rgba(226, 190, 110, 0.018) 0px, rgba(226, 190, 110, 0.018) 2px, transparent 2px, transparent 14px)',
+      gold: '#E2BE6E', goldLight: '#F2DBA0', goldDark: '#9A7A34',
+      goldBorder: 'rgba(226, 190, 110, 0.30)', panelBg: 'rgba(8, 30, 24, 0.65)',
+      textMain: '#F2F7F3', textMuted: '#A5B8AE',
+      ornamentClass: 'w-56 h-6 text-[#E2BE6E]',
+    },
+    'zar-navy': {
+      bgColor: '#060B18',
+      bgGradient:
+        'radial-gradient(ellipse 80% 50% at 50% -10%, rgba(40, 70, 140, 0.34), transparent 70%), radial-gradient(ellipse 70% 50% at 50% 110%, rgba(12, 20, 46, 0.5), transparent 80%), repeating-linear-gradient(135deg, rgba(190, 205, 232, 0.02) 0px, rgba(190, 205, 232, 0.02) 2px, transparent 2px, transparent 14px)',
+      gold: '#B9C8E6', goldLight: '#DCE5F5', goldDark: '#6F83AB',
+      goldBorder: 'rgba(185, 200, 230, 0.30)', panelBg: 'rgba(10, 17, 40, 0.65)',
+      textMain: '#F4F7FC', textMuted: '#9AA8C2',
+      ornamentClass: 'w-56 h-6 text-[#B9C8E6]',
+    },
+    'zar-burgundy': {
+      bgColor: '#160609',
+      bgGradient:
+        'radial-gradient(ellipse 80% 50% at 50% -10%, rgba(140, 30, 55, 0.38), transparent 70%), radial-gradient(ellipse 70% 50% at 50% 110%, rgba(50, 10, 20, 0.5), transparent 80%), repeating-linear-gradient(135deg, rgba(228, 170, 150, 0.02) 0px, rgba(228, 170, 150, 0.02) 2px, transparent 2px, transparent 14px)',
+      gold: '#E0A890', goldLight: '#F3CDBC', goldDark: '#9A6552',
+      goldBorder: 'rgba(224, 168, 144, 0.30)', panelBg: 'rgba(36, 10, 16, 0.65)',
+      textMain: '#FBF3F0', textMuted: '#BFA5A0',
+      ornamentClass: 'w-56 h-6 text-[#E0A890]',
+    },
+  };
+  const zarPalette = !isBirthday && typeof data.themePalette === 'string' ? ZAR_PALETTES[data.themePalette] : undefined;
+  if (zarPalette) Object.assign(themeStyles, zarPalette);
+
   // Floating controls rendered in both closed and opened states
   const renderFloatingControls = () => (
     <header className="fixed top-3 left-3 right-3 z-50 flex items-center justify-between pointer-events-none max-w-md mx-auto">
@@ -1120,6 +1152,7 @@ export const SimpleWeddingSite: React.FC<WebsiteTemplateProps> = ({
     <div
       className={containerClasses}
       style={{
+        ['--zar-gold' as string]: themeStyles.gold,
         backgroundColor: themeStyles.bgColor,
         backgroundImage: themeStyles.bgGradient,
         color: themeStyles.textMain,
@@ -1497,7 +1530,7 @@ export const SimpleWeddingSite: React.FC<WebsiteTemplateProps> = ({
             </span>
 
             {/* Timeline container */}
-            <div className="w-full max-w-sm flex flex-col gap-6 text-left relative pl-8 before:absolute before:left-3 before:top-2 before:bottom-2 before:w-[1.5px] before:bg-gradient-to-b before:from-[#C9A55A] before:to-transparent">
+            <div className="w-full max-w-sm flex flex-col gap-6 text-left relative pl-8 before:absolute before:left-3 before:top-2 before:bottom-2 before:w-[1.5px] before:bg-gradient-to-b before:from-[var(--zar-gold)] before:to-transparent">
               {resolvedSchedule.map((item: any, i: number) => {
                 const itemTime = item.time || '';
                 const itemTitle = item.title || item.label || '';

@@ -802,7 +802,7 @@ export const HilalWeddingSite: React.FC<WebsiteTemplateProps> = ({
   const calmMotion = useCalmMotion(isPreview);
 
   // Active color palette
-  const palette = HILAL_PALETTES[visualVariant] || HILAL_PALETTES.default;
+  const palette = HILAL_PALETTES[String(data.themePalette)] || HILAL_PALETTES[visualVariant] || HILAL_PALETTES.default;
 
   // Language management
   const [currentLang, setCurrentLang] = useState<'uz' | 'ru' | 'en'>(lang || 'uz');

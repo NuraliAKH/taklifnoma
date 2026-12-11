@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, Loader2 } from 'lucide-react';
 import { useLanguage, useTheme, useIsMobile, PaginationBar, TemplatePreview, getMediaUrl, getTemplateName, type Template } from '../../../App';
+import { isColourDuplicateId } from '../../../templates/sites/palettes';
 import { reachGoal } from '../../../utils/analytics';
 import { useNear, useReveal } from '../scroll';
 
@@ -108,8 +109,8 @@ export function Catalog({ templates }: { templates: Template[] }) {
 
   const filteredTemplates = templates.filter((tpl) => {
     if (tpl.media_url?.endsWith('.mp4')) return false;
-    // 26–31 are Olive colour variants, now picked via the palette selector on id 25
-    if (tpl.type === 'website' && Number(tpl.id) >= 26 && Number(tpl.id) <= 31) return false;
+    // colour duplicates are picked via the palette selector on the base design
+    if (tpl.type === 'website' && isColourDuplicateId(tpl.id)) return false;
     const matchCategory = categoryFilter === 'all' || tpl.category === categoryFilter || tpl.type === 'website';
     const matchType =
       typeFilter === 'all' ||
