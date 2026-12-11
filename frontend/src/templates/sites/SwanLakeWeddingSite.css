@@ -327,16 +327,67 @@
   overflow: hidden;
 }
 
+/* Painting stays fully visible: text sits on a soft cream mist instead of a card */
 .swan-cover-card {
-  background: linear-gradient(
-    160deg,
-    color-mix(in srgb, var(--swan-cream) 86%, transparent) 0%,
-    color-mix(in srgb, var(--swan-sky-1) 78%, transparent) 100%
-  );
-  border: 1px solid color-mix(in srgb, var(--swan-gold) 72%, transparent);
-  box-shadow:
-    0 24px 54px rgb(10 18 32 / 0.34),
-    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  text-shadow: 0 1px 14px color-mix(in srgb, var(--swan-cream) 80%, transparent);
+}
+
+.swan-cover-haze {
+  background:
+    radial-gradient(130% 62% at 50% 24%, color-mix(in srgb, var(--swan-cream) 82%, transparent) 0%, color-mix(in srgb, var(--swan-cream) 46%, transparent) 46%, transparent 78%),
+    linear-gradient(to top, rgb(10 18 32 / 0.28), transparent 26%);
+}
+
+/* Gilded proscenium arch framing the swans */
+.swan-cover-arch {
+  inset: 60px 14px 14px;
+  border: 1px solid color-mix(in srgb, var(--swan-gold) 85%, transparent);
+  border-radius: 50% 50% 22px 22px / 24% 24% 22px 22px;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.18), inset 0 0 40px rgb(255 255 255 / 0.12);
+}
+
+.swan-cover-arch::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid color-mix(in srgb, var(--swan-gold) 45%, transparent);
+  border-radius: inherit;
+}
+
+.swan-cover-veil {
+  background: radial-gradient(circle at 50% 45%, #fffaf0 0%, color-mix(in srgb, var(--swan-cream) 85%, transparent) 55%, transparent 100%);
+}
+
+/* Ripples on water around the seal */
+.swan-cover-ripple::before,
+.swan-cover-ripple::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid color-mix(in srgb, var(--swan-gold) 90%, transparent);
+  border-radius: 999px;
+  animation: swan-ripple 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.swan-cover-ripple::after {
+  animation-delay: 1.6s;
+}
+
+@keyframes swan-ripple {
+  0% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.1);
+  }
+}
+
+.swan-calm .swan-cover-ripple::before,
+.swan-calm .swan-cover-ripple::after {
+  animation: none;
+  opacity: 0;
 }
 
 .swan-cover-seal {

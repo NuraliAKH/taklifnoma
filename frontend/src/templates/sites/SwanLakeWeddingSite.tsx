@@ -709,9 +709,18 @@ export const SwanLakeWeddingSite: React.FC<WebsiteTemplateProps> = ({
                 isPreview
                   ? 'absolute left-0 top-0 h-[640px] max-h-[100svh] min-h-[480px] w-full'
                   : 'fixed inset-0 min-h-[100svh]'
-              } swan-cover z-[100] flex cursor-pointer items-center justify-center px-5`}
+              } swan-cover z-[100] flex cursor-pointer justify-center px-6`}
               initial={{ opacity: 1 }}
-              exit={{ opacity: 0, transition: { duration: 0.45, ease: 'easeOut' } }}
+              exit={
+                calm
+                  ? { opacity: 0, transition: { duration: 0.3 } }
+                  : {
+                      opacity: 0,
+                      scale: 1.08,
+                      filter: 'blur(8px)',
+                      transition: { duration: 1.1, ease: [0.65, 0, 0.35, 1], delay: 0.15 },
+                    }
+              }
               onClick={openEnvelope}
               role="button"
               tabIndex={0}
@@ -733,29 +742,60 @@ export const SwanLakeWeddingSite: React.FC<WebsiteTemplateProps> = ({
                   loading="eager"
                   fetchPriority="high"
                   decoding="async"
-                  className="h-full w-full object-cover object-bottom"
+                  className="swan-hero-img h-full w-full object-cover object-bottom"
                 />
               </div>
+              <div className="swan-cover-haze pointer-events-none absolute inset-0" aria-hidden="true" />
+              <div className="swan-cover-arch pointer-events-none absolute" aria-hidden="true" />
+              {/* light bloom while the cover dissolves into the hero */}
               <motion.div
-                className="swan-cover-card relative z-10 flex w-full max-w-[350px] flex-col items-center rounded-3xl px-7 py-9 text-center"
-                initial={calm ? false : { opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.5 }}
+                className="swan-cover-veil pointer-events-none absolute inset-0 z-20"
+                aria-hidden="true"
+                initial={{ opacity: 0 }}
+                exit={calm ? { opacity: 0 } : { opacity: [0, 0.75, 0], transition: { duration: 1.2, times: [0, 0.35, 1] } }}
+              />
+              <motion.div
+                className="swan-cover-card relative z-10 flex w-full max-w-[360px] flex-col items-center pt-[clamp(76px,12svh,128px)] text-center"
+                initial={calm ? false : 'hidden'}
+                animate="shown"
+                exit={calm ? undefined : { opacity: 0, y: -28, transition: { duration: 0.5, ease: 'easeIn' } }}
+                variants={{ hidden: {}, shown: { transition: { staggerChildren: 0.14, delayChildren: 0.2 } } }}
               >
-                <p className="swan-caps text-[10px] font-semibold text-[var(--swan-ink-muted)]">
-                  {formattedDate.day} · {formattedDate.month} · {formattedDate.year}
-                </p>
-                <h2 className="swan-serif-title mt-4 text-3xl sm:text-4xl">
-                  {hasCoupleNames ? coupleTitle : copy.invite}
-                </h2>
-                <HeartDivider className="mt-4" />
-                <span className="swan-cover-seal mt-6 flex h-16 w-16 items-center justify-center rounded-full font-serif text-sm font-bold tracking-wider">
-                  {sealMark}
-                </span>
-                <span className="swan-btn-accent swan-caps mt-6 inline-flex min-h-[42px] items-center justify-center px-6 py-2.5 text-[11px] font-semibold">
-                  {copy.open}
-                </span>
+                {[
+                  <p key="invite" className="swan-caps text-[10px] font-semibold text-[var(--swan-ink-muted)]">
+                    {copy.invite}
+                  </p>,
+                  <h2
+                    key="names"
+                    className="swan-serif-title mt-4 text-[clamp(2.4rem,11cqi,3.2rem)] leading-[1.02]"
+                  >
+                    {hasCoupleNames ? coupleTitle : copy.invite}
+                  </h2>,
+                  <HeartDivider key="divider" className="mt-5" />,
+                  <p key="date" className="swan-caps mt-5 text-[11px] font-semibold text-[var(--swan-ink)]">
+                    {formattedDate.day} · {formattedDate.month} · {formattedDate.year}
+                  </p>,
+                  <div key="cta" className="mt-7 flex flex-col items-center">
+                    <span className="swan-cover-ripple relative flex h-[68px] w-[68px] items-center justify-center">
+                      <span className="swan-cover-seal relative z-10 flex h-full w-full items-center justify-center rounded-full font-serif text-sm font-bold tracking-wider">
+                        {sealMark}
+                      </span>
+                    </span>
+                    <span className="swan-btn-accent swan-caps mt-6 inline-flex min-h-[44px] items-center justify-center px-7 py-2.5 text-[11px] font-semibold">
+                      {copy.open}
+                    </span>
+                  </div>,
+                ].map((child) => (
+                  <motion.div
+                    key={child.key}
+                    variants={{
+                      hidden: { opacity: 0, y: 18, filter: 'blur(4px)' },
+                      shown: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.9, ease: [0.22, 1, 0.36, 1] } },
+                    }}
+                  >
+                    {child}
+                  </motion.div>
+                ))}
               </motion.div>
             </motion.div>
           )}
@@ -768,7 +808,13 @@ export const SwanLakeWeddingSite: React.FC<WebsiteTemplateProps> = ({
               isPreview ? 'is-preview-hero' : ''
             }`}
           >
-            <div className="swan-art pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+            <motion.div
+              className="swan-art pointer-events-none absolute inset-0 overflow-hidden"
+              aria-hidden="true"
+              initial={calm ? false : { scale: 1.08 }}
+              animate={opened || calm ? { scale: 1 } : { scale: 1.08 }}
+              transition={{ duration: 1.8, ease: [0.22, 1, 0.36, 1] }}
+            >
               <img
                 src="/swan-lake-hero.webp"
                 alt=""
@@ -780,13 +826,13 @@ export const SwanLakeWeddingSite: React.FC<WebsiteTemplateProps> = ({
                 decoding="async"
                 className="swan-hero-img h-full w-full object-cover object-bottom"
               />
-            </div>
+            </motion.div>
 
             <motion.div
               className="relative z-10 flex flex-col items-center px-6 pt-16 pb-4 text-center sm:pt-20"
               initial={calm ? false : { opacity: 0, y: 24 }}
               animate={opened || calm ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
-              transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: calm ? 0 : 0.7 }}
             >
               <p className="swan-caps text-[11px] font-semibold text-[var(--swan-ink)] opacity-90">
                 {copy.invite}
