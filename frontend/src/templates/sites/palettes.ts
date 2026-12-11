@@ -46,6 +46,11 @@ export const VELVET_THEME_PALETTES: readonly VelvetThemePalette[] = [
   { id: 'velvet-noir', color: '#26201f', label: { ru: 'Графит', uz: 'Grafit', en: 'Noir' } },
 ];
 
+export const GOLDKEY_THEME_PALETTES: readonly ThemePalette[] = [
+  { id: 'goldkey-mono', color: '#141414', label: { ru: 'Чёрно-белый', uz: 'Oq-qora', en: 'Black & White' } },
+  { id: 'goldkey-burgundy', color: '#5a1522', label: { ru: 'Кремовый и бордо', uz: 'Krem va bordo', en: 'Cream & Burgundy' } },
+];
+
 export const DRESS_PALETTES: Record<string, string[]> = {
   default: ['#465443', '#73806a', '#a9ad98', '#aabbd0', '#d8e0e5', '#f6f2e9'],
   'olive-emerald': ['#0F4C3A', '#1B4D3E', '#537C6C', '#D4AF37', '#E8D7A1', '#FDFBF7'],
@@ -61,6 +66,8 @@ export const DRESS_PALETTES: Record<string, string[]> = {
   'swan-lavender': ['#4b3d6e', '#9a8cc0', '#e6e0f0', '#c9b37e'],
   'swan-navy': ['#14213d', '#3e5376', '#c0c7d4', '#d4af37'],
   'swan-burgundy': ['#5a1220', '#8e2b3d', '#e8d5cf', '#d4af37'],
+  'goldkey-mono': ['#141414', '#4a4a4a', '#9a9a9a', '#d9d6cf'],
+  'goldkey-burgundy': ['#5c1824', '#9a5a63', '#e2b9b4', '#f2e6d2'],
   'velvet-burgundy': ['#6b1424', '#8e283b', '#b86e79', '#d4af37', '#f5ebe0'],
   'velvet-emerald': ['#1f4a3d', '#336b59', '#6a9685', '#d4af37', '#f7f3ea'],
   'velvet-navy': ['#1b2a4a', '#2e4470', '#637aa3', '#c9b37e', '#f4f1ea'],
@@ -154,6 +161,7 @@ export const PALETTE_GROUPS: Record<number, PaletteGroup> = {
   },
   33: { palettes: SWAN_THEME_PALETTES, duplicateIds: {} },
   34: { palettes: VELVET_THEME_PALETTES, duplicateIds: {} },
+  35: { palettes: GOLDKEY_THEME_PALETTES, duplicateIds: {} },
 };
 
 const groupOf = (templateId: number | string | undefined): { group?: PaletteGroup; key?: string } => {
@@ -165,6 +173,7 @@ const groupOf = (templateId: number | string | undefined): { group?: PaletteGrou
   // legacy string ids ('olive-emerald', 'swan-...', 'velvet-...')
   const s = String(templateId || '');
   if (s.includes('swan')) return { group: PALETTE_GROUPS[33] };
+  if (s.includes('goldkey') || s.includes('golden-key')) return { group: PALETTE_GROUPS[35] };
   if (s.includes('velvet')) return { group: PALETTE_GROUPS[34] };
   if (s.includes('olive')) return { group: PALETTE_GROUPS[25], key: Object.values(PALETTE_GROUPS[25].duplicateIds).find(k => k === s) };
   return {};

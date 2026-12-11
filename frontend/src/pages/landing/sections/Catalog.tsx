@@ -121,6 +121,8 @@ export function Catalog({ templates }: { templates: Template[] }) {
   }).sort((a, b) => {
     if (Number(a.id) === 33 && Number(b.id) !== 33) return -1;
     if (Number(b.id) === 33 && Number(a.id) !== 33) return 1;
+    if (Number(a.id) === 35 && Number(b.id) !== 35) return -1;
+    if (Number(b.id) === 35 && Number(a.id) !== 35) return 1;
     if (Number(a.id) === 34 && Number(b.id) !== 34) return -1;
     if (Number(b.id) === 34 && Number(a.id) !== 34) return 1;
     return 0;

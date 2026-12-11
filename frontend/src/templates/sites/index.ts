@@ -29,6 +29,9 @@ const SwanLakeWeddingSite = lazy(() =>
 const VelvetWeddingSite = lazy(() =>
   import('./VelvetWeddingSite').then((m) => ({ default: m.VelvetWeddingSite }))
 );
+const GoldenKeyWeddingSite = lazy(() =>
+  import('./GoldenKeyWeddingSite').then((m) => ({ default: m.GoldenKeyWeddingSite }))
+);
 
 const BirthdayCelebrationSite: React.FC<WebsiteTemplateProps> = (props) =>
   React.createElement(SimpleWeddingSite, { ...props, visualVariant: 'birthday' });
@@ -190,6 +193,9 @@ export const siteTemplatesRegistry: Record<string | number, React.ComponentType<
   // Template ID 34: Velvet editorial wedding website
   34: VelvetWeddingSite,
   'velvet': VelvetWeddingSite,
+  // Template ID 35: Golden Key (gold lock medallion cover)
+  35: GoldenKeyWeddingSite,
+  'golden-key': GoldenKeyWeddingSite,
 
   simple: SimpleWeddingSite,
   default: SimpleWeddingSite,

@@ -529,7 +529,7 @@ function AdminRoute({ children }: { children: React.ReactNode }) {
 export const getMediaUrl = (url: string) => {
   if (!url) return '';
   if (url.startsWith('http') || url.startsWith('blob:') || url.startsWith('data:')) return url;
-  if (url.startsWith('/olive-editorial-') || url.startsWith('/swan-lake-')) return url;
+  if (url.startsWith('/olive-editorial-') || url.startsWith('/swan-lake-') || url.startsWith('/golden-key/')) return url;
   const serverHost = API_URL.replace(/\/api\/?$/, '');
   const cleanPath = url.startsWith('/') ? url : `/${url}`;
   return `${serverHost}${cleanPath}`;
@@ -537,16 +537,16 @@ export const getMediaUrl = (url: string) => {
 
 const isOliveEditorialTemplate = (templateId: number | string | undefined) => {
   const numericId = Number(templateId);
-  if ((numericId >= 25 && numericId <= 31) || numericId === 33 || numericId === 34) return true;
+  if ((numericId >= 25 && numericId <= 31) || numericId === 33 || numericId === 34 || numericId === 35) return true;
   const idStr = String(templateId || '');
-  return idStr.includes('olive') || idStr.includes('swan') || idStr.includes('velvet');
+  return idStr.includes('olive') || idStr.includes('swan') || idStr.includes('velvet') || idStr.includes('golden-key');
 };
 
 const getTemplateFamily = (templateId: number | string | undefined): 'hilal' | 'envelope' | 'malika' | 'marmar' | 'anor' | 'olive' | 'simple' => {
   const numericId = Number(templateId);
   const strId = String(templateId || '');
 
-  if ((numericId >= 25 && numericId <= 31) || numericId === 33 || numericId === 34 || strId.includes('olive') || strId.includes('swan') || strId.includes('velvet')) return 'olive';
+  if ((numericId >= 25 && numericId <= 31) || numericId === 33 || numericId === 34 || numericId === 35 || strId.includes('golden-key') || strId.includes('olive') || strId.includes('swan') || strId.includes('velvet')) return 'olive';
   if (numericId === 7 || numericId === 11 || numericId === 12 || (numericId >= 20 && numericId <= 24) || strId.includes('hilal') || strId === 'emerald') return 'hilal';
   if (numericId === 8 || (numericId >= 13 && numericId <= 19) || strId.includes('envelope') || strId.includes('pink') || strId === 'flower' || strId === 'taklifet-pink') return 'envelope';
   if (numericId === 9 || strId.includes('malika') || strId.includes('silk')) return 'malika';
@@ -866,6 +866,7 @@ export const getTemplateName = (t: Template, lang: Language = 'ru') => {
   if (t.id === 31) return 'Burgundy & Wine Editorial Envelope Web (Сайт)';
   if (t.id === 33) return lang === 'uz' ? "Oqqush ko'li" : lang === 'en' ? 'Swan Lake' : 'Лебединое озеро';
   if (t.id === 34) return lang === 'uz' ? 'Baxmal' : lang === 'en' ? 'Velvet' : 'Бархат';
+  if (t.id === 35) return lang === 'uz' ? 'Oltin kalit' : lang === 'en' ? 'Golden Key' : 'Золотой ключ';
   
   const categoryRu = t.category === 'wedding' ? 'Свадебное' : t.category === 'birthday' ? 'День Рождения' : t.category;
   const typeRu = t.type === 'physical' ? '(Печать)' : t.type === 'website' ? '(Сайт)' : '(Электронное)';

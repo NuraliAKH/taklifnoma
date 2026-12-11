@@ -1056,6 +1056,24 @@ export class TemplatesService implements OnModuleInit {
 
       defaultTemplates.push({
         ...oliveEditorialTemplate,
+        id: 35,
+        media_url: '/golden-key/preview.webp',
+        price: 59000.00,
+        discount_price: null,
+        text_config: {
+          ...oliveEditorialTemplate.text_config,
+          palette: 'goldkey-mono',
+          fields: oliveEditorialTemplate.text_config.fields.map((field: any) => {
+            if (field.id === 'groomName') return { ...field, placeholder: 'Азиз' };
+            if (field.id === 'brideName') return { ...field, placeholder: 'Малика' };
+            if (field.id === 'venue') return { ...field, placeholder: 'Ресторан «Золотой ключ»' };
+            return { ...field };
+          }),
+        },
+      });
+
+      defaultTemplates.push({
+        ...oliveEditorialTemplate,
         id: 33,
         media_url: '/swan-lake-preview.jpg',
         price: 59000.00,
