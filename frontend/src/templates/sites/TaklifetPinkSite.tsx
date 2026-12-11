@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Clock,
@@ -760,19 +760,25 @@ export const TaklifetPinkSite: React.FC<WebsiteTemplateProps> = ({
 
   const isOpened = externalIsOpened || internalOpened;
 
+  const openTimers = useRef<number[]>([]);
+  useEffect(() => () => openTimers.current.forEach(window.clearTimeout), []);
+  // only reduced motion skips the sequence; previews still play it on click
+  const calm = useCalmMotion();
+
   const handleOpenClick = () => {
     if (isOpening) return;
     setIsOpening(true);
 
-    setTimeout(() => {
-      setInternalOpened(true);
-      setPetalsActive(true);
-      if (onOpenEnvelope) onOpenEnvelope();
-      // Petals stop automatically after 6 seconds
-      setTimeout(() => {
-        setPetalsActive(false);
-      }, 6000);
-    }, 1500);
+    // reduced motion: skip the envelope sequence, only the 1.25s fade remains
+    openTimers.current.push(
+      window.setTimeout(() => {
+        setInternalOpened(true);
+        setPetalsActive(true);
+        if (onOpenEnvelope) onOpenEnvelope();
+        // Petals stop automatically after 6 seconds
+        openTimers.current.push(window.setTimeout(() => setPetalsActive(false), 6000));
+      }, calm ? 0 : 1500)
+    );
   };
 
   // 4. Section Visibility Management
@@ -1200,7 +1206,7 @@ export const TaklifetPinkSite: React.FC<WebsiteTemplateProps> = ({
                 initial={{ y: 0, opacity: 0.95 }}
                 animate={
                   isOpening
-                    ? { y: -130, scale: 1.04, opacity: 1 }
+                    ? { y: '-62%', scale: 1.04, opacity: 1 }
                     : { y: 0, opacity: 0.95 }
                 }
                 transition={{ duration: 0.9, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}

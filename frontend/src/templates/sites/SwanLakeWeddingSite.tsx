@@ -656,6 +656,7 @@ export const SwanLakeWeddingSite: React.FC<WebsiteTemplateProps> = ({
   }, [data.dressColors, defaultDressPalette]);
 
   const openEnvelope = () => {
+    if (opened) return; // cover stays clickable while it fades out
     setLocalOpened(true);
     onOpenEnvelope?.();
   };

@@ -347,6 +347,8 @@ const SwipeToOpenButton: React.FC<SwipeToOpenButtonProps> = ({ onOpen, label }) 
   const [dragged, setDragged] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const [containerWidth, setContainerWidth] = useState(280);
+  const timerRef = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(timerRef.current), []);
 
   useEffect(() => {
     const updateWidth = () => {
@@ -362,9 +364,7 @@ const SwipeToOpenButton: React.FC<SwipeToOpenButtonProps> = ({ onOpen, label }) 
   const triggerSuccess = () => {
     if (dragged) return;
     setDragged(true);
-    setTimeout(() => {
-      onOpen();
-    }, 450);
+    timerRef.current = window.setTimeout(onOpen, 450);
   };
 
   const maxDrag = Math.max(0, containerWidth - 56);

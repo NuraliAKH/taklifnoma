@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   VolumeX,
@@ -376,37 +376,34 @@ const EnvelopeEntranceAnimation: React.FC<{
   const groomInitial = groomName.trim().charAt(0).toUpperCase() || 'J';
   const brideInitial = brideName.trim().charAt(0).toUpperCase() || 'M';
 
+  const timers = useRef<number[]>([]);
+  useEffect(() => () => timers.current.forEach(window.clearTimeout), []);
+  const later = (fn: () => void, ms: number) => {
+    timers.current.push(window.setTimeout(fn, ms));
+  };
+
   const handleOpen = () => {
     if (isOpening) return;
     setIsOpening(true);
 
     if (calm) {
       setIsFading(true);
-      setTimeout(() => {
-        if (onOpen) onOpen();
-      }, 250);
+      // wait for the 300ms fade
+      later(() => onOpen?.(), 300);
       return;
     }
 
-    // Sequence <= 1.45s:
+    // Sequence <= 1.5s:
     // 0ms: seal cracks
     setIsBroken(true);
     // 220ms: flap rotates open
-    setTimeout(() => {
-      setIsFlapOpen(true);
-    }, 220);
+    later(() => setIsFlapOpen(true), 220);
     // 480ms: card slides up out of envelope pocket
-    setTimeout(() => {
-      setIsCardSlid(true);
-    }, 480);
+    later(() => setIsCardSlid(true), 480);
     // 1180ms: smooth fade out to main site
-    setTimeout(() => {
-      setIsFading(true);
-    }, 1180);
-    // 1450ms: call onOpen
-    setTimeout(() => {
-      if (onOpen) onOpen();
-    }, 1450);
+    later(() => setIsFading(true), 1180);
+    // 1500ms: call onOpen after the 300ms fade ends
+    later(() => onOpen?.(), 1500);
   };
 
   return (

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Calendar, Clock, VolumeX, Volume2,
@@ -829,13 +829,15 @@ export const HilalWeddingSite: React.FC<WebsiteTemplateProps> = ({
   }, [externalIsOpened]);
 
   const isOpened = externalIsOpened || internalOpened;
+  const openTimerRef = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(openTimerRef.current), []);
 
   const handleOpenClick = () => {
     if (isOpening) return;
     setIsOpening(true);
     setBurstActive(true);
 
-    window.setTimeout(() => {
+    openTimerRef.current = window.setTimeout(() => {
       setInternalOpened(true);
       if (onOpenEnvelope) onOpenEnvelope();
     }, 850);
@@ -1163,7 +1165,7 @@ export const HilalWeddingSite: React.FC<WebsiteTemplateProps> = ({
                 </div>
 
                 {/* Arch Window for Couple Photo or Typographic Monogram */}
-                <div className="relative w-36 aspect-[3/4] my-2">
+                <div className="relative w-[52%] max-w-[9rem] aspect-[3/4] my-2">
                   <HilalArch className="w-full h-full shadow-lg" ornament={false}>
                     {heroVideo ? (
                       <video
