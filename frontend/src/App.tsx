@@ -44,7 +44,7 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { WebsiteTemplateDispatcher } from './templates/sites';
-import { DRESS_PALETTES } from './templates/sites/palettes';
+import { DRESS_PALETTES, OLIVE_THEME_PALETTES } from './templates/sites/palettes';
 // three.js is heavy: load the ambient background in its own chunk, after the page content
 const HeroThreeCanvas = lazy(() => import('./components/HeroThreeCanvas').then((m) => ({ default: m.HeroThreeCanvas })));
 const LandingPage = lazy(() => import('./pages/landing/LandingPage').then((m) => ({ default: m.LandingPage })));
@@ -671,6 +671,23 @@ const EDITOR_MEDIA_LABELS: Record<Language, { photoUrl: string; photos: string }
   ru: { photoUrl: 'Главное фото молодоженов', photos: 'Галерея фотографий' },
   uz: { photoUrl: 'Kelin-kuyovning asosiy surati', photos: 'Suratlar galereyasi' },
   en: { photoUrl: 'Main couple photo', photos: 'Photo gallery' },
+};
+
+const EDITOR_THEME_PALETTE_LABELS: Record<Language, { title: string; hint: string }> = {
+  ru: { title: 'Цвет оформления', hint: 'Нажмите на кружок, чтобы выбрать цветовую тему сайта' },
+  uz: { title: 'Bezash rangi', hint: 'Sayt rang mavzusini tanlash uchun doirachani bosing' },
+  en: { title: 'Theme color', hint: 'Click a swatch to choose the invitation theme color' },
+};
+
+const getDefaultOlivePalette = (templateId: number | string | undefined) => {
+  const numericId = Number(templateId);
+  if (numericId === 26 || templateId === 'olive-emerald') return 'olive-emerald';
+  if (numericId === 27 || templateId === 'olive-champagne') return 'olive-champagne';
+  if (numericId === 28 || templateId === 'olive-dusty-rose') return 'olive-dusty-rose';
+  if (numericId === 29 || templateId === 'olive-dusty-blue') return 'olive-dusty-blue';
+  if (numericId === 30 || templateId === 'olive-navy') return 'olive-navy';
+  if (numericId === 31 || templateId === 'olive-burgundy') return 'olive-burgundy';
+  return 'default';
 };
 
 const getEditorFieldsForTemplate = (template: any, lang: Language = 'ru'): any[] => {
@@ -1894,6 +1911,56 @@ function EditorPage({ onTemplateLoad }: { onTemplateLoad?: (tpl: Template | null
             </div>
 
             <div className="flex flex-col gap-5">
+              {isOliveEditorialTemplate(template.id) && (() => {
+                const themeLabels = EDITOR_THEME_PALETTE_LABELS[lang] || EDITOR_THEME_PALETTE_LABELS.ru;
+                const defaultPaletteId = getDefaultOlivePalette(template.id);
+                const selectedPaletteId = typeof formData.themePalette === 'string' && OLIVE_THEME_PALETTES.some(p => p.id === formData.themePalette)
+                  ? formData.themePalette
+                  : defaultPaletteId;
+                const selectedPalette = OLIVE_THEME_PALETTES.find(p => p.id === selectedPaletteId) || OLIVE_THEME_PALETTES[0];
+
+                return (
+                  <div className="flex flex-col gap-2 relative">
+                    <div className="flex justify-between items-center">
+                      <label className="text-xs font-semibold text-slate-300">
+                        <span>{themeLabels.title}</span>
+                      </label>
+                      <span className="text-[11px] font-medium text-amber-400">
+                        {selectedPalette.label[lang] || selectedPalette.label.ru}
+                      </span>
+                    </div>
+
+                    <div
+                      className="flex flex-wrap items-center gap-2.5 p-3 bg-white/5 border border-white/10 rounded-xl"
+                      role="group"
+                      aria-label={themeLabels.title}
+                    >
+                      {OLIVE_THEME_PALETTES.map((palette) => {
+                        const isSelected = selectedPaletteId === palette.id;
+                        const paletteLabel = palette.label[lang] || palette.label.ru;
+                        return (
+                          <button
+                            key={palette.id}
+                            type="button"
+                            onClick={() => setFormData(prev => ({ ...prev, themePalette: palette.id }))}
+                            aria-label={paletteLabel}
+                            aria-pressed={isSelected}
+                            title={paletteLabel}
+                            className={`relative w-9 h-9 rounded-full border shadow-md cursor-pointer transition-transform hover:scale-110 ${
+                              isSelected
+                                ? 'border-amber-400 ring-2 ring-amber-400 ring-offset-2 ring-offset-slate-900 scale-110'
+                                : 'border-white/20'
+                            }`}
+                            style={{ backgroundColor: palette.color }}
+                          />
+                        );
+                      })}
+                    </div>
+                    <p className="text-[10px] text-slate-500">{themeLabels.hint}</p>
+                  </div>
+                );
+              })()}
+
               {customFields.map(field => {
                 const isImageField = field.type === 'image' || field.id === 'photoUrl' || field.id === 'heroPhoto';
                 const isGalleryField = field.type === 'gallery' || field.id === 'photos';
@@ -1923,13 +1990,9 @@ function EditorPage({ onTemplateLoad }: { onTemplateLoad?: (tpl: Template | null
                 ) : null;
 
                 if (isColorPaletteField) {
-                  const variantKey = Number(template.id) === 26 ? 'olive-emerald'
-                    : Number(template.id) === 27 ? 'olive-champagne'
-                    : Number(template.id) === 28 ? 'olive-dusty-rose'
-                    : Number(template.id) === 29 ? 'olive-dusty-blue'
-                    : Number(template.id) === 30 ? 'olive-navy'
-                    : Number(template.id) === 31 ? 'olive-burgundy'
-                    : 'default';
+                  const variantKey = (typeof formData.themePalette === 'string' && DRESS_PALETTES[formData.themePalette])
+                    ? formData.themePalette
+                    : getDefaultOlivePalette(template.id);
 
                   const defaultPalette = DRESS_PALETTES[variantKey] || DRESS_PALETTES.default;
                   const currentColors: string[] = Array.isArray(formData.dressColors)

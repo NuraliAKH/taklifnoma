@@ -40,8 +40,11 @@ const DEFAULT_HERO = '/olive-editorial-hero.webp';
 const DEFAULT_VENUE = '/olive-editorial-venue.webp';
 const DEFAULT_DETAIL = '/olive-editorial-details.webp';
 
-import { DRESS_PALETTES } from './palettes';
-export { DRESS_PALETTES } from './palettes';
+import { DRESS_PALETTES, OLIVE_THEME_PALETTES } from './palettes';
+export { DRESS_PALETTES, OLIVE_THEME_PALETTES } from './palettes';
+export type { OliveThemePalette } from './palettes';
+
+const OLIVE_THEME_PALETTE_IDS = new Set<string>(OLIVE_THEME_PALETTES.map((palette) => palette.id));
 
 const addMinutes = (time: string, minutes: number) => {
   const match = /^(\d{1,2}):(\d{2})$/.exec(time);
@@ -407,8 +410,11 @@ export const OliveEnvelopeWeddingSite: React.FC<WebsiteTemplateProps> = ({
   const success = rsvpState?.isSuccess ?? localSuccess;
   const guestCount = rsvpState?.guestCount ?? localGuestCount;
   const wishes = rsvpState?.wishes ?? localWishes;
-  const paletteClass = visualVariant.startsWith('olive-') ? `olive-palette-${visualVariant.slice(6)}` : '';
-  const defaultDressPalette = DRESS_PALETTES[visualVariant] || DRESS_PALETTES.default;
+  const activePalette = typeof data.themePalette === 'string' && OLIVE_THEME_PALETTE_IDS.has(data.themePalette)
+    ? data.themePalette
+    : visualVariant;
+  const paletteClass = activePalette.startsWith('olive-') ? `olive-palette-${activePalette.slice(6)}` : '';
+  const defaultDressPalette = DRESS_PALETTES[activePalette] || DRESS_PALETTES.default;
   const dressPalette = useMemo(() => {
     if (Array.isArray(data.dressColors) && data.dressColors.length > 0) {
       return data.dressColors;
@@ -417,7 +423,7 @@ export const OliveEnvelopeWeddingSite: React.FC<WebsiteTemplateProps> = ({
       return data.dressColors.split(',').map((c: string) => c.trim()).filter(Boolean);
     }
     return defaultDressPalette;
-  }, [data.dressColors, visualVariant, defaultDressPalette]);
+  }, [data.dressColors, activePalette, defaultDressPalette]);
 
   return (
     <div className={`olive-invite ${paletteClass}`}>
