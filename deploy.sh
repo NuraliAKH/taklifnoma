@@ -17,6 +17,8 @@ exec >>"$DEPLOY_LOG" 2>&1
 echo "--- Starting Deploy: $(date --iso-8601=seconds) ---"
 
 cd "$PROJECT_DIR"
+# prebuild regenerates sitemap.xml, which would block the pull below
+git checkout -- frontend/public/sitemap.xml
 git pull --ff-only origin main
 
 cd "$PROJECT_DIR/frontend"
