@@ -23,6 +23,9 @@ const MalikaUlugbekWeddingSite = lazy(() =>
 const OliveEnvelopeWeddingSite = lazy(() =>
   import('./OliveEnvelopeWeddingSite').then((m) => ({ default: m.OliveEnvelopeWeddingSite }))
 );
+const VelvetWeddingSite = lazy(() =>
+  import('./VelvetWeddingSite').then((m) => ({ default: m.VelvetWeddingSite }))
+);
 
 const BirthdayCelebrationSite: React.FC<WebsiteTemplateProps> = (props) =>
   React.createElement(SimpleWeddingSite, { ...props, visualVariant: 'birthday' });
@@ -177,6 +180,10 @@ export const siteTemplatesRegistry: Record<string | number, React.ComponentType<
   'olive-navy': NavyOliveWeddingSite,
   31: BurgundyOliveWeddingSite,
   'olive-burgundy': BurgundyOliveWeddingSite,
+
+  // Template ID 34: Velvet editorial wedding website
+  34: VelvetWeddingSite,
+  'velvet': VelvetWeddingSite,
 
   simple: SimpleWeddingSite,
   default: SimpleWeddingSite,
