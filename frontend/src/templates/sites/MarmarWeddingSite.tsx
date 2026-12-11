@@ -440,10 +440,10 @@ const EnvelopeEntranceAnimation: React.FC<{
           {/* Inside Emerging Card (z-10) */}
           <motion.div
             animate={{
-              y: isCardSlid ? -100 : 0,
+              y: isCardSlid ? '-55%' : 0,
             }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute inset-x-3.5 top-3.5 h-[200px] bg-[#FFFFFF] border border-[var(--mm-gold,#C5A265)]/40 rounded-lg p-4 flex flex-col items-center text-center justify-center shadow-md z-10"
+            className="absolute inset-x-[4%] top-[6%] bottom-[6%] overflow-hidden bg-[#FFFFFF] border border-[var(--mm-gold,#C5A265)]/40 rounded-lg p-2 sm:p-4 flex flex-col items-center text-center justify-center shadow-md z-10"
           >
             <img
               src="/wedding_doves.webp"
@@ -498,7 +498,7 @@ const EnvelopeEntranceAnimation: React.FC<{
 
           {/* Triangular Top Flap (3D rotateX) */}
           <div
-            className="absolute inset-x-0 top-0 h-[135px] pointer-events-none"
+            className="absolute inset-x-0 top-0 h-[56.25%] pointer-events-none"
             style={{
               perspective: 1200,
               zIndex: isFlapOpen ? 5 : 25,
@@ -535,7 +535,7 @@ const EnvelopeEntranceAnimation: React.FC<{
 
           {/* Wax Seal (Centered at apex of triangle flap) */}
           <div
-            className="absolute left-1/2 -translate-x-1/2 top-[103px] z-30 flex items-center justify-center"
+            className="absolute left-1/2 -translate-x-1/2 -translate-y-1/2 top-[56.25%] z-30 flex items-center justify-center"
             style={{ pointerEvents: isOpening ? 'none' : 'auto' }}
           >
             <MarmarWaxSeal
