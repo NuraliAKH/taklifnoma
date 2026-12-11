@@ -108,7 +108,7 @@ export function Catalog({ templates }: { templates: Template[] }) {
 
   const filteredTemplates = templates.filter((tpl) => {
     if (tpl.media_url?.endsWith('.mp4')) return false;
-    if (tpl.type === 'website' && Number(tpl.id) !== 25 && Number(tpl.id) !== 33) return false;
+    if (tpl.type === 'website' && ![25, 33, 34].includes(Number(tpl.id))) return false;
     const matchCategory = categoryFilter === 'all' || tpl.category === categoryFilter || tpl.type === 'website';
     const matchType =
       typeFilter === 'all' ||
@@ -119,6 +119,8 @@ export function Catalog({ templates }: { templates: Template[] }) {
   }).sort((a, b) => {
     if (Number(a.id) === 33 && Number(b.id) !== 33) return -1;
     if (Number(b.id) === 33 && Number(a.id) !== 33) return 1;
+    if (Number(a.id) === 34 && Number(b.id) !== 34) return -1;
+    if (Number(b.id) === 34 && Number(a.id) !== 34) return 1;
     return 0;
   });
 

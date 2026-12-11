@@ -20,6 +20,12 @@ export interface SwanThemePalette {
   label: Record<'ru' | 'uz' | 'en', string>;
 }
 
+export interface VelvetThemePalette {
+  id: 'velvet-burgundy' | 'velvet-emerald' | 'velvet-navy' | 'velvet-plum' | 'velvet-terracotta' | 'velvet-olive' | 'velvet-noir';
+  color: string;
+  label: Record<'ru' | 'uz' | 'en', string>;
+}
+
 export const SWAN_THEME_PALETTES: readonly SwanThemePalette[] = [
   { id: 'swan-lake', color: '#3f5f86', label: { ru: 'Озеро', uz: "Ko'l", en: 'Lake' } },
   { id: 'swan-emerald', color: '#1f5a4c', label: { ru: 'Изумруд', uz: 'Zumrad', en: 'Emerald' } },
@@ -28,6 +34,16 @@ export const SWAN_THEME_PALETTES: readonly SwanThemePalette[] = [
   { id: 'swan-lavender', color: '#6a5a8c', label: { ru: 'Лаванда', uz: 'Lavanda', en: 'Lavender' } },
   { id: 'swan-navy', color: '#14213d', label: { ru: 'Ночь', uz: 'Tun', en: 'Night' } },
   { id: 'swan-burgundy', color: '#6b1724', label: { ru: 'Бордо', uz: 'Bordo', en: 'Burgundy' } },
+];
+
+export const VELVET_THEME_PALETTES: readonly VelvetThemePalette[] = [
+  { id: 'velvet-burgundy', color: '#6b1424', label: { ru: 'Бордо', uz: 'Bordo', en: 'Burgundy' } },
+  { id: 'velvet-emerald', color: '#1f4a3d', label: { ru: 'Изумруд', uz: 'Zumrad', en: 'Emerald' } },
+  { id: 'velvet-navy', color: '#1b2a4a', label: { ru: 'Тёмно-синий', uz: 'Toʻq koʻk', en: 'Midnight Navy' } },
+  { id: 'velvet-plum', color: '#4a2140', label: { ru: 'Слива', uz: "Olxo'ri", en: 'Plum' } },
+  { id: 'velvet-terracotta', color: '#8a3b2a', label: { ru: 'Терракота', uz: 'Terrakota', en: 'Terracotta' } },
+  { id: 'velvet-olive', color: '#4f5532', label: { ru: 'Олива', uz: 'Zaytun', en: 'Olive' } },
+  { id: 'velvet-noir', color: '#26201f', label: { ru: 'Графит', uz: 'Grafit', en: 'Noir' } },
 ];
 
 export const DRESS_PALETTES: Record<string, string[]> = {
@@ -45,4 +61,11 @@ export const DRESS_PALETTES: Record<string, string[]> = {
   'swan-lavender': ['#4b3d6e', '#9a8cc0', '#e6e0f0', '#c9b37e'],
   'swan-navy': ['#14213d', '#3e5376', '#c0c7d4', '#d4af37'],
   'swan-burgundy': ['#5a1220', '#8e2b3d', '#e8d5cf', '#d4af37'],
+  'velvet-burgundy': ['#6b1424', '#8e283b', '#b86e79', '#d4af37', '#f5ebe0'],
+  'velvet-emerald': ['#1f4a3d', '#336b59', '#6a9685', '#d4af37', '#f7f3ea'],
+  'velvet-navy': ['#1b2a4a', '#2e4470', '#637aa3', '#c9b37e', '#f4f1ea'],
+  'velvet-plum': ['#4a2140', '#6e3660', '#a36b92', '#d4b483', '#f7f0f2'],
+  'velvet-terracotta': ['#8a3b2a', '#b05640', '#d18873', '#e2c29b', '#faf2ea'],
+  'velvet-olive': ['#4f5532', '#6e7548', '#9ea37a', '#d4c39c', '#f6f2e9'],
+  'velvet-noir': ['#26201f', '#4a403e', '#857874', '#c9b37e', '#f5f0e8'],
 };

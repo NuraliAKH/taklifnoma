@@ -1038,6 +1038,24 @@ export class TemplatesService implements OnModuleInit {
 
       defaultTemplates.push({
         ...oliveEditorialTemplate,
+        id: 34,
+        media_url: '/olive-editorial-hero.webp',
+        price: 59000.00,
+        discount_price: null,
+        text_config: {
+          ...oliveEditorialTemplate.text_config,
+          palette: 'velvet-burgundy',
+          fields: oliveEditorialTemplate.text_config.fields.map((field: any) => {
+            if (field.id === 'groomName') return { ...field, placeholder: 'Азиз' };
+            if (field.id === 'brideName') return { ...field, placeholder: 'Малика' };
+            if (field.id === 'venue') return { ...field, placeholder: 'Ресторан «Бархат»' };
+            return { ...field };
+          }),
+        },
+      });
+
+      defaultTemplates.push({
+        ...oliveEditorialTemplate,
         id: 33,
         media_url: '/swan-lake-preview.jpg',
         price: 59000.00,
