@@ -108,7 +108,8 @@ export function Catalog({ templates }: { templates: Template[] }) {
 
   const filteredTemplates = templates.filter((tpl) => {
     if (tpl.media_url?.endsWith('.mp4')) return false;
-    if (tpl.type === 'website' && ![25, 33, 34].includes(Number(tpl.id))) return false;
+    // 26–31 are Olive colour variants, now picked via the palette selector on id 25
+    if (tpl.type === 'website' && Number(tpl.id) >= 26 && Number(tpl.id) <= 31) return false;
     const matchCategory = categoryFilter === 'all' || tpl.category === categoryFilter || tpl.type === 'website';
     const matchType =
       typeFilter === 'all' ||
