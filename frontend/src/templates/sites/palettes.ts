@@ -1,3 +1,19 @@
+export interface OliveThemePalette {
+  id: 'default' | 'olive-emerald' | 'olive-champagne' | 'olive-dusty-rose' | 'olive-dusty-blue' | 'olive-navy' | 'olive-burgundy';
+  color: string;
+  label: Record<'ru' | 'uz' | 'en', string>;
+}
+
+export const OLIVE_THEME_PALETTES: readonly OliveThemePalette[] = [
+  { id: 'default', color: '#565e3d', label: { ru: 'Олива', uz: 'Zaytun', en: 'Olive' } },
+  { id: 'olive-emerald', color: '#0f4c3a', label: { ru: 'Изумруд', uz: 'Zumrad', en: 'Emerald' } },
+  { id: 'olive-champagne', color: '#d8c3a5', label: { ru: 'Шампань', uz: 'Shampan', en: 'Champagne' } },
+  { id: 'olive-dusty-rose', color: '#7d4357', label: { ru: 'Пыльная роза', uz: 'Changli atirgul', en: 'Dusty Rose' } },
+  { id: 'olive-dusty-blue', color: '#405368', label: { ru: 'Пыльный голубой', uz: 'Changli havorang', en: 'Dusty Blue' } },
+  { id: 'olive-navy', color: '#0d1b2a', label: { ru: 'Тёмно-синий', uz: 'Toʻq koʻk', en: 'Midnight Navy' } },
+  { id: 'olive-burgundy', color: '#6b1724', label: { ru: 'Бордо', uz: 'Bordo', en: 'Burgundy' } },
+];
+
 export const DRESS_PALETTES: Record<string, string[]> = {
   default: ['#465443', '#73806a', '#a9ad98', '#aabbd0', '#d8e0e5', '#f6f2e9'],
   'olive-emerald': ['#0F4C3A', '#1B4D3E', '#537C6C', '#D4AF37', '#E8D7A1', '#FDFBF7'],

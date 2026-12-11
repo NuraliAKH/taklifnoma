@@ -7,6 +7,7 @@ const today = new Date().toISOString().slice(0, 10);
 
 const publicRoutes = [
   { path: '/', changefreq: 'weekly', priority: '1.0' },
+  { path: '/uz', changefreq: 'weekly', priority: '1.0' },
 ];
 
 const urls = publicRoutes.map(({ path, changefreq, priority }) => `  <url>

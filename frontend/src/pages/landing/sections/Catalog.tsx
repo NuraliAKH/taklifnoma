@@ -108,6 +108,7 @@ export function Catalog({ templates }: { templates: Template[] }) {
 
   const filteredTemplates = templates.filter((tpl) => {
     if (tpl.media_url?.endsWith('.mp4')) return false;
+    if (tpl.type === 'website' && Number(tpl.id) !== 25) return false;
     const matchCategory = categoryFilter === 'all' || tpl.category === categoryFilter || tpl.type === 'website';
     const matchType =
       typeFilter === 'all' ||

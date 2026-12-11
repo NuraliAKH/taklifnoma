@@ -44,7 +44,7 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { WebsiteTemplateDispatcher } from './templates/sites';
-import { DRESS_PALETTES } from './templates/sites/palettes';
+import { DRESS_PALETTES, OLIVE_THEME_PALETTES } from './templates/sites/palettes';
 // three.js is heavy: load the ambient background in its own chunk, after the page content
 const HeroThreeCanvas = lazy(() => import('./components/HeroThreeCanvas').then((m) => ({ default: m.HeroThreeCanvas })));
 const LandingPage = lazy(() => import('./pages/landing/LandingPage').then((m) => ({ default: m.LandingPage })));
@@ -84,6 +84,17 @@ function MetrikaTracker() {
 }
 
 const SITE_URL = 'https://web-taklifnoma.uz';
+const UZ_HOME = '/uz';
+
+function upsertLink(selector: string, attributes: Record<string, string>) {
+  let element = document.head.querySelector<HTMLLinkElement>(selector);
+  if (!element) {
+    element = document.createElement('link');
+    document.head.appendChild(element);
+  }
+  Object.entries(attributes).forEach(([name, value]) => element!.setAttribute(name, value));
+}
+const UZ_DESCRIPTION = "To'y, tug'ilgan kun va tadbirlar uchun shaxsiy sayt-taklifnoma yarating: RSVP anketasi, xarita, taymer va musiqa. 5 daqiqada tayyor.";
 
 function upsertMeta(selector: string, attributes: Record<string, string>) {
   let element = document.head.querySelector<HTMLMetaElement>(selector);
@@ -98,14 +109,17 @@ function SeoManager({ editorTemplate }: { editorTemplate?: Template | null }) {
   const location = useLocation();
 
   useEffect(() => {
-    const isHome = location.pathname === '/';
+    const isUzHome = location.pathname === UZ_HOME;
+    const isHome = location.pathname === '/' || isUzHome;
     const editorMatch = location.pathname.match(/^\/editor\/([^/]+)/);
     const editorTitle = editorMatch
       ? editorTemplate && String(editorTemplate.id) === editorMatch[1]
         ? `${getTemplateName(editorTemplate)} — редактор | Web-Taklifnoma`
         : 'Редактор | Web-Taklifnoma'
       : null;
-    const title = isHome
+    const title = isUzHome
+      ? "Web-Taklifnoma — elektron to'y taklifnomalari va sayt-taklifnomalar"
+      : isHome
       ? 'Web-Taklifnoma — электронные приглашения в Узбекистане'
       : editorTitle
         ? editorTitle
@@ -116,10 +130,12 @@ function SeoManager({ editorTemplate }: { editorTemplate?: Template | null }) {
             : location.pathname === '/privacy'
               ? 'Политика конфиденциальности — Web-Taklifnoma'
               : 'Web-Taklifnoma';
-    const description = isHome
+    const description = isUzHome
+      ? UZ_DESCRIPTION
+      : isHome
       ? 'Создайте персональный сайт-приглашение на свадьбу или торжество с RSVP, картой, таймером и музыкой.'
       : 'Сервис электронных сайтов-приглашений Web-Taklifnoma.';
-    const canonicalPath = isHome ? '/' : location.pathname;
+    const canonicalPath = isUzHome ? UZ_HOME : isHome ? '/' : location.pathname;
     const canonical = `${SITE_URL}${canonicalPath}`;
     const shouldIndex = isHome;
 
@@ -129,6 +145,10 @@ function SeoManager({ editorTemplate }: { editorTemplate?: Template | null }) {
     upsertMeta('meta[property="og:title"]', { property: 'og:title', content: title });
     upsertMeta('meta[property="og:description"]', { property: 'og:description', content: description });
     upsertMeta('meta[property="og:url"]', { property: 'og:url', content: canonical });
+    upsertMeta('meta[property="og:locale"]', { property: 'og:locale', content: isUzHome ? 'uz_UZ' : 'ru_RU' });
+    upsertLink('link[rel="alternate"][hreflang="ru"]', { rel: 'alternate', hreflang: 'ru', href: `${SITE_URL}/` });
+    upsertLink('link[rel="alternate"][hreflang="uz"]', { rel: 'alternate', hreflang: 'uz', href: `${SITE_URL}${UZ_HOME}` });
+    upsertLink('link[rel="alternate"][hreflang="x-default"]', { rel: 'alternate', hreflang: 'x-default', href: `${SITE_URL}/` });
 
     let canonicalLink = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonicalLink) {
@@ -230,15 +250,33 @@ const LanguageContext = createContext<LanguageContextType>({
 export const useLanguage = () => useContext(LanguageContext);
 
 function LanguageProvider({ children }: { children: React.ReactNode }) {
+  const location = useLocation();
+  const navigate = useNavigate();
   const [lang, setLangState] = useState<Language>(() => {
+    if (location.pathname === UZ_HOME) return 'uz';
     const saved = localStorage.getItem('app-lang') as Language;
     if (saved && ['ru', 'uz', 'en'].includes(saved)) return saved;
     return 'ru';
   });
 
+  // /uz is the indexable Uzbek landing: opening it switches the UI to Uzbek.
+  useEffect(() => {
+    if (location.pathname === UZ_HOME) {
+      setLangState('uz');
+      localStorage.setItem('app-lang', 'uz');
+    }
+  }, [location.pathname]);
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+
   const setLang = (newLang: Language) => {
     setLangState(newLang);
     localStorage.setItem('app-lang', newLang);
+    // Keep the landing URL in step with its language so each version has its own address.
+    if (location.pathname === UZ_HOME && newLang !== 'uz') navigate('/');
+    else if (location.pathname === '/' && newLang === 'uz') navigate(UZ_HOME);
   };
 
   const t = useCallback((key: TranslationKey): string => {
@@ -635,6 +673,23 @@ const EDITOR_MEDIA_LABELS: Record<Language, { photoUrl: string; photos: string }
   en: { photoUrl: 'Main couple photo', photos: 'Photo gallery' },
 };
 
+const EDITOR_THEME_PALETTE_LABELS: Record<Language, { title: string; hint: string }> = {
+  ru: { title: 'Цвет оформления', hint: 'Нажмите на кружок, чтобы выбрать цветовую тему сайта' },
+  uz: { title: 'Bezash rangi', hint: 'Sayt rang mavzusini tanlash uchun doirachani bosing' },
+  en: { title: 'Theme color', hint: 'Click a swatch to choose the invitation theme color' },
+};
+
+const getDefaultOlivePalette = (templateId: number | string | undefined) => {
+  const numericId = Number(templateId);
+  if (numericId === 26 || templateId === 'olive-emerald') return 'olive-emerald';
+  if (numericId === 27 || templateId === 'olive-champagne') return 'olive-champagne';
+  if (numericId === 28 || templateId === 'olive-dusty-rose') return 'olive-dusty-rose';
+  if (numericId === 29 || templateId === 'olive-dusty-blue') return 'olive-dusty-blue';
+  if (numericId === 30 || templateId === 'olive-navy') return 'olive-navy';
+  if (numericId === 31 || templateId === 'olive-burgundy') return 'olive-burgundy';
+  return 'default';
+};
+
 const getEditorFieldsForTemplate = (template: any, lang: Language = 'ru'): any[] => {
   if (!template) return [];
   const fields = [...(template.text_config?.fields || [])];
@@ -844,11 +899,12 @@ function Layout({ children }: { children: React.ReactNode }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const isDark = theme === 'dark';
-  const isLanding = location.pathname === '/';
+  const isLanding = location.pathname === '/' || location.pathname === UZ_HOME;
+  const homePath = lang === 'uz' ? UZ_HOME : '/';
   const footerExtra = FOOTER_EXTRA_TEXT[lang] || FOOTER_EXTRA_TEXT.ru;
 
   useEffect(() => {
-    if (location.pathname !== '/' || location.hash !== '#catalog') return;
+    if (!isLanding || location.hash !== '#catalog') return;
     let cancelled = false;
     let timer: number | undefined;
     let observer: MutationObserver | undefined;
@@ -885,7 +941,7 @@ function Layout({ children }: { children: React.ReactNode }) {
   const handleCatalogClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     reachGoal('HEADER_CATALOG_CLICK');
     setMobileMenuOpen(false);
-    if (location.pathname === '/') {
+    if (isLanding) {
       e.preventDefault();
       document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth' });
     }
@@ -916,19 +972,19 @@ function Layout({ children }: { children: React.ReactNode }) {
         isDark ? 'bg-[#090d16]/80 border-white/5 text-slate-100' : 'bg-white/80 border-slate-200 text-slate-900 shadow-sm'
       }`}>
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-10 xl:px-0 h-[68px] sm:h-[72px] flex items-center justify-between gap-2 sm:gap-4">
-          {location.pathname === '/' ? (
+          {isLanding ? (
             <div className="flex items-center gap-2 sm:gap-3 min-w-0" aria-label="Web-Taklifnoma">
               {logoContent}
             </div>
           ) : (
-            <Link to="/" onClick={() => { reachGoal('HEADER_LOGO_CLICK'); setMobileMenuOpen(false); }} className="flex items-center gap-2 sm:gap-3 group min-w-0">
+            <Link to={homePath} onClick={() => { reachGoal('HEADER_LOGO_CLICK'); setMobileMenuOpen(false); }} className="flex items-center gap-2 sm:gap-3 group min-w-0">
               {logoContent}
             </Link>
           )}
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-2 lg:gap-3" aria-label="Основная навигация">
-            <Link to="/#catalog" onClick={handleCatalogClick} className={`px-3 py-2 text-sm font-semibold rounded-xl transition-colors ${
+            <Link to={`${homePath}#catalog`} onClick={handleCatalogClick} className={`px-3 py-2 text-sm font-semibold rounded-xl transition-colors ${
               isDark ? 'text-slate-300 hover:text-white hover:bg-white/5' : 'text-slate-700 hover:text-slate-950 hover:bg-slate-100'
             }`}>
               {t('navCatalog')}
@@ -1066,7 +1122,7 @@ function Layout({ children }: { children: React.ReactNode }) {
               aria-label="Мобильная навигация"
             >
               <div className="px-4 sm:px-6 py-3 flex flex-col gap-1">
-                <Link onClick={handleCatalogClick} to="/#catalog" className="px-4 py-3 rounded-xl text-sm font-semibold hover:bg-amber-500/10">
+                <Link onClick={handleCatalogClick} to={`${homePath}#catalog`} className="px-4 py-3 rounded-xl text-sm font-semibold hover:bg-amber-500/10">
                   {t('navCatalog')}
                 </Link>
                 {user ? (
@@ -1227,6 +1283,7 @@ export function AppContent() {
     <CookieBanner />
     <Routes>
       <Route path="/" element={<Layout><Suspense fallback={<div className="min-h-screen bg-slate-950 flex items-center justify-center"><Loader2 className="w-8 h-8 text-amber-500 animate-spin" /></div>}><LandingPage /></Suspense></Layout>} />
+      <Route path={UZ_HOME} element={<Layout><Suspense fallback={<div className="min-h-screen bg-slate-950 flex items-center justify-center"><Loader2 className="w-8 h-8 text-amber-500 animate-spin" /></div>}><LandingPage /></Suspense></Layout>} />
       <Route path="/editor/:id" element={<Layout><EditorPage onTemplateLoad={setEditorTemplate} /></Layout>} />
       <Route path="/login" element={<Layout><LoginPage /></Layout>} />
       <Route path="/register" element={<Layout><RegisterPage /></Layout>} />
@@ -1859,6 +1916,56 @@ function EditorPage({ onTemplateLoad }: { onTemplateLoad?: (tpl: Template | null
             </div>
 
             <div className="flex flex-col gap-5">
+              {isOliveEditorialTemplate(template.id) && (() => {
+                const themeLabels = EDITOR_THEME_PALETTE_LABELS[lang] || EDITOR_THEME_PALETTE_LABELS.ru;
+                const defaultPaletteId = getDefaultOlivePalette(template.id);
+                const selectedPaletteId = typeof formData.themePalette === 'string' && OLIVE_THEME_PALETTES.some(p => p.id === formData.themePalette)
+                  ? formData.themePalette
+                  : defaultPaletteId;
+                const selectedPalette = OLIVE_THEME_PALETTES.find(p => p.id === selectedPaletteId) || OLIVE_THEME_PALETTES[0];
+
+                return (
+                  <div className="flex flex-col gap-2 relative">
+                    <div className="flex justify-between items-center">
+                      <label className="text-xs font-semibold text-slate-300">
+                        <span>{themeLabels.title}</span>
+                      </label>
+                      <span className="text-[11px] font-medium text-amber-400">
+                        {selectedPalette.label[lang] || selectedPalette.label.ru}
+                      </span>
+                    </div>
+
+                    <div
+                      className="flex flex-wrap items-center gap-2.5 p-3 bg-white/5 border border-white/10 rounded-xl"
+                      role="group"
+                      aria-label={themeLabels.title}
+                    >
+                      {OLIVE_THEME_PALETTES.map((palette) => {
+                        const isSelected = selectedPaletteId === palette.id;
+                        const paletteLabel = palette.label[lang] || palette.label.ru;
+                        return (
+                          <button
+                            key={palette.id}
+                            type="button"
+                            onClick={() => setFormData(prev => ({ ...prev, themePalette: palette.id }))}
+                            aria-label={paletteLabel}
+                            aria-pressed={isSelected}
+                            title={paletteLabel}
+                            className={`relative w-9 h-9 rounded-full border shadow-md cursor-pointer transition-transform hover:scale-110 ${
+                              isSelected
+                                ? 'border-amber-400 ring-2 ring-amber-400 ring-offset-2 ring-offset-slate-900 scale-110'
+                                : 'border-white/20'
+                            }`}
+                            style={{ backgroundColor: palette.color }}
+                          />
+                        );
+                      })}
+                    </div>
+                    <p className="text-[10px] text-slate-500">{themeLabels.hint}</p>
+                  </div>
+                );
+              })()}
+
               {customFields.map(field => {
                 const isImageField = field.type === 'image' || field.id === 'photoUrl' || field.id === 'heroPhoto';
                 const isGalleryField = field.type === 'gallery' || field.id === 'photos';
@@ -1888,13 +1995,9 @@ function EditorPage({ onTemplateLoad }: { onTemplateLoad?: (tpl: Template | null
                 ) : null;
 
                 if (isColorPaletteField) {
-                  const variantKey = Number(template.id) === 26 ? 'olive-emerald'
-                    : Number(template.id) === 27 ? 'olive-champagne'
-                    : Number(template.id) === 28 ? 'olive-dusty-rose'
-                    : Number(template.id) === 29 ? 'olive-dusty-blue'
-                    : Number(template.id) === 30 ? 'olive-navy'
-                    : Number(template.id) === 31 ? 'olive-burgundy'
-                    : 'default';
+                  const variantKey = (typeof formData.themePalette === 'string' && DRESS_PALETTES[formData.themePalette])
+                    ? formData.themePalette
+                    : getDefaultOlivePalette(template.id);
 
                   const defaultPalette = DRESS_PALETTES[variantKey] || DRESS_PALETTES.default;
                   const currentColors: string[] = Array.isArray(formData.dressColors)
