@@ -16,7 +16,7 @@ export function getMediaUrl(url?: string): string {
   ) {
     return url;
   }
-  if (url.startsWith('/olive-editorial-') || url.startsWith('/wedding_doves')) {
+  if (url.startsWith('/olive-editorial-') || url.startsWith('/swan-lake-') || url.startsWith('/wedding_doves')) {
     return url;
   }
   const cleanBase = API_URL.endsWith('/') ? API_URL.slice(0, -1) : API_URL;

@@ -44,7 +44,7 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { WebsiteTemplateDispatcher } from './templates/sites';
-import { DRESS_PALETTES, OLIVE_THEME_PALETTES } from './templates/sites/palettes';
+import { DRESS_PALETTES, OLIVE_THEME_PALETTES, SWAN_THEME_PALETTES } from './templates/sites/palettes';
 // three.js is heavy: load the ambient background in its own chunk, after the page content
 const HeroThreeCanvas = lazy(() => import('./components/HeroThreeCanvas').then((m) => ({ default: m.HeroThreeCanvas })));
 const LandingPage = lazy(() => import('./pages/landing/LandingPage').then((m) => ({ default: m.LandingPage })));
@@ -529,24 +529,31 @@ function AdminRoute({ children }: { children: React.ReactNode }) {
 export const getMediaUrl = (url: string) => {
   if (!url) return '';
   if (url.startsWith('http') || url.startsWith('blob:') || url.startsWith('data:')) return url;
-  if (url.startsWith('/olive-editorial-')) return url;
+  if (url.startsWith('/olive-editorial-') || url.startsWith('/swan-lake-')) return url;
   const serverHost = API_URL.replace(/\/api\/?$/, '');
   const cleanPath = url.startsWith('/') ? url : `/${url}`;
   return `${serverHost}${cleanPath}`;
 };
 
+const isSwanLakeTemplate = (templateId: number | string | undefined) => {
+  const numericId = Number(templateId);
+  if (numericId === 33) return true;
+  const idStr = String(templateId || '');
+  return idStr.includes('swan');
+};
+
 const isOliveEditorialTemplate = (templateId: number | string | undefined) => {
   const numericId = Number(templateId);
-  if (numericId >= 25 && numericId <= 31) return true;
+  if ((numericId >= 25 && numericId <= 31) || numericId === 33) return true;
   const idStr = String(templateId || '');
-  return idStr.includes('olive');
+  return idStr.includes('olive') || idStr.includes('swan');
 };
 
 const getTemplateFamily = (templateId: number | string | undefined): 'hilal' | 'envelope' | 'malika' | 'marmar' | 'anor' | 'olive' | 'simple' => {
   const numericId = Number(templateId);
   const strId = String(templateId || '');
 
-  if ((numericId >= 25 && numericId <= 31) || strId.includes('olive')) return 'olive';
+  if ((numericId >= 25 && numericId <= 31) || numericId === 33 || strId.includes('olive') || strId.includes('swan')) return 'olive';
   if (numericId === 7 || numericId === 11 || numericId === 12 || (numericId >= 20 && numericId <= 24) || strId.includes('hilal') || strId === 'emerald') return 'hilal';
   if (numericId === 8 || (numericId >= 13 && numericId <= 19) || strId.includes('envelope') || strId.includes('pink') || strId === 'flower' || strId === 'taklifet-pink') return 'envelope';
   if (numericId === 9 || strId.includes('malika') || strId.includes('silk')) return 'malika';
@@ -681,6 +688,7 @@ const EDITOR_THEME_PALETTE_LABELS: Record<Language, { title: string; hint: strin
 
 const getDefaultOlivePalette = (templateId: number | string | undefined) => {
   const numericId = Number(templateId);
+  if (numericId === 33 || String(templateId || '').includes('swan')) return 'swan-lake';
   if (numericId === 26 || templateId === 'olive-emerald') return 'olive-emerald';
   if (numericId === 27 || templateId === 'olive-champagne') return 'olive-champagne';
   if (numericId === 28 || templateId === 'olive-dusty-rose') return 'olive-dusty-rose';
@@ -844,7 +852,7 @@ const getEditorFieldsForTemplate = (template: any, lang: Language = 'ru'): any[]
   return result;
 };
 
-export const getTemplateName = (t: Template) => {
+export const getTemplateName = (t: Template, lang: Language = 'ru') => {
   if (t.id === 1) return 'Классическое Золото';
   if (t.id === 2) return 'Праздничный Розовый';
   if (t.id === 3) return 'Минималистичное Видео';
@@ -875,6 +883,7 @@ export const getTemplateName = (t: Template) => {
   if (t.id === 29) return 'Dusty Blue & Sage Editorial Envelope Web (Сайт)';
   if (t.id === 30) return 'Midnight Navy Editorial Envelope Web (Сайт)';
   if (t.id === 31) return 'Burgundy & Wine Editorial Envelope Web (Сайт)';
+  if (t.id === 33) return lang === 'uz' ? "Oqqush ko'li" : lang === 'en' ? 'Swan Lake' : 'Лебединое озеро';
   
   const categoryRu = t.category === 'wedding' ? 'Свадебное' : t.category === 'birthday' ? 'День Рождения' : t.category;
   const typeRu = t.type === 'physical' ? '(Печать)' : t.type === 'website' ? '(Сайт)' : '(Электронное)';
@@ -1918,11 +1927,12 @@ function EditorPage({ onTemplateLoad }: { onTemplateLoad?: (tpl: Template | null
             <div className="flex flex-col gap-5">
               {isOliveEditorialTemplate(template.id) && (() => {
                 const themeLabels = EDITOR_THEME_PALETTE_LABELS[lang] || EDITOR_THEME_PALETTE_LABELS.ru;
+                const themePalettes = isSwanLakeTemplate(template.id) ? SWAN_THEME_PALETTES : OLIVE_THEME_PALETTES;
                 const defaultPaletteId = getDefaultOlivePalette(template.id);
-                const selectedPaletteId = typeof formData.themePalette === 'string' && OLIVE_THEME_PALETTES.some(p => p.id === formData.themePalette)
+                const selectedPaletteId = typeof formData.themePalette === 'string' && themePalettes.some(p => p.id === formData.themePalette)
                   ? formData.themePalette
                   : defaultPaletteId;
-                const selectedPalette = OLIVE_THEME_PALETTES.find(p => p.id === selectedPaletteId) || OLIVE_THEME_PALETTES[0];
+                const selectedPalette = themePalettes.find(p => p.id === selectedPaletteId) || themePalettes[0];
 
                 return (
                   <div className="flex flex-col gap-2 relative">
@@ -1940,7 +1950,7 @@ function EditorPage({ onTemplateLoad }: { onTemplateLoad?: (tpl: Template | null
                       role="group"
                       aria-label={themeLabels.title}
                     >
-                      {OLIVE_THEME_PALETTES.map((palette) => {
+                      {themePalettes.map((palette) => {
                         const isSelected = selectedPaletteId === palette.id;
                         const paletteLabel = palette.label[lang] || palette.label.ru;
                         return (

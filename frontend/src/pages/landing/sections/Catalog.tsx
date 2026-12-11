@@ -9,7 +9,7 @@ const ITEMS_PER_PAGE = 6;
 
 function TemplateCard({ template, index }: { template: Template; index: number }) {
   const navigate = useNavigate();
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const ref = useRef<HTMLDivElement>(null);
   useReveal(ref, '0px 0px -8% 0px');
   const near = useNear(ref);
@@ -25,7 +25,7 @@ function TemplateCard({ template, index }: { template: Template; index: number }
     e.currentTarget.style.setProperty('--rx', '0deg');
   };
 
-  const name = getTemplateName(template);
+  const name = getTemplateName(template, lang);
   const badge = template.type === 'website' ? t('badgeWebsite') : template.type === 'physical' ? t('badgePrint') : t('badgePhoto');
   const category = template.category === 'wedding' ? t('catWedding') : template.category === 'birthday' ? t('catBirthday') : template.category;
   const hasDiscount = template.discount_price !== null && template.discount_price !== undefined;
@@ -108,7 +108,7 @@ export function Catalog({ templates }: { templates: Template[] }) {
 
   const filteredTemplates = templates.filter((tpl) => {
     if (tpl.media_url?.endsWith('.mp4')) return false;
-    if (tpl.type === 'website' && Number(tpl.id) !== 25) return false;
+    if (tpl.type === 'website' && Number(tpl.id) !== 25 && Number(tpl.id) !== 33) return false;
     const matchCategory = categoryFilter === 'all' || tpl.category === categoryFilter || tpl.type === 'website';
     const matchType =
       typeFilter === 'all' ||
@@ -116,6 +116,10 @@ export function Catalog({ templates }: { templates: Template[] }) {
       (typeFilter === 'physical' && tpl.type === 'physical') ||
       (typeFilter === 'website' && tpl.type === 'website');
     return matchCategory && matchType;
+  }).sort((a, b) => {
+    if (Number(a.id) === 33 && Number(b.id) !== 33) return -1;
+    if (Number(b.id) === 33 && Number(a.id) !== 33) return 1;
+    return 0;
   });
 
   // Mobile infinite scroll

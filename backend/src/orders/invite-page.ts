@@ -8,7 +8,7 @@ function absoluteMediaUrl(url: string | undefined, siteUrl: string): string | nu
   if (!url || url.startsWith('data:') || url.startsWith('blob:')) return null;
   if (/^https?:\/\//.test(url)) return url;
   // Same mapping as frontend getMediaUrl: bundled static files at root, uploads behind /api.
-  if (url.startsWith('/olive-editorial-') || url.startsWith('/wedding_doves')) return siteUrl + url;
+  if (url.startsWith('/olive-editorial-') || url.startsWith('/swan-lake-') || url.startsWith('/wedding_doves')) return siteUrl + url;
   return `${siteUrl}/api${url.startsWith('/') ? url : `/${url}`}`;
 }
 

@@ -23,6 +23,9 @@ const MalikaUlugbekWeddingSite = lazy(() =>
 const OliveEnvelopeWeddingSite = lazy(() =>
   import('./OliveEnvelopeWeddingSite').then((m) => ({ default: m.OliveEnvelopeWeddingSite }))
 );
+const SwanLakeWeddingSite = lazy(() =>
+  import('./SwanLakeWeddingSite').then((m) => ({ default: m.SwanLakeWeddingSite }))
+);
 
 const BirthdayCelebrationSite: React.FC<WebsiteTemplateProps> = (props) =>
   React.createElement(SimpleWeddingSite, { ...props, visualVariant: 'birthday' });
@@ -177,6 +180,10 @@ export const siteTemplatesRegistry: Record<string | number, React.ComponentType<
   'olive-navy': NavyOliveWeddingSite,
   31: BurgundyOliveWeddingSite,
   'olive-burgundy': BurgundyOliveWeddingSite,
+
+  // Template ID 33: Swan Lake painted-lake website with palette picker
+  33: SwanLakeWeddingSite,
+  'swan-lake': SwanLakeWeddingSite,
 
   simple: SimpleWeddingSite,
   default: SimpleWeddingSite,

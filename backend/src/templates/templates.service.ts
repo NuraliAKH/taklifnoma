@@ -1035,6 +1035,24 @@ export class TemplatesService implements OnModuleInit {
           },
         });
       }
+
+      defaultTemplates.push({
+        ...oliveEditorialTemplate,
+        id: 33,
+        media_url: '/swan-lake-preview.jpg',
+        price: 59000.00,
+        discount_price: null,
+        text_config: {
+          ...oliveEditorialTemplate.text_config,
+          palette: 'swan-lake',
+          fields: oliveEditorialTemplate.text_config.fields.map((field: any) => {
+            if (field.id === 'groomName') return { ...field, placeholder: 'Азиз' };
+            if (field.id === 'brideName') return { ...field, placeholder: 'Малика' };
+            if (field.id === 'venue') return { ...field, placeholder: 'Ресторан «Лебединое озеро»' };
+            return { ...field };
+          }),
+        },
+      });
     }
 
     for (const t of defaultTemplates as any[]) {

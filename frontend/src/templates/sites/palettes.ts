@@ -14,6 +14,22 @@ export const OLIVE_THEME_PALETTES: readonly OliveThemePalette[] = [
   { id: 'olive-burgundy', color: '#6b1724', label: { ru: 'Бордо', uz: 'Bordo', en: 'Burgundy' } },
 ];
 
+export interface SwanThemePalette {
+  id: 'swan-lake' | 'swan-emerald' | 'swan-champagne' | 'swan-rose' | 'swan-lavender' | 'swan-navy' | 'swan-burgundy';
+  color: string;
+  label: Record<'ru' | 'uz' | 'en', string>;
+}
+
+export const SWAN_THEME_PALETTES: readonly SwanThemePalette[] = [
+  { id: 'swan-lake', color: '#3f5f86', label: { ru: 'Озеро', uz: "Ko'l", en: 'Lake' } },
+  { id: 'swan-emerald', color: '#1f5a4c', label: { ru: 'Изумруд', uz: 'Zumrad', en: 'Emerald' } },
+  { id: 'swan-champagne', color: '#b08a5a', label: { ru: 'Шампань', uz: 'Shampan', en: 'Champagne' } },
+  { id: 'swan-rose', color: '#8c3b55', label: { ru: 'Роза', uz: 'Atirgul', en: 'Rose' } },
+  { id: 'swan-lavender', color: '#6a5a8c', label: { ru: 'Лаванда', uz: 'Lavanda', en: 'Lavender' } },
+  { id: 'swan-navy', color: '#14213d', label: { ru: 'Ночь', uz: 'Tun', en: 'Night' } },
+  { id: 'swan-burgundy', color: '#6b1724', label: { ru: 'Бордо', uz: 'Bordo', en: 'Burgundy' } },
+];
+
 export const DRESS_PALETTES: Record<string, string[]> = {
   default: ['#465443', '#73806a', '#a9ad98', '#aabbd0', '#d8e0e5', '#f6f2e9'],
   'olive-emerald': ['#0F4C3A', '#1B4D3E', '#537C6C', '#D4AF37', '#E8D7A1', '#FDFBF7'],
@@ -22,4 +38,11 @@ export const DRESS_PALETTES: Record<string, string[]> = {
   'olive-dusty-blue': ['#8E9AAF', '#AEB8C7', '#9BAF9D', '#C9D4D0', '#E6EBEF', '#FFFFFF'],
   'olive-navy': ['#0D1B2A', '#1B263B', '#415A77', '#778DA9', '#C0C0C0', '#EEF3F8'],
   'olive-burgundy': ['#581845', '#6B1724', '#8B3042', '#B76E79', '#D4AF37', '#F4E8DC'],
+  'swan-lake': ['#1f3557', '#8fa6bf', '#e9e1d0', '#c9a24a'],
+  'swan-emerald': ['#1f5a4c', '#6f9c8a', '#efe6d2', '#c9a24a'],
+  'swan-champagne': ['#7a5a3a', '#b08a5a', '#ead9bd', '#f7f0e3'],
+  'swan-rose': ['#7a2a43', '#c48a9a', '#f1dfe2', '#d8b77a'],
+  'swan-lavender': ['#4b3d6e', '#9a8cc0', '#e6e0f0', '#c9b37e'],
+  'swan-navy': ['#14213d', '#3e5376', '#c0c7d4', '#d4af37'],
+  'swan-burgundy': ['#5a1220', '#8e2b3d', '#e8d5cf', '#d4af37'],
 };
